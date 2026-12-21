@@ -1,0 +1,658 @@
+/* ============================================================
+   Theme Switcher & Colour Shades
+   Original design stays untouched (no data-theme attribute).
+   Shades: Royal Blue (#1F4E85), Olive Green (#4A5D23), Royal Purple (#52307C)
+   ============================================================ */
+
+/* --- Theme Palettes --- */
+
+html[data-theme="blue"] {
+    --t-primary: #1F4E85;
+    --t-primary-hover: #163A66;
+    --t-primary-deep: #102B4D;
+    --t-primary-soft: #E8F0FA;
+    --t-primary-border: #B8CEE8;
+    --t-header-bg: #EDF3FA;
+    --t-header-text: #102B4D;
+    --t-header-accent: #1F4E85;
+    --t-page-bg: #F2F6FC;
+    --t-surface: #FFFFFF;
+    --t-surface-alt: #EAF1FA;
+    --t-card-border: #CBD8EA;
+    --t-text-body: #243042;
+    --t-text-muted: #46556B;
+    --t-footer-text: #E4EEF9;
+    --t-focus-ring: rgba(31, 78, 133, 0.35);
+    --t-marquee-bg: rgba(16, 43, 77, 0.82);
+}
+
+html[data-theme="olive"] {
+    --t-primary: #4A5D23;
+    --t-primary-hover: #384719;
+    --t-primary-deep: #263210;
+    --t-primary-soft: #EEF2E4;
+    --t-primary-border: #C5D2AA;
+    --t-header-bg: #F2F5EA;
+    --t-header-text: #263210;
+    --t-header-accent: #4A5D23;
+    --t-page-bg: #F5F7F0;
+    --t-surface: #FFFFFF;
+    --t-surface-alt: #EDF1E5;
+    --t-card-border: #CFD8BE;
+    --t-text-body: #2B3123;
+    --t-text-muted: #4B543D;
+    --t-footer-text: #E8EEDC;
+    --t-focus-ring: rgba(74, 93, 35, 0.35);
+    --t-marquee-bg: rgba(38, 50, 16, 0.82);
+}
+
+html[data-theme="purple"] {
+    --t-primary: #52307C;
+    --t-primary-hover: #3E2261;
+    --t-primary-deep: #2B1547;
+    --t-primary-soft: #F1ECF7;
+    --t-primary-border: #CDBCE0;
+    --t-header-bg: #F3EFF8;
+    --t-header-text: #2B1547;
+    --t-header-accent: #52307C;
+    --t-page-bg: #F6F3FA;
+    --t-surface: #FFFFFF;
+    --t-surface-alt: #EFEAF5;
+    --t-card-border: #D5C9E4;
+    --t-text-body: #2C2336;
+    --t-text-muted: #504361;
+    --t-footer-text: #ECE4F6;
+    --t-focus-ring: rgba(82, 48, 124, 0.35);
+    --t-marquee-bg: rgba(43, 21, 71, 0.82);
+}
+
+
+/* --- Palette Icon & Dropdown Menu (works in every shade incl. Original) --- */
+
+.theme-switcher {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.theme-toggle-btn {
+    background: transparent;
+    border: 1px solid rgba(36, 11, 5, 0.2);
+    border-radius: 50%;
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    line-height: 1;
+    cursor: pointer;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.theme-toggle-btn:hover {
+    background-color: rgba(36, 11, 5, 0.08);
+    border-color: rgba(36, 11, 5, 0.4);
+}
+
+.theme-toggle-btn:focus-visible {
+    outline: 2px solid #240B05;
+    outline-offset: 2px;
+}
+
+.church-navbar.transparent-navbar.scrolled .theme-toggle-btn {
+    border-color: rgba(255, 255, 255, 0.45);
+}
+
+.church-navbar.transparent-navbar.scrolled .theme-toggle-btn:hover {
+    background-color: rgba(255, 255, 255, 0.16);
+    border-color: #FFFFFF;
+}
+
+.church-navbar.transparent-navbar.scrolled .theme-toggle-btn:focus-visible {
+    outline-color: #FFFFFF;
+}
+
+html[data-theme] .church-navbar.transparent-navbar .theme-toggle-btn {
+    border-color: var(--t-primary-border);
+}
+
+html[data-theme] .church-navbar.transparent-navbar .theme-toggle-btn:hover {
+    background-color: var(--t-primary-soft);
+    border-color: var(--t-primary);
+}
+
+html[data-theme] .church-navbar.transparent-navbar .theme-toggle-btn:focus-visible {
+    outline-color: var(--t-primary);
+}
+
+html[data-theme] .church-navbar.transparent-navbar.scrolled .theme-toggle-btn {
+    border-color: rgba(255, 255, 255, 0.45);
+}
+
+html[data-theme] .church-navbar.transparent-navbar.scrolled .theme-toggle-btn:hover {
+    background-color: rgba(255, 255, 255, 0.16);
+    border-color: #FFFFFF;
+}
+
+html[data-theme] .church-navbar.transparent-navbar.scrolled .theme-toggle-btn:focus-visible {
+    outline-color: #FFFFFF;
+}
+
+.theme-menu {
+    position: absolute;
+    top: calc(100% + 8px);
+    right: 0;
+    z-index: 1100;
+    min-width: 195px;
+    padding: 6px;
+    background-color: #FFFFFF;
+    border: 1px solid rgba(0, 0, 0, 0.12);
+    border-radius: 10px;
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.18);
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.theme-menu[hidden] {
+    display: none;
+}
+
+.theme-option {
+    width: 100%;
+    padding: 8px 10px;
+    border: none;
+    border-radius: 7px;
+    background: transparent;
+    color: #1F2937;
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.3;
+    text-align: left;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.theme-option:hover {
+    background-color: #F3F4F6;
+    color: #111827;
+}
+
+.theme-option:focus-visible {
+    outline: 2px solid #6B1F2A;
+    outline-offset: -2px;
+}
+
+.theme-option.is-active {
+    background-color: rgba(107, 31, 42, 0.10);
+    color: #6B1F2A;
+    font-weight: 700;
+}
+
+html[data-theme] .theme-option:focus-visible {
+    outline-color: var(--t-primary);
+}
+
+html[data-theme] .theme-option.is-active {
+    background-color: var(--t-primary-soft);
+    color: var(--t-primary);
+}
+
+.theme-swatch {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    border: 1px solid rgba(0, 0, 0, 0.22);
+}
+
+.theme-swatch-original {
+    background-color: #6B1F2A;
+}
+
+.theme-swatch-blue {
+    background-color: #1F4E85;
+}
+
+.theme-swatch-olive {
+    background-color: #4A5D23;
+}
+
+.theme-swatch-purple {
+    background-color: #52307C;
+}
+
+.theme-option-label {
+    flex: 1;
+    white-space: nowrap;
+}
+
+.theme-check {
+    font-size: 13px;
+    font-weight: 700;
+    visibility: hidden;
+}
+
+.theme-option.is-active .theme-check {
+    visibility: visible;
+}
+
+@media (max-width: 991.98px) {
+    .theme-switcher {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .theme-menu {
+        position: static;
+        margin-top: 8px;
+        width: 100%;
+        max-width: 240px;
+    }
+}
+
+
+/* --- Header (before scrolling) --- */
+
+html[data-theme] .church-navbar.transparent-navbar {
+    background-color: var(--t-header-bg) !important;
+    border-bottom: 1px solid var(--t-primary-border);
+}
+
+html[data-theme] .church-navbar.transparent-navbar .navbar-brand,
+html[data-theme] .church-navbar.transparent-navbar .navbar-brand strong,
+html[data-theme] .church-navbar.transparent-navbar .navbar-brand small,
+html[data-theme] .church-navbar.transparent-navbar .nav-link,
+html[data-theme] .church-navbar.transparent-navbar .church-donate-btn {
+    color: var(--t-header-text) !important;
+}
+
+html[data-theme] .church-navbar.transparent-navbar .church-cross {
+    color: var(--t-header-accent) !important;
+}
+
+html[data-theme] .church-navbar.transparent-navbar .nav-link:hover,
+html[data-theme] .church-navbar.transparent-navbar .nav-link.active {
+    color: var(--t-header-accent) !important;
+}
+
+html[data-theme] .church-navbar.transparent-navbar .nav-link::after {
+    background-color: var(--t-header-accent);
+}
+
+html[data-theme] .church-navbar.transparent-navbar .church-donate-btn:hover {
+    background-color: var(--t-primary-soft);
+    color: var(--t-primary) !important;
+}
+
+html[data-theme] .church-navbar.transparent-navbar .navbar-toggler {
+    border-color: var(--t-primary-border);
+}
+
+html[data-theme] .church-navbar.transparent-navbar .dropdown-menu {
+    background-color: var(--t-surface);
+}
+
+html[data-theme] .church-navbar.transparent-navbar .dropdown-item {
+    color: var(--t-header-text);
+}
+
+html[data-theme] .church-navbar.transparent-navbar .dropdown-item:hover,
+html[data-theme] .church-navbar.transparent-navbar .dropdown-item:focus {
+    background-color: var(--t-primary);
+    color: #FFFFFF;
+}
+
+
+/* --- Header (after scrolling) --- */
+
+html[data-theme] .church-navbar.transparent-navbar.scrolled {
+    background-color: var(--t-primary-deep) !important;
+    border-bottom-color: transparent;
+}
+
+html[data-theme] .church-navbar.transparent-navbar.scrolled .navbar-brand,
+html[data-theme] .church-navbar.transparent-navbar.scrolled .navbar-brand strong,
+html[data-theme] .church-navbar.transparent-navbar.scrolled .navbar-brand small,
+html[data-theme] .church-navbar.transparent-navbar.scrolled .nav-link,
+html[data-theme] .church-navbar.transparent-navbar.scrolled .church-donate-btn {
+    color: #FFFFFF !important;
+}
+
+html[data-theme] .church-navbar.transparent-navbar.scrolled .church-cross {
+    color: #F4C542 !important;
+}
+
+html[data-theme] .church-navbar.transparent-navbar.scrolled .nav-link:hover,
+html[data-theme] .church-navbar.transparent-navbar.scrolled .nav-link.active {
+    color: #FFFFFF !important;
+}
+
+html[data-theme] .church-navbar.transparent-navbar.scrolled .nav-link::after {
+    background-color: #FFFFFF;
+}
+
+html[data-theme] .church-navbar.transparent-navbar.scrolled .church-donate-btn:hover {
+    background-color: #FFFFFF;
+    color: var(--t-primary-deep) !important;
+}
+
+html[data-theme] .church-navbar.transparent-navbar.scrolled .navbar-toggler {
+    border-color: rgba(255, 255, 255, 0.55);
+}
+
+html[data-theme] .church-navbar.transparent-navbar.scrolled .navbar-toggler-icon {
+    filter: invert(1) brightness(1.1);
+}
+
+
+/* --- Page & Section Backgrounds --- */
+
+html[data-theme] body {
+    background-color: var(--t-page-bg);
+    color: var(--t-text-body);
+}
+
+html[data-theme] .quick-access-section,
+html[data-theme] .vicar-section,
+html[data-theme] #gallery {
+    background-color: var(--t-surface);
+}
+
+html[data-theme] #about,
+html[data-theme] .worship-section,
+html[data-theme] .news-section,
+html[data-theme] .announcements-section,
+html[data-theme] .management-section,
+html[data-theme] .important-dates-section,
+html[data-theme] #contact.bg-light,
+html[data-theme] #donate.donate-section {
+    background-color: var(--t-surface-alt) !important;
+}
+
+html[data-theme] .under-construction {
+    background-color: var(--t-page-bg);
+}
+
+html[data-theme] #churchCarousel .announcement-marquee {
+    background-color: var(--t-marquee-bg);
+    color: #FFFFFF;
+}
+
+
+/* --- Headings, Labels & Readable Body Text --- */
+
+html[data-theme] .section-label,
+html[data-theme] .donate-label,
+html[data-theme] .qurbana-label,
+html[data-theme] .text-primary {
+    color: var(--t-primary) !important;
+}
+
+html[data-theme] .section-title,
+html[data-theme] .vicar-section h2,
+html[data-theme] .vicar-name,
+html[data-theme] #about h2,
+html[data-theme] .about-title,
+html[data-theme] .highlight-item h5,
+html[data-theme] .highlight-icon,
+html[data-theme] .worship-card h4,
+html[data-theme] .worship-card strong,
+html[data-theme] .holy-qurbana h3,
+html[data-theme] .qurbana-time,
+html[data-theme] .qurbana-time strong,
+html[data-theme] .news-content small,
+html[data-theme] .news-content h4,
+html[data-theme] .read-more,
+html[data-theme] .announcement-content h4,
+html[data-theme] .announcement-time,
+html[data-theme] .committee-card h4,
+html[data-theme] .committee-content h4,
+html[data-theme] .committee-role,
+html[data-theme] .committee-note,
+html[data-theme] .donate-title,
+html[data-theme] .donate-icon,
+html[data-theme] .donate-card h4,
+html[data-theme] .donation-points span,
+html[data-theme] .date-details h4,
+html[data-theme] .date-time,
+html[data-theme] #gallery h2,
+html[data-theme] .contact-info-card h3,
+html[data-theme] .contact-form-card h3,
+html[data-theme] .contact-form-card .form-label,
+html[data-theme] .contact-location-card h4,
+html[data-theme] .contact-item h6,
+html[data-theme] .quick-access-card h5,
+html[data-theme] .modal-title,
+html[data-theme] .under-construction h1 {
+    color: var(--t-primary);
+}
+
+html[data-theme] #about .highlight-item:hover h5,
+html[data-theme] #about .highlight-item:hover .highlight-icon {
+    color: var(--t-primary) !important;
+}
+
+html[data-theme] .section-subtitle,
+html[data-theme] .vicar-message-text,
+html[data-theme] .about-text,
+html[data-theme] .highlight-item p,
+html[data-theme] .worship-card p,
+html[data-theme] .holy-qurbana p,
+html[data-theme] .news-content p,
+html[data-theme] .announcement-content p,
+html[data-theme] .committee-card p,
+html[data-theme] .donate-text,
+html[data-theme] .donate-card p,
+html[data-theme] .date-details p,
+html[data-theme] .contact-item p,
+html[data-theme] .contact-form-card > p,
+html[data-theme] .contact-location-card p,
+html[data-theme] .quick-access-card p,
+html[data-theme] .under-construction p,
+html[data-theme] .text-secondary {
+    color: var(--t-text-muted) !important;
+}
+
+html[data-theme] #about .highlight-item:hover p {
+    color: var(--t-text-muted) !important;
+}
+
+html[data-theme] .donation-points div {
+    color: var(--t-text-body);
+}
+
+html[data-theme] .quick-access-card,
+html[data-theme] .quick-access-card:hover {
+    color: var(--t-text-body);
+}
+
+
+/* --- Cards & Accents --- */
+
+html[data-theme] .worship-card,
+html[data-theme] .news-card,
+html[data-theme] .announcement-card,
+html[data-theme] .committee-card,
+html[data-theme] .date-item,
+html[data-theme] .contact-location-card,
+html[data-theme] .holy-qurbana {
+    background-color: var(--t-surface);
+    border-color: var(--t-card-border);
+}
+
+html[data-theme] .committee-card,
+html[data-theme] .holy-qurbana {
+    border-color: var(--t-primary);
+}
+
+html[data-theme] .worship-card:hover,
+html[data-theme] .news-card:hover,
+html[data-theme] .announcement-card:hover,
+html[data-theme] .date-item:hover,
+html[data-theme] .gallery-item:hover,
+html[data-theme] .contact-location-card:hover,
+html[data-theme] .map-placeholder:hover,
+html[data-theme] .holy-qurbana:hover {
+    border-color: var(--t-primary);
+}
+
+html[data-theme] .worship-icon,
+html[data-theme] .donate-icon,
+html[data-theme] .contact-icon {
+    background-color: var(--t-primary-soft);
+    color: var(--t-primary);
+    border-color: var(--t-primary-border);
+}
+
+html[data-theme] .qurbana-icon {
+    background-color: var(--t-primary);
+    color: #FFFFFF;
+}
+
+html[data-theme] .announcement-tag {
+    color: var(--t-primary);
+    background-color: var(--t-primary-soft);
+    border-color: var(--t-primary-border);
+}
+
+html[data-theme] .contact-item {
+    border-bottom-color: var(--t-card-border);
+}
+
+html[data-theme] .contact-form-card .form-control:focus,
+html[data-theme] .contact-form-card .form-select:focus {
+    border-color: var(--t-primary);
+    box-shadow: 0 0 0 3px var(--t-focus-ring);
+}
+
+html[data-theme] .modal-content {
+    background-color: var(--t-surface);
+    color: var(--t-text-body);
+}
+
+html[data-theme] .modal-header {
+    border-bottom-color: var(--t-card-border);
+}
+
+
+/* --- Date Boxes --- */
+
+html[data-theme] .date-box,
+html[data-theme] .event-date,
+html[data-theme] .event-announcement-date {
+    background-color: var(--t-primary);
+    border-color: var(--t-primary);
+    color: #FFFFFF;
+}
+
+html[data-theme] .date-box .date-day,
+html[data-theme] .date-box .date-month {
+    color: #FFFFFF;
+}
+
+html[data-theme] .announcement-date {
+    background-color: var(--t-primary-soft);
+    border-color: var(--t-primary);
+}
+
+html[data-theme] .announcement-date .day {
+    color: var(--t-primary);
+}
+
+html[data-theme] .announcement-date .month {
+    color: var(--t-header-text);
+}
+
+
+/* --- Buttons --- */
+
+html[data-theme] .btn-primary,
+html[data-theme] .contact-form-card .btn-primary,
+html[data-theme] .read-more-btn,
+html[data-theme] .hero-btn,
+html[data-theme] #churchCarousel .btn-warning {
+    background-color: var(--t-primary);
+    border-color: var(--t-primary);
+    color: #FFFFFF;
+}
+
+html[data-theme] .btn-primary:hover,
+html[data-theme] .btn-primary:focus,
+html[data-theme] .btn-primary:active,
+html[data-theme] .btn-primary:focus:active,
+html[data-theme] .contact-form-card .btn-primary:hover,
+html[data-theme] .read-more-btn:hover,
+html[data-theme] .read-more-btn:focus,
+html[data-theme] .hero-btn:hover,
+html[data-theme] .hero-btn:focus,
+html[data-theme] #churchCarousel .btn-warning:hover,
+html[data-theme] #churchCarousel .btn-warning:focus {
+    background-color: var(--t-primary-hover);
+    border-color: var(--t-primary-hover);
+    color: #FFFFFF;
+}
+
+html[data-theme] .btn-primary:focus,
+html[data-theme] .btn-primary:active,
+html[data-theme] .btn-primary:focus:active,
+html[data-theme] .btn-outline-primary:focus,
+html[data-theme] .btn-outline-primary:active,
+html[data-theme] .btn-outline-primary:focus:active {
+    box-shadow: 0 0 0 0.25rem var(--t-focus-ring);
+}
+
+html[data-theme] .btn-outline-primary {
+    color: var(--t-primary);
+    border-color: var(--t-primary);
+    background-color: transparent;
+}
+
+html[data-theme] .btn-outline-primary:hover,
+html[data-theme] .btn-outline-primary:focus {
+    background-color: var(--t-primary);
+    border-color: var(--t-primary);
+    color: #FFFFFF;
+}
+
+html[data-theme] .back-home {
+    background-color: var(--t-primary-deep);
+    color: #FFFFFF;
+}
+
+html[data-theme] .back-home:hover,
+html[data-theme] .back-home:focus {
+    background-color: var(--t-primary);
+    color: #FFFFFF;
+}
+
+
+/* --- Footer --- */
+
+html[data-theme] .simple-footer,
+html[data-theme] .footer {
+    background-color: var(--t-primary-deep) !important;
+    color: #FFFFFF;
+}
+
+html[data-theme] .simple-footer .footer-content p,
+html[data-theme] .footer p,
+html[data-theme] .footer-links a {
+    color: var(--t-footer-text);
+}
+
+html[data-theme] .footer-social a {
+    color: #FFFFFF;
+    border-color: rgba(255, 255, 255, 0.55);
+}
+
+html[data-theme] .footer-social a:hover,
+html[data-theme] .footer-social a:focus {
+    background-color: #FFFFFF;
+    color: var(--t-primary-deep);
+}

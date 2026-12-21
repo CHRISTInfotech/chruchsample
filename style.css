@@ -3962,7 +3962,6 @@ body {
 
 }
 
-
 .announcement-bar {
     background-color: #6b1f2a;
     color: white;
@@ -3970,7 +3969,6 @@ body {
     font-size: 16px;
     font-weight: 500;
 }
-
 
 .vicar-section {
     border: none !important;
@@ -4439,7 +4437,6 @@ section#donate.donate-section:hover {
     display: block;
 }
 
-
 .map-placeholder {
     min-height: 350px;
     overflow: hidden;
@@ -4580,7 +4577,6 @@ header .navbar {
     width: 100%;
 }
 
-/* Make navbar wider */
 .navbar-wide-container {
     width: 100% !important;
     max-width: 1500px !important;
@@ -4642,7 +4638,6 @@ header .navbar {
     background: transparent !important;
 }
 
-
 #contact {
     margin-top: 50px !important;
 }
@@ -4651,11 +4646,9 @@ header .navbar {
     margin-top: 80px !important;
 }
 
-
 :root {
     --church-maroon: #6b1f2a;
 }
-
 
 .transparent-navbar {
     background-color: #F5EFE3 !important;
@@ -4688,7 +4681,6 @@ nav.transparent-navbar:not(.maroon-navbar) .church-donate-btn {
     color: #240B05 !important;
 }
 
-
 nav.transparent-navbar.maroon-navbar .navbar-brand,
 nav.transparent-navbar.maroon-navbar .navbar-brand strong,
 nav.transparent-navbar.maroon-navbar .navbar-brand small,
@@ -4713,11 +4705,9 @@ nav.transparent-navbar.maroon-navbar .church-donate-btn {
     color: #240B05 !important;
 }
 
-
 .transparent-navbar.scrolled {
     background-color: #800020 !important;
 }
-
 
 .transparent-navbar.scrolled .navbar-brand,
 .transparent-navbar.scrolled .navbar-brand strong,
@@ -5105,8 +5095,6 @@ nav.transparent-navbar.maroon-navbar .church-donate-btn {
     }
 }
 
-```css
-/* Under Construction Page - Fit Everything in One Screen */
 
 html,
 body {
@@ -5144,4 +5132,3 @@ body {
 .simple-footer {
     flex-shrink: 0;
 }
-```

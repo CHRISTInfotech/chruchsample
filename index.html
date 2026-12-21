@@ -12,6 +12,8 @@
 
 
     <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="theme.css">
+    <script src="theme.js"></script>
 
 </head>
 
@@ -110,18 +112,48 @@
     </ul>
 </li>
 
-
-
-
                         <li class="nav-item ms-lg-2 mt-2 mt-lg-0">
 
                          <a class="btn church-donate-btn" href="#donate">
 
-                            ❤️ Donate
+                            ❤️ Donate 
 
                         </a>   
                             
                     
+                        </li>
+
+                        <li class="nav-item ms-lg-2 mt-2 mt-lg-0 theme-switcher">
+                            <button type="button" class="theme-toggle-btn" id="themeToggle"
+                                aria-label="Change colour shade" aria-haspopup="true"
+                                aria-expanded="false" aria-controls="themeMenu"
+                                title="Change colour shade">🎨</button>
+                            <div class="theme-menu" id="themeMenu" role="menu" aria-label="Colour shades" hidden>
+                                <button type="button" class="theme-option" role="menuitemradio"
+                                    aria-checked="true" data-theme-value="original">
+                                    <span class="theme-swatch theme-swatch-original" aria-hidden="true"></span>
+                                    <span class="theme-option-label">Original</span>
+                                    <span class="theme-check" aria-hidden="true">✓</span>
+                                </button>
+                                <button type="button" class="theme-option" role="menuitemradio"
+                                    aria-checked="false" data-theme-value="blue">
+                                    <span class="theme-swatch theme-swatch-blue" aria-hidden="true"></span>
+                                    <span class="theme-option-label">Royal Blue</span>
+                                    <span class="theme-check" aria-hidden="true">✓</span>
+                                </button>
+                                <button type="button" class="theme-option" role="menuitemradio"
+                                    aria-checked="false" data-theme-value="olive">
+                                    <span class="theme-swatch theme-swatch-olive" aria-hidden="true"></span>
+                                    <span class="theme-option-label">Olive Green</span>
+                                    <span class="theme-check" aria-hidden="true">✓</span>
+                                </button>
+                                <button type="button" class="theme-option" role="menuitemradio"
+                                    aria-checked="false" data-theme-value="purple">
+                                    <span class="theme-swatch theme-swatch-purple" aria-hidden="true"></span>
+                                    <span class="theme-option-label">Royal Purple</span>
+                                    <span class="theme-check" aria-hidden="true">✓</span>
+                                </button>
+                            </div>
                         </li>
 
                     </ul>
@@ -153,6 +185,7 @@
 
                 <div class="carousel-inner">
 
+                    
 
 
                     <div class="carousel-item active slide-1">
@@ -264,7 +297,6 @@
                 </div>
 
 
-                <!-- MARQUEE -->
                 <div class="announcement-marquee">
                     <marquee behavior="scroll" direction="left" scrollamount="6">
                         📢 Welcome to St. Thomas Orthodox Syrian Church
