@@ -1209,11 +1209,12 @@ html[data-design="modern"] #churchCarousel .carousel-control-next-icon {
 }
 
 html[data-design="modern"] #churchCarousel .carousel-indicators {
-    bottom: 50px;
+    bottom: 58px;
 }
 
 html[data-design="modern"] #churchCarousel .carousel-indicators [data-bs-target] {
-    background-color: var(--t-primary);
+    background-color: #FFFFFF;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.55);
 }
 
 html[data-design="modern"] #churchCarousel .announcement-marquee {
@@ -1713,15 +1714,15 @@ html[data-design="liturgical"] #churchCarousel .btn-warning:hover {
 }
 
 html[data-design="liturgical"] #churchCarousel .announcement-marquee {
-    bottom: clamp(40px, 6vw, 76px);
-    background-color: rgba(20, 14, 9, 0.68);
-    border-top: 1px solid rgba(226, 188, 100, 0.4);
-    border-bottom: 1px solid rgba(226, 188, 100, 0.4);
+    bottom: clamp(82px, 8vw, 114px);
+    background-color: rgba(20, 14, 9, 0.72);
+    border-top: 1px solid rgba(226, 188, 100, 0.45);
+    border-bottom: 1px solid rgba(226, 188, 100, 0.45);
     border-radius: 0;
 }
 
 html[data-design="liturgical"] #churchCarousel .carousel-indicators {
-    bottom: clamp(20px, 3vw, 40px);
+    bottom: clamp(46px, 5.5vw, 76px);
     z-index: 25;
 }
 
