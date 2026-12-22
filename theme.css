@@ -1,15 +1,94 @@
 /* ============================================================
-   Theme Switcher & Colour Shades
-   Original design stays untouched (no data-theme attribute).
-   Shades: Royal Blue (#1F4E85), Olive Green (#4A5D23), Royal Purple (#52307C)
+   St. Thomas Orthodox Syrian Church
+   Colour Themes & Design Layout Switcher
+   ------------------------------------------------------------
+   Colour themes (data-theme on <html>):
+     - (none) / original : Heritage Maroon & Warm Cream (default)
+     - blue              : Royal Blue
+     - olive             : Olive Green
+     - purple            : Royal Purple
+
+   Design layouts (data-design on <html>):
+     - (none) / classic  : Original site layout (unchanged)
+     - modern            : Light, airy editorial (warm linen + rounded hero showcase)
+     - liturgical        : Sacred parchment editorial (serif + wave hero + gold accents)
+     - sanctuary         : Creative candlelit cathedral dark (sharp frames + gold rules)
    ============================================================ */
 
-/* --- Theme Palettes --- */
+
+/* ============================================================
+   1. DESIGN TOKENS (CSS Custom Properties)
+   ============================================================ */
+
+:root {
+    /* Core palette — Original Heritage Maroon */
+    --t-primary: #6B1F2A;
+    --t-primary-hover: #531620;
+    --t-primary-deep: #240B05;
+    --t-primary-bright: #D98B95;
+    --t-primary-soft: #F7ECEE;
+    --t-primary-border: #D9BAC0;
+
+    /* Light & header tokens */
+    --t-header-bg: #F5EFE3;
+    --t-header-text: #240B05;
+    --t-header-accent: #6B1F2A;
+    --t-page-bg: #F5F7FA;
+    --t-surface: #FFFFFF;
+    --t-surface-alt: #F3ECE7;
+    --t-card-border: #DFD2CC;
+    --t-text-body: #2D2322;
+    --t-text-muted: #5A4B49;
+    --t-footer-text: #F2E8E5;
+    --t-focus-ring: rgba(107, 31, 42, 0.35);
+    --t-marquee-bg: rgba(36, 11, 5, 0.78);
+
+    /* Sacred gold accents */
+    --t-gold: #C59D3F;
+    --t-gold-bright: #E2BC64;
+    --t-gold-deep: #8C6A1E;
+    --t-gold-ink: #1C1408;
+
+    /* Hero gradient overlay variables */
+    --hero-1: rgba(36, 11, 5, 0.56);
+    --hero-2: rgba(107, 31, 42, 0.42);
+    --hero-3: rgba(20, 8, 6, 0.76);
+
+    /* Modern layout (warm airy linen) */
+    --m-canvas: #F8F6F2;
+    --m-canvas-alt: #EFECE5;
+    --m-hero-bg: #F5F2EC;
+    --m-hero-swoosh: #EBE6DC;
+    --m-border: #E2DDD3;
+    --m-ink: #22303C;
+    --m-muted: #56616A;
+
+    /* Liturgical layout (warm parchment) */
+    --l-parchment: #F3EEE5;
+    --l-parchment-alt: #EAE3D5;
+    --l-line: #D4CBB8;
+    --l-ink: #241C16;
+    --l-muted: #52473D;
+
+    /* Sanctuary layout (candlelit burgundy-night) */
+    --s-bg: #130C0D;
+    --s-surface: #1D1315;
+    --s-surface-alt: #25171A;
+    --s-border: #4A2B31;
+    --s-accent: #C75D6E;
+    --s-text: #F5EFE6;
+    --s-muted: #CEC3B8;
+
+    /* Typography stacks (system-safe, zero external dependencies) */
+    --font-serif: "Palatino Linotype", "Book Antiqua", Georgia, Cambria, "Times New Roman", serif;
+    --font-sans: "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+}
 
 html[data-theme="blue"] {
     --t-primary: #1F4E85;
     --t-primary-hover: #163A66;
     --t-primary-deep: #102B4D;
+    --t-primary-bright: #8EB8EA;
     --t-primary-soft: #E8F0FA;
     --t-primary-border: #B8CEE8;
     --t-header-bg: #EDF3FA;
@@ -23,13 +102,40 @@ html[data-theme="blue"] {
     --t-text-muted: #46556B;
     --t-footer-text: #E4EEF9;
     --t-focus-ring: rgba(31, 78, 133, 0.35);
-    --t-marquee-bg: rgba(16, 43, 77, 0.82);
+    --t-marquee-bg: rgba(16, 43, 77, 0.84);
+
+    --hero-1: rgba(16, 43, 77, 0.62);
+    --hero-2: rgba(31, 78, 133, 0.44);
+    --hero-3: rgba(9, 24, 44, 0.80);
+
+    --m-canvas: #F5F7FA;
+    --m-canvas-alt: #E9EFF7;
+    --m-hero-bg: #F1F5FA;
+    --m-hero-swoosh: #E3EAF4;
+    --m-border: #D5DFEC;
+    --m-ink: #172B42;
+    --m-muted: #4A5A6D;
+
+    --l-parchment: #EEF2F7;
+    --l-parchment-alt: #E3EAF2;
+    --l-line: #C5D0DF;
+    --l-ink: #14243A;
+    --l-muted: #415166;
+
+    --s-bg: #0B111C;
+    --s-surface: #121B2B;
+    --s-surface-alt: #19253A;
+    --s-border: #2C4366;
+    --s-accent: #6EA4E0;
+    --s-text: #EEF3FA;
+    --s-muted: #C0CDE0;
 }
 
 html[data-theme="olive"] {
     --t-primary: #4A5D23;
     --t-primary-hover: #384719;
     --t-primary-deep: #263210;
+    --t-primary-bright: #B4CB81;
     --t-primary-soft: #EEF2E4;
     --t-primary-border: #C5D2AA;
     --t-header-bg: #F2F5EA;
@@ -43,13 +149,40 @@ html[data-theme="olive"] {
     --t-text-muted: #4B543D;
     --t-footer-text: #E8EEDC;
     --t-focus-ring: rgba(74, 93, 35, 0.35);
-    --t-marquee-bg: rgba(38, 50, 16, 0.82);
+    --t-marquee-bg: rgba(38, 50, 16, 0.84);
+
+    --hero-1: rgba(38, 50, 16, 0.62);
+    --hero-2: rgba(74, 93, 35, 0.42);
+    --hero-3: rgba(20, 28, 9, 0.80);
+
+    --m-canvas: #F6F7F2;
+    --m-canvas-alt: #ECEFE4;
+    --m-hero-bg: #F3F4ED;
+    --m-hero-swoosh: #E5E8DA;
+    --m-border: #D8DEC9;
+    --m-ink: #252E18;
+    --m-muted: #505A40;
+
+    --l-parchment: #F1F2EA;
+    --l-parchment-alt: #E6E8DB;
+    --l-line: #CBD0BA;
+    --l-ink: #232B15;
+    --l-muted: #4B533B;
+
+    --s-bg: #0E120A;
+    --s-surface: #161C11;
+    --s-surface-alt: #1E2617;
+    --s-border: #3B4B28;
+    --s-accent: #9EC05E;
+    --s-text: #F2F4EC;
+    --s-muted: #C7CEB9;
 }
 
 html[data-theme="purple"] {
     --t-primary: #52307C;
     --t-primary-hover: #3E2261;
     --t-primary-deep: #2B1547;
+    --t-primary-bright: #C1A0EB;
     --t-primary-soft: #F1ECF7;
     --t-primary-border: #CDBCE0;
     --t-header-bg: #F3EFF8;
@@ -63,11 +196,40 @@ html[data-theme="purple"] {
     --t-text-muted: #504361;
     --t-footer-text: #ECE4F6;
     --t-focus-ring: rgba(82, 48, 124, 0.35);
-    --t-marquee-bg: rgba(43, 21, 71, 0.82);
+    --t-marquee-bg: rgba(43, 21, 71, 0.84);
+
+    --hero-1: rgba(43, 21, 71, 0.64);
+    --hero-2: rgba(82, 48, 124, 0.44);
+    --hero-3: rgba(24, 11, 41, 0.82);
+
+    --m-canvas: #F7F5FA;
+    --m-canvas-alt: #ECE7F3;
+    --m-hero-bg: #F4F1F8;
+    --m-hero-swoosh: #E7E0F0;
+    --m-border: #D9D0E5;
+    --m-ink: #27193B;
+    --m-muted: #554769;
+
+    --l-parchment: #F2EFF6;
+    --l-parchment-alt: #E7E1EF;
+    --l-line: #CEC4DC;
+    --l-ink: #26163B;
+    --l-muted: #4E3E63;
+
+    --s-bg: #100B17;
+    --s-surface: #181124;
+    --s-surface-alt: #221833;
+    --s-border: #432F63;
+    --s-accent: #B38AE6;
+    --s-text: #F3EFF8;
+    --s-muted: #CBC1D9;
 }
 
 
-/* --- Palette Icon & Dropdown Menu (works in every shade incl. Original) --- */
+/* ============================================================
+   2. PALETTE SWITCHER BUTTON & TWO-GROUP DROPDOWN MENU
+   (Works across every colour theme and design layout)
+   ============================================================ */
 
 .theme-switcher {
     position: relative;
@@ -75,34 +237,56 @@ html[data-theme="purple"] {
     align-items: center;
 }
 
+.theme-switcher-floating {
+    position: fixed;
+    top: 18px;
+    right: 22px;
+    z-index: 1200;
+}
+
 .theme-toggle-btn {
     background: transparent;
-    border: 1px solid rgba(36, 11, 5, 0.2);
+    color: var(--t-header-text);
+    border: 1px solid rgba(36, 11, 5, 0.24);
     border-radius: 50%;
-    width: 36px;
-    height: 36px;
+    width: 38px;
+    height: 38px;
     padding: 0;
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    font-size: 18px;
     line-height: 1;
     cursor: pointer;
-    transition: background-color 0.2s ease, border-color 0.2s ease;
+    transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+.theme-toggle-btn svg {
+    display: block;
+    width: 18px;
+    height: 18px;
 }
 
 .theme-toggle-btn:hover {
     background-color: rgba(36, 11, 5, 0.08);
-    border-color: rgba(36, 11, 5, 0.4);
+    border-color: rgba(36, 11, 5, 0.45);
+    transform: scale(1.04);
 }
 
 .theme-toggle-btn:focus-visible {
-    outline: 2px solid #240B05;
+    outline: 2px solid var(--t-primary);
     outline-offset: 2px;
 }
 
+.theme-switcher-floating .theme-toggle-btn {
+    background-color: var(--t-surface);
+    color: var(--t-primary);
+    border-color: var(--t-primary-border);
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
+}
+
 .church-navbar.transparent-navbar.scrolled .theme-toggle-btn {
-    border-color: rgba(255, 255, 255, 0.45);
+    color: #FFFFFF;
+    border-color: rgba(255, 255, 255, 0.5);
 }
 
 .church-navbar.transparent-navbar.scrolled .theme-toggle-btn:hover {
@@ -115,6 +299,7 @@ html[data-theme="purple"] {
 }
 
 html[data-theme] .church-navbar.transparent-navbar .theme-toggle-btn {
+    color: var(--t-header-text);
     border-color: var(--t-primary-border);
 }
 
@@ -123,12 +308,9 @@ html[data-theme] .church-navbar.transparent-navbar .theme-toggle-btn:hover {
     border-color: var(--t-primary);
 }
 
-html[data-theme] .church-navbar.transparent-navbar .theme-toggle-btn:focus-visible {
-    outline-color: var(--t-primary);
-}
-
 html[data-theme] .church-navbar.transparent-navbar.scrolled .theme-toggle-btn {
-    border-color: rgba(255, 255, 255, 0.45);
+    color: #FFFFFF;
+    border-color: rgba(255, 255, 255, 0.5);
 }
 
 html[data-theme] .church-navbar.transparent-navbar.scrolled .theme-toggle-btn:hover {
@@ -136,38 +318,58 @@ html[data-theme] .church-navbar.transparent-navbar.scrolled .theme-toggle-btn:ho
     border-color: #FFFFFF;
 }
 
-html[data-theme] .church-navbar.transparent-navbar.scrolled .theme-toggle-btn:focus-visible {
-    outline-color: #FFFFFF;
-}
-
 .theme-menu {
     position: absolute;
-    top: calc(100% + 8px);
+    top: calc(100% + 10px);
     right: 0;
-    z-index: 1100;
-    min-width: 195px;
-    padding: 6px;
+    z-index: 1250;
+    min-width: 224px;
+    padding: 8px;
     background-color: #FFFFFF;
+    color: #1F2937;
     border: 1px solid rgba(0, 0, 0, 0.12);
-    border-radius: 10px;
-    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.18);
+    border-radius: 12px;
+    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.22);
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    font-family: var(--font-sans);
+}
+
+.theme-menu[hidden] {
+    display: none !important;
+}
+
+.theme-menu-section {
     display: flex;
     flex-direction: column;
     gap: 2px;
 }
 
-.theme-menu[hidden] {
-    display: none;
+.theme-menu-heading {
+    padding: 5px 10px 4px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #6B7280;
+}
+
+.theme-menu-divider {
+    height: 1px;
+    margin: 6px 6px;
+    background-color: #E5E7EB;
 }
 
 .theme-option {
     width: 100%;
     padding: 8px 10px;
     border: none;
-    border-radius: 7px;
+    border-radius: 8px;
     background: transparent;
     color: #1F2937;
-    font-size: 14px;
+    font-family: var(--font-sans);
+    font-size: 13.5px;
     font-weight: 500;
     line-height: 1.3;
     text-align: left;
@@ -184,23 +386,14 @@ html[data-theme] .church-navbar.transparent-navbar.scrolled .theme-toggle-btn:fo
 }
 
 .theme-option:focus-visible {
-    outline: 2px solid #6B1F2A;
+    outline: 2px solid var(--t-primary);
     outline-offset: -2px;
 }
 
 .theme-option.is-active {
-    background-color: rgba(107, 31, 42, 0.10);
-    color: #6B1F2A;
-    font-weight: 700;
-}
-
-html[data-theme] .theme-option:focus-visible {
-    outline-color: var(--t-primary);
-}
-
-html[data-theme] .theme-option.is-active {
     background-color: var(--t-primary-soft);
     color: var(--t-primary);
+    font-weight: 700;
 }
 
 .theme-swatch {
@@ -211,20 +404,42 @@ html[data-theme] .theme-option.is-active {
     border: 1px solid rgba(0, 0, 0, 0.22);
 }
 
-.theme-swatch-original {
-    background-color: #6B1F2A;
+.theme-swatch-original { background-color: #6B1F2A; }
+.theme-swatch-blue     { background-color: #1F4E85; }
+.theme-swatch-olive    { background-color: #4A5D23; }
+.theme-swatch-purple   { background-color: #52307C; }
+
+/* Mini preview badges for each layout */
+.theme-design-icon {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+    border-radius: 4px;
+    border: 1.5px solid rgba(0, 0, 0, 0.28);
+    display: inline-block;
+    position: relative;
 }
 
-.theme-swatch-blue {
-    background-color: #1F4E85;
+.theme-design-classic {
+    background: linear-gradient(180deg, #F5EFE3 0 38%, #6B1F2A 38% 100%);
 }
 
-.theme-swatch-olive {
-    background-color: #4A5D23;
+.theme-design-modern {
+    border-radius: 6px;
+    background: linear-gradient(180deg, #FFFFFF 0 58%, #D8D2C5 58% 100%);
+    border-color: #A69D8D;
 }
 
-.theme-swatch-purple {
-    background-color: #52307C;
+.theme-design-liturgical {
+    border-radius: 1px;
+    background: linear-gradient(180deg, #2D2218 0 48%, #C59D3F 48% 58%, #F3EEE5 58% 100%);
+    border-color: #9B7724;
+}
+
+.theme-design-sanctuary {
+    border-radius: 0;
+    background: #140E10;
+    border: 2px solid #DFB454;
 }
 
 .theme-option-label {
@@ -243,22 +458,61 @@ html[data-theme] .theme-option.is-active {
 }
 
 @media (max-width: 991.98px) {
-    .theme-switcher {
+    .church-navbar .theme-switcher {
         flex-direction: column;
         align-items: flex-start;
     }
 
-    .theme-menu {
+    .church-navbar .theme-menu {
         position: static;
         margin-top: 8px;
         width: 100%;
-        max-width: 240px;
+        max-width: 260px;
     }
 }
 
+/* Keep menu crisp and readable even in dark Sanctuary mode */
+html[data-design="sanctuary"] .theme-menu {
+    background-color: var(--s-surface);
+    color: var(--s-text);
+    border: 1px solid var(--t-gold);
+    border-radius: 0;
+    box-shadow: 0 18px 42px rgba(0, 0, 0, 0.65);
+}
+
+html[data-design="sanctuary"] .theme-menu-heading {
+    color: var(--t-gold-bright);
+}
+
+html[data-design="sanctuary"] .theme-menu-divider {
+    background-color: var(--s-border);
+}
+
+html[data-design="sanctuary"] .theme-option {
+    color: var(--s-text);
+    border-radius: 0;
+}
+
+html[data-design="sanctuary"] .theme-option:hover {
+    background-color: var(--s-surface-alt);
+    color: #FFFFFF;
+}
+
+html[data-design="sanctuary"] .theme-option.is-active {
+    background-color: rgba(226, 188, 100, 0.16);
+    color: var(--t-gold-bright);
+}
+
+html[data-design="sanctuary"] .theme-swatch {
+    border-color: rgba(255, 255, 255, 0.35);
+}
+
+
+/* ============================================================
+   3. COLOUR THEME OVERRIDES (Classic layout keeps original geometry)
+   ============================================================ */
 
 /* --- Header (before scrolling) --- */
-
 html[data-theme] .church-navbar.transparent-navbar {
     background-color: var(--t-header-bg) !important;
     border-bottom: 1px solid var(--t-primary-border);
@@ -308,9 +562,7 @@ html[data-theme] .church-navbar.transparent-navbar .dropdown-item:focus {
     color: #FFFFFF;
 }
 
-
 /* --- Header (after scrolling) --- */
-
 html[data-theme] .church-navbar.transparent-navbar.scrolled {
     background-color: var(--t-primary-deep) !important;
     border-bottom-color: transparent;
@@ -325,7 +577,7 @@ html[data-theme] .church-navbar.transparent-navbar.scrolled .church-donate-btn {
 }
 
 html[data-theme] .church-navbar.transparent-navbar.scrolled .church-cross {
-    color: #F4C542 !important;
+    color: var(--t-gold-bright) !important;
 }
 
 html[data-theme] .church-navbar.transparent-navbar.scrolled .nav-link:hover,
@@ -350,9 +602,20 @@ html[data-theme] .church-navbar.transparent-navbar.scrolled .navbar-toggler-icon
     filter: invert(1) brightness(1.1);
 }
 
+/* --- Hero Gradient Tint on Colour Themes --- */
+html[data-theme] #churchCarousel .slide-1 {
+    background-image: linear-gradient(135deg, var(--hero-1) 0%, var(--hero-2) 55%, var(--hero-3) 100%), url("images/church.jpg");
+}
+
+html[data-theme] #churchCarousel .slide-2 {
+    background-image: linear-gradient(135deg, var(--hero-1) 0%, var(--hero-2) 55%, var(--hero-3) 100%), url("images/church1.jpg");
+}
+
+html[data-theme] #churchCarousel .slide-3 {
+    background-image: linear-gradient(135deg, var(--hero-1) 0%, var(--hero-2) 55%, var(--hero-3) 100%), url("images/church2.jpg");
+}
 
 /* --- Page & Section Backgrounds --- */
-
 html[data-theme] body {
     background-color: var(--t-page-bg);
     color: var(--t-text-body);
@@ -384,9 +647,7 @@ html[data-theme] #churchCarousel .announcement-marquee {
     color: #FFFFFF;
 }
 
-
 /* --- Headings, Labels & Readable Body Text --- */
-
 html[data-theme] .section-label,
 html[data-theme] .donate-label,
 html[data-theme] .qurbana-label,
@@ -463,18 +724,13 @@ html[data-theme] #about .highlight-item:hover p {
     color: var(--t-text-muted) !important;
 }
 
-html[data-theme] .donation-points div {
-    color: var(--t-text-body);
-}
-
+html[data-theme] .donation-points div,
 html[data-theme] .quick-access-card,
 html[data-theme] .quick-access-card:hover {
     color: var(--t-text-body);
 }
 
-
 /* --- Cards & Accents --- */
-
 html[data-theme] .worship-card,
 html[data-theme] .news-card,
 html[data-theme] .announcement-card,
@@ -540,9 +796,7 @@ html[data-theme] .modal-header {
     border-bottom-color: var(--t-card-border);
 }
 
-
 /* --- Date Boxes --- */
-
 html[data-theme] .date-box,
 html[data-theme] .event-date,
 html[data-theme] .event-announcement-date {
@@ -569,9 +823,7 @@ html[data-theme] .announcement-date .month {
     color: var(--t-header-text);
 }
 
-
 /* --- Buttons --- */
-
 html[data-theme] .btn-primary,
 html[data-theme] .contact-form-card .btn-primary,
 html[data-theme] .read-more-btn,
@@ -631,9 +883,7 @@ html[data-theme] .back-home:focus {
     color: #FFFFFF;
 }
 
-
 /* --- Footer --- */
-
 html[data-theme] .simple-footer,
 html[data-theme] .footer {
     background-color: var(--t-primary-deep) !important;
@@ -655,4 +905,1778 @@ html[data-theme] .footer-social a:hover,
 html[data-theme] .footer-social a:focus {
     background-color: #FFFFFF;
     color: var(--t-primary-deep);
+}
+
+
+/* ============================================================
+   4. SHARED RESPONSIVE SAFETY FOR ALL NEW DESIGN LAYOUTS
+   ============================================================ */
+
+html[data-design] {
+    overflow-x: clip;
+}
+
+html[data-design] body {
+    overflow-x: clip;
+}
+
+html[data-design] > body > .container-fluid {
+    padding-left: 0;
+    padding-right: 0;
+}
+
+html[data-design] .dates-list .date-item:nth-child(1) .date-time,
+html[data-design] .dates-list .date-item:nth-child(2) .date-time,
+html[data-design] .parish-meeting-time,
+html[data-design] .sunday-worship-announcement .announcement-time {
+    top: 0 !important;
+    position: static !important;
+}
+
+html[data-design] .parish-meeting-text {
+    transform: none !important;
+}
+
+html[data-design] #donate .donate-card,
+html[data-design] #donate .col-lg-7 {
+    top: 0 !important;
+    padding-top: 0 !important;
+}
+
+@media (max-width: 991.98px) {
+    html[data-design] #contact .container > .row:first-child {
+        flex-direction: column !important;
+    }
+
+    html[data-design] #contact .container > .row:first-child > .col-lg-5,
+    html[data-design] #contact .container > .row:first-child > .col-lg-7 {
+        width: 100% !important;
+    }
+}
+
+
+/* ============================================================
+   5. DESIGN LAYOUT: MODERN (Ref 1 — Airy Warm Linen Editorial)
+   Inspired by warm off-white canvas, deep slate typography,
+   muted accent pill buttons & rounded gallery-framed hero photo.
+   ============================================================ */
+
+html[data-design="modern"] body {
+    font-family: var(--font-sans);
+    background-color: var(--m-canvas);
+    color: var(--m-ink);
+}
+
+/* --- Minimal Airy Navbar --- */
+html[data-design="modern"] .church-navbar.transparent-navbar {
+    background-color: rgba(248, 246, 242, 0.94) !important;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--m-border);
+    padding: 14px 0;
+}
+
+html[data-design="modern"] .church-navbar.transparent-navbar .navbar-brand strong,
+html[data-design="modern"] .church-navbar.transparent-navbar .navbar-brand small,
+html[data-design="modern"] .church-navbar.transparent-navbar .nav-link {
+    color: var(--m-ink) !important;
+}
+
+html[data-design="modern"] .church-navbar.transparent-navbar .nav-link {
+    font-size: 13.5px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+
+html[data-design="modern"] .church-navbar.transparent-navbar .church-cross {
+    color: var(--t-primary) !important;
+}
+
+html[data-design="modern"] .church-navbar.transparent-navbar .nav-link:hover,
+html[data-design="modern"] .church-navbar.transparent-navbar .nav-link.active {
+    color: var(--t-primary) !important;
+}
+
+html[data-design="modern"] .church-navbar.transparent-navbar .nav-link::after {
+    background-color: var(--t-primary);
+}
+
+html[data-design="modern"] .church-navbar.transparent-navbar .church-donate-btn {
+    background-color: var(--t-primary);
+    color: #FFFFFF !important;
+    border: none;
+    border-radius: 999px;
+    padding: 8px 20px;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+}
+
+html[data-design="modern"] .church-navbar.transparent-navbar .church-donate-btn:hover {
+    background-color: var(--t-primary-hover);
+    color: #FFFFFF !important;
+}
+
+html[data-design="modern"] .church-navbar.transparent-navbar .theme-toggle-btn {
+    color: var(--m-ink);
+    border-color: var(--m-border);
+    background-color: #FFFFFF;
+}
+
+html[data-design="modern"] .church-navbar.transparent-navbar.scrolled {
+    background-color: rgba(255, 255, 255, 0.96) !important;
+    border-bottom: 1px solid var(--m-border);
+    box-shadow: 0 4px 20px rgba(20, 28, 36, 0.06) !important;
+}
+
+html[data-design="modern"] .church-navbar.transparent-navbar.scrolled .navbar-brand,
+html[data-design="modern"] .church-navbar.transparent-navbar.scrolled .navbar-brand *,
+html[data-design="modern"] .church-navbar.transparent-navbar.scrolled .nav-link {
+    color: var(--m-ink) !important;
+}
+
+html[data-design="modern"] .church-navbar.transparent-navbar.scrolled .church-cross {
+    color: var(--t-primary) !important;
+}
+
+html[data-design="modern"] .church-navbar.transparent-navbar.scrolled .church-donate-btn {
+    background-color: var(--t-primary);
+    color: #FFFFFF !important;
+}
+
+html[data-design="modern"] .church-navbar.transparent-navbar.scrolled .theme-toggle-btn {
+    color: var(--m-ink);
+    border-color: var(--m-border);
+    background-color: var(--m-canvas);
+}
+
+html[data-design="modern"] .church-navbar.transparent-navbar.scrolled .navbar-toggler {
+    border-color: var(--m-border);
+}
+
+html[data-design="modern"] .church-navbar.transparent-navbar.scrolled .navbar-toggler-icon {
+    filter: none;
+}
+
+/* --- Centered Editorial Hero + Rounded Photo Showcase Below --- */
+html[data-design="modern"] #home {
+    height: auto !important;
+    min-height: 0;
+    background-color: var(--m-hero-bg);
+    padding: 0 !important;
+}
+
+html[data-design="modern"] #churchCarousel {
+    height: auto !important;
+    background-color: var(--m-hero-bg);
+}
+
+html[data-design="modern"] #churchCarousel .carousel-inner {
+    height: auto;
+}
+
+html[data-design="modern"] #churchCarousel .carousel-item {
+    height: auto !important;
+    min-height: 760px;
+    padding: 132px 24px 86px;
+    background-color: var(--m-hero-bg) !important;
+    background-image: none !important;
+    position: relative;
+    overflow: hidden;
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 36px;
+}
+
+html[data-design="modern"] #churchCarousel .carousel-item.active,
+html[data-design="modern"] #churchCarousel .carousel-item-next,
+html[data-design="modern"] #churchCarousel .carousel-item-prev {
+    display: flex;
+}
+
+/* Subtle organic swoosh shape behind centered text (echoes Ref 1) */
+html[data-design="modern"] #churchCarousel .carousel-item::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+        radial-gradient(ellipse 60% 42% at 10% 35%, var(--m-hero-swoosh) 0%, transparent 70%),
+        radial-gradient(ellipse 52% 40% at 92% 18%, var(--m-hero-swoosh) 0%, transparent 72%);
+    pointer-events: none;
+    z-index: 0;
+}
+
+/* Rounded photo frame showcased cleanly beneath hero headline */
+html[data-design="modern"] #churchCarousel .carousel-item::after {
+    content: "";
+    position: relative;
+    z-index: 1;
+    width: min(1160px, 100%);
+    height: clamp(240px, 38vw, 440px);
+    border-radius: 22px;
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+    box-shadow: 0 18px 44px rgba(20, 28, 36, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.7);
+}
+
+html[data-design="modern"] #churchCarousel .slide-1::after {
+    background-image: url("images/church.jpg");
+}
+
+html[data-design="modern"] #churchCarousel .slide-2::after {
+    background-image: url("images/church1.jpg");
+}
+
+html[data-design="modern"] #churchCarousel .slide-3::after {
+    background-image: url("images/church2.jpg");
+}
+
+html[data-design="modern"] #churchCarousel .carousel-wide-container {
+    position: relative;
+    z-index: 2;
+    height: auto !important;
+    max-width: 780px !important;
+    margin: 0 auto !important;
+    padding: 0 12px !important;
+    text-align: center;
+}
+
+html[data-design="modern"] #churchCarousel .carousel-item .row {
+    height: auto !important;
+    justify-content: center;
+}
+
+html[data-design="modern"] #churchCarousel .carousel-item .col-lg-8 {
+    width: 100%;
+    max-width: 740px;
+    color: var(--m-ink) !important;
+    text-align: center;
+}
+
+html[data-design="modern"] #churchCarousel .carousel-item .text-uppercase {
+    color: var(--t-primary) !important;
+    font-size: 12.5px;
+    letter-spacing: 0.18em;
+    margin-bottom: 14px;
+}
+
+html[data-design="modern"] #churchCarousel .carousel-item h1 {
+    color: var(--m-ink) !important;
+    font-size: clamp(2.1rem, 4.6vw, 3.6rem);
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+}
+
+html[data-design="modern"] #churchCarousel .carousel-item .lead {
+    color: var(--m-muted) !important;
+    font-size: 1.08rem;
+    font-weight: 400;
+    max-width: 560px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+html[data-design="modern"] #churchCarousel .hero-btn,
+html[data-design="modern"] #churchCarousel .btn-warning {
+    background-color: var(--t-primary) !important;
+    border-color: var(--t-primary) !important;
+    color: #FFFFFF !important;
+    border-radius: 999px;
+    padding: 12px 30px;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    box-shadow: none;
+}
+
+html[data-design="modern"] #churchCarousel .hero-btn:hover,
+html[data-design="modern"] #churchCarousel .btn-warning:hover {
+    background-color: var(--t-primary-hover) !important;
+    border-color: var(--t-primary-hover) !important;
+    transform: translateY(-1px);
+}
+
+html[data-design="modern"] #churchCarousel .carousel-control-prev-icon,
+html[data-design="modern"] #churchCarousel .carousel-control-next-icon {
+    filter: invert(0.35);
+}
+
+html[data-design="modern"] #churchCarousel .carousel-indicators {
+    bottom: 50px;
+}
+
+html[data-design="modern"] #churchCarousel .carousel-indicators [data-bs-target] {
+    background-color: var(--t-primary);
+}
+
+html[data-design="modern"] #churchCarousel .announcement-marquee {
+    bottom: 0;
+    left: 0;
+    right: 0;
+    border-radius: 0;
+    background-color: var(--t-primary-deep);
+    color: #FFFFFF;
+    padding: 10px 24px;
+}
+
+/* --- Generous Airy Section Rhythm & Left-Aligned Headings --- */
+html[data-design="modern"] section:not(#home) {
+    padding-top: 72px !important;
+    padding-bottom: 72px !important;
+}
+
+html[data-design="modern"] .quick-access-section,
+html[data-design="modern"] .vicar-section,
+html[data-design="modern"] .worship-section,
+html[data-design="modern"] .announcements-section,
+html[data-design="modern"] .important-dates-section,
+html[data-design="modern"] #contact.bg-light {
+    background-color: var(--m-canvas) !important;
+}
+
+html[data-design="modern"] #about,
+html[data-design="modern"] .news-section,
+html[data-design="modern"] .management-section,
+html[data-design="modern"] #donate.donate-section,
+html[data-design="modern"] #gallery {
+    background-color: #FFFFFF !important;
+}
+
+html[data-design="modern"] .section-title,
+html[data-design="modern"] #gallery h2,
+html[data-design="modern"] .vicar-section h2,
+html[data-design="modern"] .about-title,
+html[data-design="modern"] .donate-title {
+    color: var(--m-ink);
+    letter-spacing: -0.02em;
+    font-weight: 700;
+}
+
+html[data-design="modern"] .section-label,
+html[data-design="modern"] .donate-label,
+html[data-design="modern"] .qurbana-label,
+html[data-design="modern"] #gallery .text-primary {
+    color: var(--t-primary) !important;
+    font-size: 12px;
+    letter-spacing: 0.16em;
+    font-weight: 700;
+}
+
+html[data-design="modern"] .worship-section .text-center.mb-5,
+html[data-design="modern"] .news-section .text-center.mb-5,
+html[data-design="modern"] .announcements-section .text-center.mb-5,
+html[data-design="modern"] .management-section .text-center.mb-5,
+html[data-design="modern"] .important-dates-section .text-center.mb-5,
+html[data-design="modern"] #gallery .text-center.mb-4 {
+    text-align: left !important;
+}
+
+html[data-design="modern"] #gallery .text-center.mb-4 p.mx-auto {
+    margin-left: 0 !important;
+}
+
+html[data-design="modern"] #gallery .text-center.mb-5 {
+    text-align: left !important;
+}
+
+/* --- Airy Hairline-Bordered Cards (Zero Heavy Shadows) --- */
+html[data-design="modern"] .quick-access-card {
+    background: #FFFFFF;
+    border: 1px solid var(--m-border);
+    border-radius: 16px;
+    box-shadow: none;
+    padding: 24px 18px;
+    transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+html[data-design="modern"] .quick-access-card:hover {
+    border-color: var(--t-primary);
+    box-shadow: none;
+    transform: translateY(-2px);
+}
+
+html[data-design="modern"] .vicar-section .vicar-image {
+    margin-top: 0 !important;
+}
+
+html[data-design="modern"] .vicar-section .row > .col-lg-6:last-child {
+    padding-top: 12px !important;
+}
+
+html[data-design="modern"] .vicar-section .vicar-image img {
+    border-radius: 20px;
+}
+
+html[data-design="modern"] #about .about-highlight {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin-top: 0;
+}
+
+html[data-design="modern"] #about .highlight-item {
+    background-color: var(--m-canvas) !important;
+    border: 1px solid var(--m-border) !important;
+    border-radius: 16px !important;
+    padding: 18px 22px !important;
+}
+
+html[data-design="modern"] .worship-card,
+html[data-design="modern"] .news-card,
+html[data-design="modern"] .announcement-card,
+html[data-design="modern"] .committee-card,
+html[data-design="modern"] .date-item,
+html[data-design="modern"] .contact-location-card {
+    background-color: #FFFFFF;
+    border: 1px solid var(--m-border) !important;
+    border-radius: 16px !important;
+    box-shadow: none !important;
+    transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+html[data-design="modern"] .worship-card:hover,
+html[data-design="modern"] .news-card:hover,
+html[data-design="modern"] .announcement-card:hover,
+html[data-design="modern"] .committee-card:hover,
+html[data-design="modern"] .date-item:hover,
+html[data-design="modern"] .contact-location-card:hover {
+    border-color: var(--t-primary) !important;
+    box-shadow: none !important;
+    transform: translateY(-2px);
+}
+
+html[data-design="modern"] .worship-icon,
+html[data-design="modern"] .donate-icon,
+html[data-design="modern"] .contact-icon {
+    background-color: var(--t-primary-soft);
+    color: var(--t-primary);
+    border: 1px solid var(--t-primary-border);
+    border-radius: 12px;
+}
+
+html[data-design="modern"] .holy-qurbana {
+    background-color: var(--m-canvas-alt) !important;
+    border: 1px solid var(--m-border) !important;
+    border-radius: 20px !important;
+    box-shadow: none !important;
+    padding: 28px 34px;
+}
+
+html[data-design="modern"] .qurbana-icon {
+    background-color: var(--t-primary);
+    color: #FFFFFF;
+}
+
+html[data-design="modern"] .qurbana-time {
+    background-color: #FFFFFF;
+    border: 1px solid var(--m-border);
+    padding: 10px 20px;
+    border-radius: 999px;
+    color: var(--t-primary);
+}
+
+html[data-design="modern"] .news-image,
+html[data-design="modern"] .committee-image {
+    border-radius: 12px;
+}
+
+html[data-design="modern"] .news-card .news-image {
+    border-radius: 15px 15px 0 0;
+}
+
+html[data-design="modern"] .announcement-date {
+    border: 1px solid var(--t-primary-border);
+    background-color: var(--t-primary-soft);
+    border-radius: 12px;
+}
+
+html[data-design="modern"] .announcement-tag {
+    border-radius: 999px;
+    padding: 3px 12px;
+}
+
+/* 2-column airy grid for Important Dates */
+html[data-design="modern"] .dates-list {
+    max-width: 100%;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+
+html[data-design="modern"] .dates-list .date-item {
+    margin-bottom: 0;
+    min-height: 0;
+}
+
+html[data-design="modern"] .date-box {
+    border-radius: 12px;
+    background-color: var(--t-primary);
+}
+
+html[data-design="modern"] #donate .donate-card {
+    background-color: var(--m-canvas) !important;
+    border: 1px solid var(--m-border) !important;
+    border-radius: 20px !important;
+    padding: 32px !important;
+}
+
+html[data-design="modern"] .gallery-item {
+    border-radius: 16px;
+    border: 1px solid var(--m-border);
+}
+
+html[data-design="modern"] .contact-info-card,
+html[data-design="modern"] .contact-form-card {
+    background-color: #FFFFFF !important;
+    border: 1px solid var(--m-border) !important;
+    border-radius: 20px;
+    padding: 32px;
+}
+
+html[data-design="modern"] .map-placeholder {
+    border-radius: 20px;
+    border: 1px solid var(--m-border);
+}
+
+/* Pill buttons across Modern layout */
+html[data-design="modern"] .btn-primary,
+html[data-design="modern"] .btn-outline-primary,
+html[data-design="modern"] .read-more-btn,
+html[data-design="modern"] .back-home {
+    border-radius: 999px;
+}
+
+html[data-design="modern"] .gallery-filter {
+    margin: 4px;
+    padding: 7px 18px;
+}
+
+html[data-design="modern"] .simple-footer {
+    background-color: var(--t-primary-deep) !important;
+    margin-top: 40px !important;
+}
+
+html[data-design="modern"] .under-construction {
+    background-color: var(--m-canvas);
+}
+
+@media (max-width: 991.98px) {
+    html[data-design="modern"] #churchCarousel .carousel-item {
+        min-height: 620px;
+        padding: 112px 18px 74px;
+    }
+
+    html[data-design="modern"] .dates-list {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 575.98px) {
+    html[data-design="modern"] #churchCarousel .carousel-item {
+        min-height: 520px;
+        padding: 100px 14px 66px;
+        gap: 24px;
+    }
+
+    html[data-design="modern"] #churchCarousel .carousel-item::after {
+        height: 220px;
+        border-radius: 14px;
+    }
+
+    html[data-design="modern"] section:not(#home) {
+        padding-top: 48px !important;
+        padding-bottom: 48px !important;
+    }
+
+    html[data-design="modern"] .contact-info-card,
+    html[data-design="modern"] .contact-form-card {
+        padding: 22px;
+    }
+}
+
+
+/* ============================================================
+   6. DESIGN LAYOUT: LITURGICAL (Ref 2 — Sacred Parchment Editorial)
+   Inspired by reverent dark sanctuary hero, antique gold CTA button,
+   organic curved wave transition into cream/parchment band, classic
+   serif headings, hairline dividers & sharp portrait gallery cards.
+   ============================================================ */
+
+html[data-design="liturgical"] body {
+    font-family: var(--font-sans);
+    background-color: var(--l-parchment);
+    color: var(--l-ink);
+}
+
+html[data-design="liturgical"] h1,
+html[data-design="liturgical"] h2,
+html[data-design="liturgical"] h3,
+html[data-design="liturgical"] h4,
+html[data-design="liturgical"] .navbar-brand strong,
+html[data-design="liturgical"] .section-title,
+html[data-design="liturgical"] .about-title,
+html[data-design="liturgical"] .donate-title {
+    font-family: var(--font-serif);
+    font-weight: 600;
+}
+
+/* --- Transparent Sacred Overlay Navbar --- */
+html[data-design="liturgical"] .church-navbar.transparent-navbar {
+    background-color: rgba(16, 12, 9, 0.42) !important;
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    border-bottom: 1px solid rgba(197, 157, 63, 0.28);
+    padding: 16px 0;
+}
+
+html[data-design="liturgical"] .church-navbar.transparent-navbar .navbar-brand,
+html[data-design="liturgical"] .church-navbar.transparent-navbar .navbar-brand strong,
+html[data-design="liturgical"] .church-navbar.transparent-navbar .navbar-brand small,
+html[data-design="liturgical"] .church-navbar.transparent-navbar .nav-link,
+html[data-design="liturgical"] .church-navbar.transparent-navbar .church-donate-btn {
+    color: #FFFFFF !important;
+}
+
+html[data-design="liturgical"] .church-navbar.transparent-navbar .navbar-brand strong {
+    letter-spacing: 0.14em;
+    font-size: 19px;
+}
+
+html[data-design="liturgical"] .church-navbar.transparent-navbar .church-cross {
+    color: var(--t-gold-bright) !important;
+}
+
+html[data-design="liturgical"] .church-navbar.transparent-navbar .nav-link {
+    font-size: 12.5px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+
+html[data-design="liturgical"] .church-navbar.transparent-navbar .nav-link:hover,
+html[data-design="liturgical"] .church-navbar.transparent-navbar .nav-link.active {
+    color: var(--t-gold-bright) !important;
+}
+
+html[data-design="liturgical"] .church-navbar.transparent-navbar .nav-link::after {
+    background-color: var(--t-gold-bright);
+}
+
+html[data-design="liturgical"] .church-navbar.transparent-navbar .church-donate-btn {
+    border: 1px solid var(--t-gold-bright);
+    border-radius: 2px;
+    padding: 7px 18px;
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+}
+
+html[data-design="liturgical"] .church-navbar.transparent-navbar .church-donate-btn:hover {
+    background-color: var(--t-gold-bright);
+    color: var(--t-gold-ink) !important;
+}
+
+html[data-design="liturgical"] .church-navbar.transparent-navbar .theme-toggle-btn {
+    color: #FFFFFF;
+    border-color: rgba(226, 188, 100, 0.55);
+}
+
+html[data-design="liturgical"] .church-navbar.transparent-navbar .theme-toggle-btn:hover {
+    background-color: rgba(226, 188, 100, 0.18);
+    border-color: var(--t-gold-bright);
+}
+
+html[data-design="liturgical"] .church-navbar.transparent-navbar .navbar-toggler {
+    border-color: rgba(255, 255, 255, 0.55);
+}
+
+html[data-design="liturgical"] .church-navbar.transparent-navbar .navbar-toggler-icon {
+    filter: invert(1) brightness(1.1);
+}
+
+html[data-design="liturgical"] .church-navbar.transparent-navbar.scrolled {
+    background-color: var(--t-primary-deep) !important;
+    border-bottom: 1px solid rgba(197, 157, 63, 0.45);
+}
+
+/* --- Full-Bleed Dark Sanctuary Hero with Organic Wave Bottom --- */
+html[data-design="liturgical"] #home {
+    height: 92vh;
+    min-height: 600px;
+    max-height: 820px;
+    position: relative;
+    background-color: var(--l-parchment);
+}
+
+html[data-design="liturgical"] #churchCarousel {
+    height: 100%;
+    position: relative;
+}
+
+html[data-design="liturgical"] #churchCarousel .carousel-item {
+    height: 92vh;
+    min-height: 600px;
+    max-height: 820px;
+}
+
+html[data-design="liturgical"] #churchCarousel .slide-1 {
+    background-image:
+        radial-gradient(ellipse at center, rgba(16, 10, 5, 0.42) 0%, var(--hero-3) 100%),
+        linear-gradient(180deg, var(--hero-1) 0%, var(--hero-2) 55%, var(--hero-3) 100%),
+        url("images/church.jpg");
+}
+
+html[data-design="liturgical"] #churchCarousel .slide-2 {
+    background-image:
+        radial-gradient(ellipse at center, rgba(16, 10, 5, 0.42) 0%, var(--hero-3) 100%),
+        linear-gradient(180deg, var(--hero-1) 0%, var(--hero-2) 55%, var(--hero-3) 100%),
+        url("images/church1.jpg");
+}
+
+html[data-design="liturgical"] #churchCarousel .slide-3 {
+    background-image:
+        radial-gradient(ellipse at center, rgba(16, 10, 5, 0.42) 0%, var(--hero-3) 100%),
+        linear-gradient(180deg, var(--hero-1) 0%, var(--hero-2) 55%, var(--hero-3) 100%),
+        url("images/church2.jpg");
+}
+
+/* Organic gentle curved wave separating hero into parchment section (echoes Ref 2) */
+html[data-design="liturgical"] #churchCarousel::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -1px;
+    height: clamp(32px, 5vw, 68px);
+    background-color: var(--l-parchment);
+    clip-path: ellipse(62% 100% at 50% 100%);
+    z-index: 15;
+    pointer-events: none;
+}
+
+html[data-design="liturgical"] #churchCarousel .carousel-item .row {
+    justify-content: center;
+    text-align: center;
+}
+
+html[data-design="liturgical"] #churchCarousel .carousel-item .col-lg-8 {
+    width: 100%;
+    max-width: 780px;
+}
+
+html[data-design="liturgical"] #churchCarousel .carousel-item .text-uppercase {
+    color: var(--t-gold-bright) !important;
+    letter-spacing: 0.24em;
+    font-size: 13px;
+}
+
+html[data-design="liturgical"] #churchCarousel .carousel-item h1 {
+    font-family: var(--font-serif);
+    font-size: clamp(2.4rem, 5.2vw, 4.2rem);
+    font-weight: 500;
+    letter-spacing: 0.01em;
+    text-shadow: 0 3px 18px rgba(0, 0, 0, 0.45);
+}
+
+html[data-design="liturgical"] #churchCarousel .carousel-item .lead {
+    color: #F4ECE0 !important;
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: 1.2rem;
+}
+
+html[data-design="liturgical"] #churchCarousel .hero-btn,
+html[data-design="liturgical"] #churchCarousel .btn-warning {
+    background-color: var(--t-gold) !important;
+    border: 1px solid var(--t-gold) !important;
+    color: var(--t-gold-ink) !important;
+    border-radius: 2px;
+    padding: 13px 32px;
+    font-size: 12.5px;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+}
+
+html[data-design="liturgical"] #churchCarousel .hero-btn:hover,
+html[data-design="liturgical"] #churchCarousel .btn-warning:hover {
+    background-color: var(--t-gold-bright) !important;
+    border-color: var(--t-gold-bright) !important;
+    color: var(--t-gold-ink) !important;
+}
+
+html[data-design="liturgical"] #churchCarousel .announcement-marquee {
+    bottom: clamp(40px, 6vw, 76px);
+    background-color: rgba(20, 14, 9, 0.68);
+    border-top: 1px solid rgba(226, 188, 100, 0.4);
+    border-bottom: 1px solid rgba(226, 188, 100, 0.4);
+    border-radius: 0;
+}
+
+html[data-design="liturgical"] #churchCarousel .carousel-indicators {
+    bottom: clamp(20px, 3vw, 40px);
+    z-index: 25;
+}
+
+/* --- Parchment Editorial Bands --- */
+html[data-design="liturgical"] section:not(#home) {
+    padding-top: 68px !important;
+    padding-bottom: 68px !important;
+}
+
+html[data-design="liturgical"] .quick-access-section,
+html[data-design="liturgical"] .worship-section,
+html[data-design="liturgical"] .announcements-section,
+html[data-design="liturgical"] .important-dates-section,
+html[data-design="liturgical"] #contact.bg-light {
+    background-color: var(--l-parchment) !important;
+}
+
+html[data-design="liturgical"] .vicar-section,
+html[data-design="liturgical"] #about,
+html[data-design="liturgical"] .news-section,
+html[data-design="liturgical"] .management-section,
+html[data-design="liturgical"] #donate.donate-section,
+html[data-design="liturgical"] #gallery {
+    background-color: #FAF8F4 !important;
+}
+
+html[data-design="liturgical"] .section-label,
+html[data-design="liturgical"] .donate-label,
+html[data-design="liturgical"] .qurbana-label,
+html[data-design="liturgical"] #gallery .text-primary {
+    color: var(--t-gold-deep) !important;
+    font-size: 11.5px;
+    letter-spacing: 0.2em;
+    font-weight: 700;
+}
+
+html[data-design="liturgical"] .section-title,
+html[data-design="liturgical"] #gallery h2,
+html[data-design="liturgical"] .vicar-section h2,
+html[data-design="liturgical"] .about-title,
+html[data-design="liturgical"] .donate-title {
+    color: var(--t-primary-deep);
+    font-size: clamp(1.9rem, 3vw, 2.55rem);
+}
+
+/* --- Open Hairline Dividers (Echoes Ref 2 "Mass Times" band) --- */
+html[data-design="liturgical"] .quick-access-section {
+    border-bottom: 1px solid var(--l-line);
+    padding-top: 44px !important;
+    padding-bottom: 44px !important;
+}
+
+html[data-design="liturgical"] .quick-access-card {
+    background: transparent;
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+    padding: 12px 16px;
+}
+
+html[data-design="liturgical"] .quick-access-section .col-6:not(:last-child) .quick-access-card {
+    border-right: 1px solid var(--l-line);
+}
+
+html[data-design="liturgical"] .quick-access-card h5 {
+    font-family: var(--font-serif);
+    color: var(--t-primary-deep);
+}
+
+html[data-design="liturgical"] .quick-access-card:hover {
+    transform: none;
+    background-color: rgba(197, 157, 63, 0.08);
+}
+
+/* Worship timings styled like open ruled parish timetable */
+html[data-design="liturgical"] .worship-card {
+    background: transparent !important;
+    border: none !important;
+    border-left: 1px solid var(--l-line) !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    text-align: left;
+    padding: 20px 24px;
+}
+
+html[data-design="liturgical"] .worship-section .col-md-6:first-child .worship-card {
+    border-left: none !important;
+}
+
+html[data-design="liturgical"] .worship-card .worship-icon {
+    background: transparent;
+    border: none;
+    padding: 0;
+    width: auto;
+    height: auto;
+    justify-content: flex-start;
+    margin: 0 0 12px;
+}
+
+html[data-design="liturgical"] .worship-card h4 {
+    color: var(--t-primary-deep);
+    font-size: 1.35rem;
+}
+
+html[data-design="liturgical"] .worship-card strong {
+    color: var(--t-primary);
+    font-family: var(--font-serif);
+    font-size: 1.25rem;
+}
+
+/* Double-ruled liturgical Holy Qurbana strip */
+html[data-design="liturgical"] .holy-qurbana {
+    background-color: #FAF8F4 !important;
+    border: none !important;
+    border-top: 3px double var(--t-gold) !important;
+    border-bottom: 3px double var(--t-gold) !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    padding: 32px 28px;
+}
+
+html[data-design="liturgical"] .qurbana-icon {
+    background-color: var(--t-primary-deep);
+    color: var(--t-gold-bright);
+    border-radius: 2px;
+}
+
+html[data-design="liturgical"] .qurbana-time {
+    font-family: var(--font-serif);
+    color: var(--t-primary-deep);
+    font-size: 1.3rem;
+}
+
+/* Sharp-cornered tall editorial cards (echoes Ref 2 "Worship Here") */
+html[data-design="liturgical"] .vicar-section .vicar-image {
+    margin-top: 0 !important;
+}
+
+html[data-design="liturgical"] .vicar-section .vicar-image img {
+    border-radius: 2px;
+    border-bottom: 4px solid var(--t-gold);
+}
+
+html[data-design="liturgical"] .news-card,
+html[data-design="liturgical"] .committee-card {
+    background-color: transparent;
+    border: none !important;
+    border-bottom: 2px solid var(--l-line) !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+}
+
+html[data-design="liturgical"] .news-card:hover,
+html[data-design="liturgical"] .committee-card:hover {
+    border-bottom-color: var(--t-gold) !important;
+    transform: translateY(-2px);
+}
+
+html[data-design="liturgical"] .news-image,
+html[data-design="liturgical"] .committee-image {
+    height: 280px;
+    border-radius: 2px;
+}
+
+html[data-design="liturgical"] .news-content {
+    padding: 20px 4px;
+}
+
+html[data-design="liturgical"] .announcement-card {
+    background-color: #FAF8F4;
+    border: 1px solid var(--l-line) !important;
+    border-top: 3px solid var(--t-gold) !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+}
+
+html[data-design="liturgical"] .announcement-date {
+    background-color: var(--t-primary-deep);
+    border: none;
+    border-radius: 0;
+}
+
+html[data-design="liturgical"] .announcement-date .day,
+html[data-design="liturgical"] .announcement-date .month {
+    color: var(--t-gold-bright);
+}
+
+html[data-design="liturgical"] .announcement-tag {
+    background-color: transparent;
+    color: var(--t-gold-deep);
+    border: 1px solid var(--t-gold);
+    border-radius: 0;
+}
+
+/* Ledger-style Important Dates */
+html[data-design="liturgical"] .dates-list {
+    max-width: 900px;
+    border-top: 1px solid var(--l-line);
+}
+
+html[data-design="liturgical"] .date-item {
+    background-color: transparent;
+    border: none !important;
+    border-bottom: 1px solid var(--l-line) !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    margin-bottom: 0;
+    padding: 24px 8px;
+}
+
+html[data-design="liturgical"] .date-item:hover {
+    background-color: rgba(197, 157, 63, 0.07);
+    transform: none;
+}
+
+html[data-design="liturgical"] .date-box {
+    background-color: var(--t-gold);
+    color: var(--t-gold-ink);
+    border-radius: 0;
+}
+
+html[data-design="liturgical"] .date-box .date-day,
+html[data-design="liturgical"] .date-box .date-month {
+    color: var(--t-gold-ink);
+    font-family: var(--font-serif);
+}
+
+html[data-design="liturgical"] #donate .donate-card {
+    background-color: var(--l-parchment) !important;
+    border: 1px solid var(--l-line) !important;
+    border-top: 3px solid var(--t-gold) !important;
+    border-radius: 0 !important;
+    padding: 34px !important;
+}
+
+html[data-design="liturgical"] .gallery-item {
+    border-radius: 2px;
+    height: 260px;
+}
+
+html[data-design="liturgical"] .gallery-item img,
+html[data-design="liturgical"] .gallery-placeholder img {
+    height: 260px !important;
+}
+
+html[data-design="liturgical"] .contact-location-card,
+html[data-design="liturgical"] .map-placeholder {
+    border-radius: 0;
+    border: 1px solid var(--l-line);
+}
+
+html[data-design="liturgical"] .btn-primary,
+html[data-design="liturgical"] .read-more-btn,
+html[data-design="liturgical"] .back-home {
+    border-radius: 2px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    font-size: 13px;
+    font-weight: 600;
+    background-color: var(--t-primary-deep);
+    border-color: var(--t-primary-deep);
+    color: #FFFFFF;
+}
+
+html[data-design="liturgical"] .btn-primary:hover,
+html[data-design="liturgical"] .read-more-btn:hover,
+html[data-design="liturgical"] .back-home:hover {
+    background-color: var(--t-gold);
+    border-color: var(--t-gold);
+    color: var(--t-gold-ink);
+}
+
+html[data-design="liturgical"] .btn-outline-primary {
+    border-radius: 2px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    font-size: 12.5px;
+    color: var(--t-primary-deep);
+    border-color: var(--t-gold);
+}
+
+html[data-design="liturgical"] .btn-outline-primary:hover {
+    background-color: var(--t-gold);
+    border-color: var(--t-gold);
+    color: var(--t-gold-ink);
+}
+
+html[data-design="liturgical"] .simple-footer {
+    background-color: var(--t-primary-deep) !important;
+    border-top: 3px solid var(--t-gold);
+    margin-top: 0 !important;
+}
+
+html[data-design="liturgical"] .under-construction {
+    background-color: var(--l-parchment);
+}
+
+@media (max-width: 991.98px) {
+    html[data-design="liturgical"] .worship-card {
+        border-left: none !important;
+        border-bottom: 1px solid var(--l-line) !important;
+    }
+
+    html[data-design="liturgical"] .quick-access-section .col-6 .quick-access-card {
+        border-right: none;
+        border-bottom: 1px solid var(--l-line);
+    }
+}
+
+
+/* ============================================================
+   7. DESIGN LAYOUT: SANCTUARY (Creative Church Design)
+   Evening Vespers / Candlelit Cathedral Dark Aesthetic
+   High-contrast dark surfaces, sharp architectural square corners,
+   luminous gold rules, oversized serif headings & horizontal timeline.
+   ============================================================ */
+
+html[data-design="sanctuary"] body {
+    font-family: var(--font-sans);
+    background-color: var(--s-bg);
+    color: var(--s-text);
+}
+
+html[data-design="sanctuary"] h1,
+html[data-design="sanctuary"] h2,
+html[data-design="sanctuary"] h3,
+html[data-design="sanctuary"] .navbar-brand strong,
+html[data-design="sanctuary"] .section-title,
+html[data-design="sanctuary"] .about-title,
+html[data-design="sanctuary"] .donate-title {
+    font-family: var(--font-serif);
+    letter-spacing: 0.02em;
+}
+
+/* --- Translucent Midnight Navbar --- */
+html[data-design="sanctuary"] .church-navbar.transparent-navbar {
+    background-color: rgba(14, 10, 12, 0.86) !important;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(226, 188, 100, 0.38);
+    padding: 15px 0;
+}
+
+html[data-design="sanctuary"] .church-navbar.transparent-navbar.scrolled {
+    background-color: var(--s-bg) !important;
+    border-bottom: 2px solid var(--t-gold);
+}
+
+html[data-design="sanctuary"] .church-navbar.transparent-navbar .navbar-brand,
+html[data-design="sanctuary"] .church-navbar.transparent-navbar .navbar-brand strong,
+html[data-design="sanctuary"] .church-navbar.transparent-navbar .navbar-brand small,
+html[data-design="sanctuary"] .church-navbar.transparent-navbar .nav-link,
+html[data-design="sanctuary"] .church-navbar.transparent-navbar.scrolled .navbar-brand,
+html[data-design="sanctuary"] .church-navbar.transparent-navbar.scrolled .navbar-brand *,
+html[data-design="sanctuary"] .church-navbar.transparent-navbar.scrolled .nav-link {
+    color: var(--s-text) !important;
+}
+
+html[data-design="sanctuary"] .church-navbar.transparent-navbar .church-cross,
+html[data-design="sanctuary"] .church-navbar.transparent-navbar.scrolled .church-cross {
+    color: var(--t-gold-bright) !important;
+}
+
+html[data-design="sanctuary"] .church-navbar.transparent-navbar .nav-link {
+    font-size: 12.5px;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+}
+
+html[data-design="sanctuary"] .church-navbar.transparent-navbar .nav-link:hover,
+html[data-design="sanctuary"] .church-navbar.transparent-navbar .nav-link.active {
+    color: var(--t-gold-bright) !important;
+}
+
+html[data-design="sanctuary"] .church-navbar.transparent-navbar .nav-link::after {
+    background-color: var(--t-gold-bright);
+}
+
+html[data-design="sanctuary"] .church-navbar.transparent-navbar .church-donate-btn {
+    background-color: var(--t-gold);
+    color: var(--t-gold-ink) !important;
+    border-radius: 0;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 8px 20px;
+}
+
+html[data-design="sanctuary"] .church-navbar.transparent-navbar .church-donate-btn:hover {
+    background-color: var(--t-gold-bright);
+    color: var(--t-gold-ink) !important;
+}
+
+html[data-design="sanctuary"] .church-navbar.transparent-navbar .theme-toggle-btn {
+    color: var(--t-gold-bright);
+    border: 1px solid var(--t-gold);
+    border-radius: 0;
+}
+
+html[data-design="sanctuary"] .church-navbar.transparent-navbar .theme-toggle-btn:hover {
+    background-color: rgba(226, 188, 100, 0.16);
+}
+
+html[data-design="sanctuary"] .church-navbar.transparent-navbar .dropdown-menu {
+    background-color: var(--s-surface);
+    border: 1px solid var(--t-gold);
+    border-radius: 0;
+}
+
+html[data-design="sanctuary"] .church-navbar.transparent-navbar .dropdown-item {
+    color: var(--s-text);
+}
+
+html[data-design="sanctuary"] .church-navbar.transparent-navbar .dropdown-item:hover {
+    background-color: var(--t-gold);
+    color: var(--t-gold-ink);
+}
+
+html[data-design="sanctuary"] .church-navbar.transparent-navbar .navbar-toggler {
+    border-color: var(--t-gold);
+    border-radius: 0;
+}
+
+html[data-design="sanctuary"] .church-navbar.transparent-navbar .navbar-toggler-icon {
+    filter: invert(1) brightness(1.1);
+}
+
+/* --- Dramatic Framed Cathedral Hero --- */
+html[data-design="sanctuary"] #churchCarousel .carousel-item {
+    position: relative;
+}
+
+html[data-design="sanctuary"] #churchCarousel .carousel-item::before {
+    content: "";
+    position: absolute;
+    inset: 98px 28px 92px;
+    border: 1px solid rgba(226, 188, 100, 0.45);
+    pointer-events: none;
+    z-index: 3;
+}
+
+html[data-design="sanctuary"] #churchCarousel .slide-1 {
+    background-image:
+        radial-gradient(circle at 50% 45%, rgba(18, 12, 10, 0.42) 0%, rgba(10, 7, 8, 0.88) 100%),
+        linear-gradient(160deg, var(--hero-1) 0%, var(--hero-2) 45%, var(--hero-3) 100%),
+        url("images/church.jpg");
+}
+
+html[data-design="sanctuary"] #churchCarousel .slide-2 {
+    background-image:
+        radial-gradient(circle at 50% 45%, rgba(18, 12, 10, 0.42) 0%, rgba(10, 7, 8, 0.88) 100%),
+        linear-gradient(160deg, var(--hero-1) 0%, var(--hero-2) 45%, var(--hero-3) 100%),
+        url("images/church1.jpg");
+}
+
+html[data-design="sanctuary"] #churchCarousel .slide-3 {
+    background-image:
+        radial-gradient(circle at 50% 45%, rgba(18, 12, 10, 0.42) 0%, rgba(10, 7, 8, 0.88) 100%),
+        linear-gradient(160deg, var(--hero-1) 0%, var(--hero-2) 45%, var(--hero-3) 100%),
+        url("images/church2.jpg");
+}
+
+html[data-design="sanctuary"] #churchCarousel .carousel-wide-container {
+    position: relative;
+    z-index: 4;
+}
+
+html[data-design="sanctuary"] #churchCarousel .carousel-item .row {
+    justify-content: center;
+    text-align: center;
+}
+
+html[data-design="sanctuary"] #churchCarousel .carousel-item .col-lg-8 {
+    width: 100%;
+    max-width: 920px;
+}
+
+html[data-design="sanctuary"] #churchCarousel .carousel-item .text-uppercase {
+    color: var(--t-gold-bright) !important;
+    letter-spacing: 0.3em;
+    font-size: 13px;
+}
+
+html[data-design="sanctuary"] #churchCarousel .carousel-item h1 {
+    font-family: var(--font-serif);
+    font-size: clamp(2.6rem, 6vw, 5.1rem);
+    font-weight: 700;
+    line-height: 1.06;
+    color: #FFFFFF !important;
+    text-shadow: 0 6px 28px rgba(0, 0, 0, 0.65);
+}
+
+html[data-design="sanctuary"] #churchCarousel .carousel-item .lead {
+    color: var(--s-muted) !important;
+    font-size: 1.18rem;
+}
+
+html[data-design="sanctuary"] #churchCarousel .hero-btn,
+html[data-design="sanctuary"] #churchCarousel .btn-warning {
+    background-color: var(--t-gold) !important;
+    border: 2px solid var(--t-gold) !important;
+    color: var(--t-gold-ink) !important;
+    border-radius: 0;
+    padding: 13px 34px;
+    font-weight: 700;
+    font-size: 13px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+}
+
+html[data-design="sanctuary"] #churchCarousel .hero-btn:hover,
+html[data-design="sanctuary"] #churchCarousel .btn-warning:hover {
+    background-color: transparent !important;
+    color: var(--t-gold-bright) !important;
+}
+
+html[data-design="sanctuary"] #churchCarousel .announcement-marquee {
+    background-color: rgba(12, 9, 10, 0.9);
+    border: 1px solid var(--t-gold);
+    border-radius: 0;
+    color: var(--t-gold-bright);
+}
+
+/* --- Dark Architectural Sections & Centered Oversized Headings --- */
+html[data-design="sanctuary"] section:not(#home) {
+    padding-top: 76px !important;
+    padding-bottom: 76px !important;
+    border-top: 1px solid rgba(226, 188, 100, 0.18);
+}
+
+html[data-design="sanctuary"] .quick-access-section,
+html[data-design="sanctuary"] .worship-section,
+html[data-design="sanctuary"] .announcements-section,
+html[data-design="sanctuary"] .important-dates-section,
+html[data-design="sanctuary"] #contact.bg-light {
+    background-color: var(--s-bg) !important;
+}
+
+html[data-design="sanctuary"] .vicar-section,
+html[data-design="sanctuary"] #about,
+html[data-design="sanctuary"] .news-section,
+html[data-design="sanctuary"] .management-section,
+html[data-design="sanctuary"] #donate.donate-section,
+html[data-design="sanctuary"] #gallery {
+    background-color: var(--s-surface) !important;
+}
+
+html[data-design="sanctuary"] .section-label,
+html[data-design="sanctuary"] .donate-label,
+html[data-design="sanctuary"] .qurbana-label,
+html[data-design="sanctuary"] #gallery .text-primary {
+    color: var(--t-gold-bright) !important;
+    font-size: 12px;
+    letter-spacing: 0.24em;
+    font-weight: 700;
+}
+
+html[data-design="sanctuary"] .section-title,
+html[data-design="sanctuary"] #gallery h2,
+html[data-design="sanctuary"] .vicar-section h2,
+html[data-design="sanctuary"] .about-title,
+html[data-design="sanctuary"] .donate-title {
+    color: var(--t-gold-bright) !important;
+    font-size: clamp(2.1rem, 3.8vw, 3.1rem);
+    font-weight: 700;
+}
+
+html[data-design="sanctuary"] .section-subtitle,
+html[data-design="sanctuary"] .vicar-message-text,
+html[data-design="sanctuary"] .about-text,
+html[data-design="sanctuary"] .highlight-item p,
+html[data-design="sanctuary"] .worship-card p,
+html[data-design="sanctuary"] .holy-qurbana p,
+html[data-design="sanctuary"] .news-content p,
+html[data-design="sanctuary"] .announcement-content p,
+html[data-design="sanctuary"] .committee-card p,
+html[data-design="sanctuary"] .donate-text,
+html[data-design="sanctuary"] .donate-card p,
+html[data-design="sanctuary"] .date-details p,
+html[data-design="sanctuary"] .contact-item p,
+html[data-design="sanctuary"] .contact-form-card > p,
+html[data-design="sanctuary"] .contact-location-card p,
+html[data-design="sanctuary"] .quick-access-card p,
+html[data-design="sanctuary"] .under-construction p,
+html[data-design="sanctuary"] .text-secondary {
+    color: var(--s-muted) !important;
+}
+
+html[data-design="sanctuary"] .vicar-name,
+html[data-design="sanctuary"] .donation-points div,
+html[data-design="sanctuary"] .quick-access-card h5,
+html[data-design="sanctuary"] .highlight-item h5,
+html[data-design="sanctuary"] .worship-card h4,
+html[data-design="sanctuary"] .holy-qurbana h3,
+html[data-design="sanctuary"] .news-content h4,
+html[data-design="sanctuary"] .announcement-content h4,
+html[data-design="sanctuary"] .committee-card h4,
+html[data-design="sanctuary"] .donate-card h4,
+html[data-design="sanctuary"] .date-details h4,
+html[data-design="sanctuary"] .contact-info-card h3,
+html[data-design="sanctuary"] .contact-form-card h3,
+html[data-design="sanctuary"] .contact-location-card h4,
+html[data-design="sanctuary"] .contact-item h6,
+html[data-design="sanctuary"] .contact-form-card .form-label {
+    color: var(--s-text) !important;
+}
+
+html[data-design="sanctuary"] .donation-points span,
+html[data-design="sanctuary"] .highlight-icon,
+html[data-design="sanctuary"] .news-content small,
+html[data-design="sanctuary"] .read-more,
+html[data-design="sanctuary"] .announcement-time,
+html[data-design="sanctuary"] .date-time,
+html[data-design="sanctuary"] .worship-card strong {
+    color: var(--t-gold-bright) !important;
+}
+
+/* --- Sharp Square Cards with Thick Accent Borders --- */
+html[data-design="sanctuary"] .quick-access-card {
+    background-color: var(--s-surface);
+    border: 1px solid var(--s-border);
+    border-top: 4px solid var(--t-gold);
+    border-radius: 0;
+    box-shadow: none;
+    color: var(--s-text);
+    padding: 26px 18px;
+}
+
+html[data-design="sanctuary"] .quick-access-card:hover {
+    background-color: var(--s-surface-alt);
+    border-color: var(--t-gold);
+    color: #FFFFFF;
+}
+
+/* Offset architectural frame behind Vicar photo */
+html[data-design="sanctuary"] .vicar-section .vicar-image {
+    margin-top: 0 !important;
+    padding: 0 12px 12px 0;
+}
+
+html[data-design="sanctuary"] .vicar-section .vicar-image img {
+    border-radius: 0;
+    border: 2px solid var(--t-gold);
+    box-shadow: 14px 14px 0 var(--s-accent);
+}
+
+html[data-design="sanctuary"] #about .about-highlight {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+html[data-design="sanctuary"] #about .highlight-item {
+    background-color: var(--s-surface-alt) !important;
+    border-left: 4px solid var(--t-gold) !important;
+    padding: 20px 24px !important;
+}
+
+/* Rearrange Prayer Timings into a bold 2x2 grid on desktop */
+html[data-design="sanctuary"] .worship-section .row.g-4 > .col-md-6.col-lg-3 {
+    flex: 0 0 50%;
+    max-width: 50%;
+}
+
+html[data-design="sanctuary"] .worship-card {
+    background-color: var(--s-surface) !important;
+    border: 1px solid var(--s-border) !important;
+    border-left: 5px solid var(--t-gold) !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    text-align: left;
+    padding: 28px 30px;
+}
+
+html[data-design="sanctuary"] .worship-card .worship-icon {
+    background-color: var(--s-surface-alt);
+    border: 1px solid var(--t-gold);
+    border-radius: 0;
+    margin: 0 0 14px;
+}
+
+html[data-design="sanctuary"] .worship-card strong {
+    font-family: var(--font-serif);
+    font-size: 1.5rem;
+}
+
+html[data-design="sanctuary"] .holy-qurbana {
+    background: linear-gradient(120deg, var(--s-surface-alt) 0%, var(--t-primary-deep) 100%) !important;
+    border: 2px solid var(--t-gold) !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    padding: 36px 34px;
+}
+
+html[data-design="sanctuary"] .qurbana-icon {
+    background-color: var(--t-gold);
+    color: var(--t-gold-ink);
+    border-radius: 0;
+}
+
+html[data-design="sanctuary"] .qurbana-time {
+    color: var(--t-gold-bright) !important;
+    font-family: var(--font-serif);
+    font-size: 1.5rem;
+}
+
+html[data-design="sanctuary"] .news-card,
+html[data-design="sanctuary"] .announcement-card,
+html[data-design="sanctuary"] .committee-card,
+html[data-design="sanctuary"] .contact-location-card {
+    background-color: var(--s-surface-alt) !important;
+    border: 1px solid var(--s-border) !important;
+    border-top: 4px solid var(--s-accent) !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+}
+
+html[data-design="sanctuary"] .news-card:hover,
+html[data-design="sanctuary"] .announcement-card:hover,
+html[data-design="sanctuary"] .committee-card:hover {
+    border-top-color: var(--t-gold-bright) !important;
+}
+
+html[data-design="sanctuary"] .news-image,
+html[data-design="sanctuary"] .committee-image,
+html[data-design="sanctuary"] .gallery-item {
+    border-radius: 0;
+}
+
+html[data-design="sanctuary"] .gallery-item {
+    border: 2px solid var(--s-border);
+}
+
+html[data-design="sanctuary"] .gallery-item:hover {
+    border-color: var(--t-gold-bright);
+}
+
+html[data-design="sanctuary"] .announcement-date {
+    background-color: var(--t-gold);
+    border: none;
+    border-radius: 0;
+}
+
+html[data-design="sanctuary"] .announcement-date .day,
+html[data-design="sanctuary"] .announcement-date .month {
+    color: var(--t-gold-ink);
+}
+
+html[data-design="sanctuary"] .announcement-tag {
+    background-color: transparent;
+    color: var(--t-gold-bright);
+    border: 1px solid var(--t-gold);
+    border-radius: 0;
+}
+
+/* Horizontal Timeline for Important Dates on desktop! */
+html[data-design="sanctuary"] .dates-list {
+    max-width: 100%;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 20px;
+    position: relative;
+    padding-top: 24px;
+}
+
+html[data-design="sanctuary"] .dates-list::before {
+    content: "";
+    position: absolute;
+    top: 4px;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--t-gold) 8%, var(--t-gold) 92%, transparent);
+}
+
+html[data-design="sanctuary"] .dates-list .date-item {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+    background-color: var(--s-surface) !important;
+    border: 1px solid var(--s-border) !important;
+    border-top: 4px solid var(--t-gold) !important;
+    border-radius: 0 !important;
+    margin-bottom: 0;
+    padding: 24px;
+    box-shadow: none !important;
+}
+
+html[data-design="sanctuary"] .date-box {
+    background-color: var(--t-gold);
+    border-radius: 0;
+}
+
+html[data-design="sanctuary"] .date-box .date-day,
+html[data-design="sanctuary"] .date-box .date-month {
+    color: var(--t-gold-ink);
+}
+
+html[data-design="sanctuary"] #donate .donate-card {
+    background-color: var(--s-bg) !important;
+    border: 2px solid var(--t-gold) !important;
+    border-radius: 0 !important;
+    padding: 36px !important;
+}
+
+html[data-design="sanctuary"] .donate-icon,
+html[data-design="sanctuary"] .contact-icon {
+    background-color: var(--s-surface-alt);
+    color: var(--t-gold-bright);
+    border: 1px solid var(--t-gold);
+    border-radius: 0;
+}
+
+html[data-design="sanctuary"] .contact-item {
+    border-bottom-color: var(--s-border);
+}
+
+html[data-design="sanctuary"] .contact-form-card .form-control,
+html[data-design="sanctuary"] .contact-form-card .form-select {
+    background-color: var(--s-surface);
+    border: 1px solid var(--s-border);
+    border-radius: 0;
+    color: var(--s-text);
+}
+
+html[data-design="sanctuary"] .contact-form-card .form-control::placeholder {
+    color: #9E9489;
+}
+
+html[data-design="sanctuary"] .contact-form-card .form-control:focus,
+html[data-design="sanctuary"] .contact-form-card .form-select:focus {
+    background-color: var(--s-surface-alt);
+    border-color: var(--t-gold-bright);
+    color: #FFFFFF;
+    box-shadow: 0 0 0 3px rgba(226, 188, 100, 0.25);
+}
+
+html[data-design="sanctuary"] .map-placeholder {
+    border-radius: 0;
+    border: 2px solid var(--t-gold);
+}
+
+html[data-design="sanctuary"] .modal-content {
+    background-color: var(--s-surface);
+    color: var(--s-text);
+    border: 2px solid var(--t-gold);
+    border-radius: 0;
+}
+
+html[data-design="sanctuary"] .modal-header {
+    border-bottom-color: var(--s-border);
+}
+
+html[data-design="sanctuary"] .modal-title {
+    color: var(--t-gold-bright);
+}
+
+html[data-design="sanctuary"] .btn-close {
+    filter: invert(1) brightness(1.4);
+}
+
+html[data-design="sanctuary"] .btn-primary,
+html[data-design="sanctuary"] .contact-form-card .btn-primary,
+html[data-design="sanctuary"] .read-more-btn,
+html[data-design="sanctuary"] .back-home {
+    background-color: var(--t-gold);
+    border-color: var(--t-gold);
+    color: var(--t-gold-ink);
+    border-radius: 0;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+}
+
+html[data-design="sanctuary"] .btn-primary:hover,
+html[data-design="sanctuary"] .read-more-btn:hover,
+html[data-design="sanctuary"] .back-home:hover {
+    background-color: var(--t-gold-bright);
+    border-color: var(--t-gold-bright);
+    color: var(--t-gold-ink);
+}
+
+html[data-design="sanctuary"] .btn-outline-primary {
+    color: var(--t-gold-bright);
+    border-color: var(--t-gold);
+    border-radius: 0;
+    background-color: transparent;
+}
+
+html[data-design="sanctuary"] .btn-outline-primary:hover {
+    background-color: var(--t-gold);
+    border-color: var(--t-gold);
+    color: var(--t-gold-ink);
+}
+
+html[data-design="sanctuary"] .simple-footer {
+    background-color: #090708 !important;
+    border-top: 2px solid var(--t-gold);
+    margin-top: 0 !important;
+}
+
+html[data-design="sanctuary"] .simple-footer .footer-content p {
+    color: var(--s-muted);
+}
+
+html[data-design="sanctuary"] .footer-social a {
+    border-radius: 0;
+    border-color: var(--t-gold);
+    color: var(--t-gold-bright);
+}
+
+html[data-design="sanctuary"] .footer-social a:hover {
+    background-color: var(--t-gold);
+    color: var(--t-gold-ink);
+}
+
+html[data-design="sanctuary"] .under-construction {
+    background-color: var(--s-bg);
+}
+
+html[data-design="sanctuary"] .theme-switcher-floating .theme-toggle-btn {
+    background-color: var(--s-surface);
+    color: var(--t-gold-bright);
+    border-color: var(--t-gold);
+    border-radius: 0;
+}
+
+@media (max-width: 991.98px) {
+    html[data-design="sanctuary"] .dates-list {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        padding-top: 0;
+    }
+
+    html[data-design="sanctuary"] .dates-list::before {
+        display: none;
+    }
+
+    html[data-design="sanctuary"] .worship-section .row.g-4 > .col-md-6.col-lg-3 {
+        flex: 0 0 100%;
+        max-width: 100%;
+    }
+}
+
+@media (max-width: 575.98px) {
+    html[data-design="sanctuary"] #churchCarousel .carousel-item::before {
+        inset: 84px 12px 76px;
+    }
+
+    html[data-design="sanctuary"] .dates-list {
+        grid-template-columns: 1fr;
+    }
+
+    html[data-design="sanctuary"] section:not(#home) {
+        padding-top: 52px !important;
+        padding-bottom: 52px !important;
+    }
 }

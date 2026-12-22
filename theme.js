@@ -1,27 +1,29 @@
 (function () {
     "use strict";
 
-    var STORAGE_KEY = "churchTheme";
+    var THEME_KEY = "churchTheme";
+    var DESIGN_KEY = "churchDesign";
     var VALID_THEMES = ["original", "blue", "olive", "purple"];
+    var VALID_DESIGNS = ["classic", "modern", "liturgical", "sanctuary"];
 
-    function readSavedTheme() {
+    function readSaved(key, valid, fallback) {
         try {
-            var value = window.localStorage.getItem(STORAGE_KEY);
-            return VALID_THEMES.indexOf(value) !== -1 ? value : "original";
+            var value = window.localStorage.getItem(key);
+            return valid.indexOf(value) !== -1 ? value : fallback;
         } catch (e) {
-            return "original";
+            return fallback;
         }
     }
 
-    function saveTheme(theme) {
+    function saveValue(key, value, defaultValue) {
         try {
-            if (theme === "original") {
-                window.localStorage.removeItem(STORAGE_KEY);
+            if (value === defaultValue) {
+                window.localStorage.removeItem(key);
             } else {
-                window.localStorage.setItem(STORAGE_KEY, theme);
+                window.localStorage.setItem(key, value);
             }
         } catch (e) {
-            // Storage unavailable; theme still applies for this view.
+            // Storage unavailable; selection still applies for this session.
         }
     }
 
@@ -32,31 +34,45 @@
         } else {
             document.documentElement.setAttribute("data-theme", safeTheme);
         }
-        syncMenuState(safeTheme);
+        syncGroupState(".theme-option[data-theme-value]", "data-theme-value", safeTheme);
     }
 
-    function syncMenuState(theme) {
-        var options = document.querySelectorAll(".theme-option");
+    function applyDesign(design) {
+        var safeDesign = VALID_DESIGNS.indexOf(design) !== -1 ? design : "classic";
+        if (safeDesign === "classic") {
+            document.documentElement.removeAttribute("data-design");
+        } else {
+            document.documentElement.setAttribute("data-design", safeDesign);
+        }
+        syncGroupState(".theme-option[data-design-value]", "data-design-value", safeDesign);
+    }
+
+    function syncGroupState(selector, attr, activeValue) {
+        var options = document.querySelectorAll(selector);
         for (var i = 0; i < options.length; i++) {
-            var isSelected = options[i].getAttribute("data-theme-value") === theme;
+            var isSelected = options[i].getAttribute(attr) === activeValue;
             options[i].classList.toggle("is-active", isSelected);
             options[i].setAttribute("aria-checked", isSelected ? "true" : "false");
         }
     }
 
-    // Apply immediately so the saved shade is visible before first paint.
-    applyTheme(readSavedTheme());
+    // Apply saved preferences immediately before first paint to prevent flash.
+    applyTheme(readSaved(THEME_KEY, VALID_THEMES, "original"));
+    applyDesign(readSaved(DESIGN_KEY, VALID_DESIGNS, "classic"));
 
     function initThemeMenu() {
         var toggle = document.getElementById("themeToggle");
         var menu = document.getElementById("themeMenu");
-        var currentTheme = readSavedTheme();
 
-        applyTheme(currentTheme);
+        applyTheme(readSaved(THEME_KEY, VALID_THEMES, "original"));
+        applyDesign(readSaved(DESIGN_KEY, VALID_DESIGNS, "classic"));
 
         window.addEventListener("storage", function (event) {
-            if (event.key === STORAGE_KEY) {
-                applyTheme(readSavedTheme());
+            if (event.key === THEME_KEY || event.key === null) {
+                applyTheme(readSaved(THEME_KEY, VALID_THEMES, "original"));
+            }
+            if (event.key === DESIGN_KEY || event.key === null) {
+                applyDesign(readSaved(DESIGN_KEY, VALID_DESIGNS, "classic"));
             }
         });
 
@@ -99,11 +115,19 @@
         });
 
         options.forEach(function (option, index) {
-            option.addEventListener("click", function () {
-                var selected = option.getAttribute("data-theme-value");
-                saveTheme(selected);
-                applyTheme(selected);
-                setOpen(false, true);
+            option.addEventListener("click", function (event) {
+                event.stopPropagation();
+                var selectedTheme = option.getAttribute("data-theme-value");
+                var selectedDesign = option.getAttribute("data-design-value");
+
+                if (selectedTheme) {
+                    saveValue(THEME_KEY, selectedTheme, "original");
+                    applyTheme(selectedTheme);
+                }
+                if (selectedDesign) {
+                    saveValue(DESIGN_KEY, selectedDesign, "classic");
+                    applyDesign(selectedDesign);
+                }
             });
 
             option.addEventListener("keydown", function (event) {
