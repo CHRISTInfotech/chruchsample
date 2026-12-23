@@ -3365,14 +3365,144 @@ html[data-mobile-view="true"]:not(.split-home) .row > [class*="col-"] {
     padding-left: 6px;
 }
 
+html[data-mobile-view="true"]:not(.split-home) .quick-access-section {
+    padding-top: 26px !important;
+    padding-bottom: 26px !important;
+    padding-right: 14px !important;
+    padding-left: 14px !important;
+}
+
+html[data-mobile-view="true"]:not(.split-home) .quick-access-section .row {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 12px !important;
+    margin: 0 !important;
+    --bs-gutter-x: 0;
+    --bs-gutter-y: 0;
+}
+
 html[data-mobile-view="true"]:not(.split-home) .quick-access-section .row > [class*="col-"] {
-    flex: 0 0 50% !important;
-    width: 50% !important;
-    max-width: 50% !important;
+    flex: none !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    padding: 0 !important;
+    margin: 0 !important;
 }
 
 html[data-mobile-view="true"]:not(.split-home) .quick-access-card {
-    padding: 18px 10px;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    justify-content: space-between !important;
+    position: relative !important;
+    width: 100% !important;
+    height: 100% !important;
+    min-height: 126px !important;
+    padding: 14px 13px 15px !important;
+    text-align: left !important;
+    text-decoration: none !important;
+    overflow: hidden !important;
+    background-color: var(--t-surface) !important;
+    border: 1px solid var(--t-card-border) !important;
+    border-bottom: 3px solid var(--t-primary) !important;
+    border-radius: 16px !important;
+    box-shadow: 0 4px 14px rgba(15, 82, 87, 0.08) !important;
+    transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+html[data-mobile-view="true"]:not(.split-home) .quick-access-card::after {
+    content: "↗";
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    font-size: 0.88rem;
+    font-weight: 700;
+    line-height: 1;
+    color: var(--t-primary);
+    opacity: 0.55;
+}
+
+html[data-mobile-view="true"]:not(.split-home) .quick-access-card:hover,
+html[data-mobile-view="true"]:not(.split-home) .quick-access-card:focus-visible {
+    transform: translateY(-2px);
+    border-color: var(--t-primary) !important;
+    box-shadow: 0 8px 20px rgba(15, 82, 87, 0.14) !important;
+}
+
+html[data-mobile-view="true"]:not(.split-home) .quick-access-icon {
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.3rem;
+    line-height: 1;
+    margin-bottom: 14px;
+    background-color: var(--t-surface-alt);
+    border: 1px solid var(--t-primary-border);
+}
+
+/* Diagonal alternating Coastal Teal / Terracotta accent tiles */
+html[data-mobile-view="true"]:not(.split-home) .quick-access-section .row > [class*="col-"]:nth-child(2) .quick-access-card,
+html[data-mobile-view="true"]:not(.split-home) .quick-access-section .row > [class*="col-"]:nth-child(3) .quick-access-card {
+    border-bottom-color: var(--mv-accent) !important;
+}
+
+html[data-mobile-view="true"]:not(.split-home) .quick-access-section .row > [class*="col-"]:nth-child(2) .quick-access-card::after,
+html[data-mobile-view="true"]:not(.split-home) .quick-access-section .row > [class*="col-"]:nth-child(3) .quick-access-card::after {
+    color: var(--mv-accent-ink);
+}
+
+html[data-mobile-view="true"]:not(.split-home) .quick-access-section .row > [class*="col-"]:nth-child(2) .quick-access-icon,
+html[data-mobile-view="true"]:not(.split-home) .quick-access-section .row > [class*="col-"]:nth-child(3) .quick-access-icon {
+    background-color: var(--mv-accent-soft);
+    border-color: rgba(178, 78, 50, 0.25);
+}
+
+html[data-mobile-view="true"]:not(.split-home) .quick-access-card h5 {
+    font-size: 0.90rem !important;
+    font-weight: 700 !important;
+    line-height: 1.25 !important;
+    letter-spacing: -0.01em;
+    margin: 0 0 3px !important;
+    color: var(--t-primary) !important;
+    width: 100%;
+    overflow-wrap: break-word;
+}
+
+html[data-mobile-view="true"]:not(.split-home) .quick-access-card p {
+    font-size: 0.76rem !important;
+    line-height: 1.3 !important;
+    margin: 0 !important;
+    color: var(--t-text-muted) !important;
+    width: 100%;
+}
+
+@media (max-width: 350px) {
+    html[data-mobile-view="true"]:not(.split-home) .quick-access-section .row {
+        grid-template-columns: 1fr !important;
+    }
+
+    html[data-mobile-view="true"]:not(.split-home) .quick-access-card {
+        flex-direction: row !important;
+        align-items: center !important;
+        justify-content: flex-start !important;
+        gap: 12px;
+        min-height: 0 !important;
+        padding: 12px 34px 12px 12px !important;
+    }
+
+    html[data-mobile-view="true"]:not(.split-home) .quick-access-icon {
+        margin-bottom: 0;
+        flex-shrink: 0;
+    }
+
+    html[data-mobile-view="true"]:not(.split-home) .quick-access-card::after {
+        top: 50%;
+        transform: translateY(-50%);
+    }
 }
 
 /* Vicar, About, Worship & Donate offset resets */
