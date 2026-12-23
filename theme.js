@@ -4,7 +4,7 @@
     var THEME_KEY = "churchTheme";
     var DESIGN_KEY = "churchDesign";
     var VALID_THEMES = ["original", "blue", "olive", "purple"];
-    var VALID_DESIGNS = ["classic", "modern", "liturgical", "sanctuary", "split", "mobile"];
+    var VALID_DESIGNS = ["classic", "liturgical", "sanctuary", "split", "mobile"];
 
     function isSplitPage() {
         return document.documentElement.classList.contains("split-home");
