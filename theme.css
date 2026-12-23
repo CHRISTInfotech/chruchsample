@@ -463,15 +463,15 @@ html[data-theme] .church-navbar.transparent-navbar.scrolled .theme-toggle-btn:ho
 
 .theme-design-split {
     border-radius: 3px;
-    background: linear-gradient(90deg, #14305A 0 46%, #B8A56A 46% 54%, #FBF8F1 54% 100%);
-    border-color: #14305A;
+    background: linear-gradient(90deg, #0E3A40 0 46%, #D4B06A 46% 54%, #F6F8F7 54% 100%);
+    border-color: #0E3A40;
 }
 
 .theme-design-mobile {
     width: 13px;
-    border: 2px solid #0F5257;
+    border: 2px solid #14305A;
     border-radius: 4px;
-    background: linear-gradient(180deg, #0F5257 0 38%, #F8F7F3 38% 100%);
+    background: linear-gradient(180deg, #14305A 0 38%, #FBF8F1 38% 100%);
 }
 
 .theme-design-mobile::after {
@@ -481,7 +481,7 @@ html[data-theme] .church-navbar.transparent-navbar.scrolled .theme-toggle-btn:ho
     width: 3.5px;
     height: 3.5px;
     border-radius: 50%;
-    background-color: #B24E32;
+    background-color: #B8A56A;
     content: "";
     transform: translateX(-50%);
 }
