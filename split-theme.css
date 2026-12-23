@@ -588,6 +588,8 @@ html.split-home .split-dashboard {
     overscroll-behavior: contain;
     padding: 94px clamp(20px, 2.8vw, 44px) 40px;
     background-color: var(--split-background);
+    background-image: radial-gradient(rgba(184, 165, 106, 0.24) 1px, transparent 1px);
+    background-size: 20px 20px;
     color: var(--split-text);
     border-left: 3px solid var(--split-accent);
     scrollbar-width: thin;
@@ -977,6 +979,7 @@ html.split-home .split-site-shell > section:not(#home) > .container {
 /* --- Band A: Quick Access Strip (Deep Navy Band) --- */
 html.split-home .quick-access-section {
     background-color: var(--split-primary) !important;
+    background-image: repeating-linear-gradient(-45deg, rgba(251, 248, 241, 0.045) 0 1px, transparent 1px 16px) !important;
     border-top: 3px solid var(--split-accent);
     border-bottom: 3px solid var(--split-accent);
     padding-top: 36px !important;
@@ -1116,6 +1119,7 @@ html.split-home #vicar-message .vicar-name {
 /* --- Band D: Sunday Worship / Holy Qurbana (Content Left | Time Block Right on Deep Navy) --- */
 html.split-home #worship.worship-section {
     background-color: var(--split-primary) !important;
+    background-image: repeating-linear-gradient(-45deg, rgba(251, 248, 241, 0.045) 0 1px, transparent 1px 16px) !important;
     border-top: 3px solid var(--split-accent);
     border-bottom: 3px solid var(--split-accent);
     padding-top: 52px !important;
@@ -1188,6 +1192,8 @@ html.split-home #worship .qurbana-time strong {
 /* --- Band E: Management Committee (Heading Left | 2x2 Cards Right) --- */
 html.split-home #management.management-section {
     background-color: var(--split-background) !important;
+    background-image: radial-gradient(rgba(184, 165, 106, 0.22) 1px, transparent 1px);
+    background-size: 22px 22px;
 }
 
 html.split-home #management > .container {
@@ -1256,6 +1262,7 @@ html.split-home #management .committee-card p {
 /* --- Band F: Donate (Text Left | Mission Card Right on Deep Navy) --- */
 html.split-home #donate.donate-section {
     background-color: var(--split-primary) !important;
+    background-image: repeating-linear-gradient(-45deg, rgba(251, 248, 241, 0.045) 0 1px, transparent 1px 16px) !important;
     border-top: 3px solid var(--split-accent);
     border-bottom: 3px solid var(--split-accent);
     color: var(--split-background) !important;
@@ -1370,6 +1377,8 @@ html.split-home #donate .donation-points span {
 /* --- Band G: Gallery (Photos Left | Heading & Filters Right — alternates with Donate) --- */
 html.split-home #gallery {
     background-color: var(--split-background) !important;
+    background-image: radial-gradient(rgba(184, 165, 106, 0.22) 1px, transparent 1px);
+    background-size: 22px 22px;
 }
 
 html.split-home #gallery > .container {
