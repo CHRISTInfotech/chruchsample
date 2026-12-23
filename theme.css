@@ -20,6 +20,24 @@
    1. DESIGN TOKENS (CSS Custom Properties)
    ============================================================ */
 
+@property --hero-1 {
+    syntax: "<color>";
+    inherits: true;
+    initial-value: rgba(25, 55, 39, 0.62);
+}
+
+@property --hero-2 {
+    syntax: "<color>";
+    inherits: true;
+    initial-value: rgba(137, 111, 63, 0.38);
+}
+
+@property --hero-3 {
+    syntax: "<color>";
+    inherits: true;
+    initial-value: rgba(25, 27, 24, 0.80);
+}
+
 :root {
     /* Core palette — Original Heritage Maroon */
     --t-primary: #6B1F2A;
@@ -50,9 +68,10 @@
     --t-gold-ink: #1C1408;
 
     /* Hero gradient overlay variables */
-    --hero-1: rgba(36, 11, 5, 0.56);
-    --hero-2: rgba(107, 31, 42, 0.42);
-    --hero-3: rgba(20, 8, 6, 0.76);
+    --hero-1: rgba(25, 55, 39, 0.62);
+    --hero-2: rgba(137, 111, 63, 0.38);
+    --hero-3: rgba(25, 27, 24, 0.80);
+    transition: --hero-1 450ms ease, --hero-2 450ms ease, --hero-3 450ms ease;
 
     /* Modern layout (warm airy linen) */
     --m-canvas: #F8F6F2;
@@ -442,6 +461,31 @@ html[data-theme] .church-navbar.transparent-navbar.scrolled .theme-toggle-btn:ho
     border: 2px solid #DFB454;
 }
 
+.theme-design-split {
+    border-radius: 3px;
+    background: linear-gradient(90deg, #14305A 0 46%, #B8A56A 46% 54%, #FBF8F1 54% 100%);
+    border-color: #14305A;
+}
+
+.theme-design-mobile {
+    width: 13px;
+    border: 2px solid currentColor;
+    border-radius: 3px;
+    background: transparent;
+}
+
+.theme-design-mobile::after {
+    position: absolute;
+    bottom: 1px;
+    left: 50%;
+    width: 3px;
+    height: 3px;
+    border-radius: 50%;
+    background-color: currentColor;
+    content: "";
+    transform: translateX(-50%);
+}
+
 .theme-option-label {
     flex: 1;
     white-space: nowrap;
@@ -602,16 +646,16 @@ html[data-theme] .church-navbar.transparent-navbar.scrolled .navbar-toggler-icon
     filter: invert(1) brightness(1.1);
 }
 
-/* --- Hero Gradient Tint on Colour Themes --- */
-html[data-theme] #churchCarousel .slide-1 {
+/* --- Hero Gradient Tint --- */
+html #churchCarousel .slide-1 {
     background-image: linear-gradient(135deg, var(--hero-1) 0%, var(--hero-2) 55%, var(--hero-3) 100%), url("images/church.jpg");
 }
 
-html[data-theme] #churchCarousel .slide-2 {
+html #churchCarousel .slide-2 {
     background-image: linear-gradient(135deg, var(--hero-1) 0%, var(--hero-2) 55%, var(--hero-3) 100%), url("images/church1.jpg");
 }
 
-html[data-theme] #churchCarousel .slide-3 {
+html #churchCarousel .slide-3 {
     background-image: linear-gradient(135deg, var(--hero-1) 0%, var(--hero-2) 55%, var(--hero-3) 100%), url("images/church2.jpg");
 }
 
@@ -2358,6 +2402,16 @@ html[data-design="sanctuary"] .quick-access-card:hover {
     color: #FFFFFF;
 }
 
+html[data-design="modern"] .quick-access-card,
+html[data-design="sanctuary"] .quick-access-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    text-align: center;
+}
+
 /* Offset architectural frame behind Vicar photo */
 html[data-design="sanctuary"] .vicar-section .vicar-image {
     margin-top: 0 !important;
@@ -2680,4 +2734,119 @@ html[data-design="sanctuary"] .theme-switcher-floating .theme-toggle-btn {
         padding-top: 52px !important;
         padding-bottom: 52px !important;
     }
+}
+
+/* Mobile View design: constrain the classic homepage to a phone-width canvas. */
+html[data-mobile-view="true"]:not(.split-home) body {
+    overflow-x: hidden;
+    background-color: var(--t-page-bg);
+}
+
+html[data-mobile-view="true"]:not(.split-home) body > .container-fluid {
+    width: min(390px, 100%);
+    max-width: 390px;
+    min-height: 100vh;
+    margin: 0 auto;
+    padding: 0;
+    background-color: var(--t-page-bg);
+    box-shadow: 0 0 28px rgba(0, 0, 0, 0.14);
+}
+
+html[data-mobile-view="true"]:not(.split-home) .church-navbar.fixed-top {
+    right: auto;
+    left: 50%;
+    width: min(390px, 100vw);
+    max-width: 390px;
+    transform: translateX(-50%);
+}
+
+html[data-mobile-view="true"]:not(.split-home) .church-navbar > .navbar-wide-container {
+    flex-wrap: wrap;
+}
+
+html[data-mobile-view="true"]:not(.split-home) .church-navbar .navbar-toggler {
+    display: block;
+}
+
+html[data-mobile-view="true"]:not(.split-home) .church-navbar .navbar-collapse {
+    flex-basis: 100%;
+    flex-grow: 1;
+}
+
+html[data-mobile-view="true"]:not(.split-home) .church-navbar .navbar-collapse:not(.show) {
+    display: none;
+}
+
+html[data-mobile-view="true"]:not(.split-home) .church-navbar .navbar-collapse.show {
+    display: block;
+}
+
+html[data-mobile-view="true"]:not(.split-home) .church-navbar .navbar-nav {
+    width: 100%;
+    flex-direction: column;
+}
+
+html[data-mobile-view="true"]:not(.split-home) .church-navbar .nav-item {
+    width: 100%;
+}
+
+html[data-mobile-view="true"]:not(.split-home) .church-navbar .theme-switcher {
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+html[data-mobile-view="true"]:not(.split-home) .church-navbar .theme-menu {
+    position: static;
+    width: 100%;
+    max-width: 260px;
+    max-height: calc(100dvh - 88px);
+    margin-top: 8px;
+    overflow-y: auto;
+}
+
+html[data-mobile-view="true"]:not(.split-home) #home,
+html[data-mobile-view="true"]:not(.split-home) #churchCarousel,
+html[data-mobile-view="true"]:not(.split-home) #churchCarousel .carousel-inner,
+html[data-mobile-view="true"]:not(.split-home) #churchCarousel .carousel-item {
+    width: 100% !important;
+    min-height: 520px;
+}
+
+html[data-mobile-view="true"]:not(.split-home) section:not(#home) {
+    padding-right: 16px !important;
+    padding-left: 16px !important;
+}
+
+html[data-mobile-view="true"]:not(.split-home) .container,
+html[data-mobile-view="true"]:not(.split-home) .container-fluid {
+    width: 100%;
+    max-width: 100%;
+    padding-right: 12px;
+    padding-left: 12px;
+}
+
+html[data-mobile-view="true"]:not(.split-home) .row {
+    margin-right: 0;
+    margin-left: 0;
+}
+
+html[data-mobile-view="true"]:not(.split-home) .row > [class*="col-"] {
+    flex: 0 0 100%;
+    width: 100%;
+    max-width: 100%;
+}
+
+html[data-mobile-view="true"]:not(.split-home) .quick-access-section .row > [class*="col-"] {
+    flex: 0 0 50%;
+    width: 50%;
+    max-width: 50%;
+}
+
+html[data-mobile-view="true"]:not(.split-home) .dates-list,
+html[data-mobile-view="true"]:not(.split-home) .gallery-grid {
+    grid-template-columns: 1fr;
+}
+
+html[data-mobile-view="true"]:not(.split-home) .gallery-item {
+    width: 100%;
 }

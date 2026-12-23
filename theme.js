@@ -4,7 +4,16 @@
     var THEME_KEY = "churchTheme";
     var DESIGN_KEY = "churchDesign";
     var VALID_THEMES = ["original", "blue", "olive", "purple"];
-    var VALID_DESIGNS = ["classic", "modern", "liturgical", "sanctuary"];
+    var VALID_DESIGNS = ["classic", "modern", "liturgical", "sanctuary", "split", "mobile"];
+
+    function isSplitPage() {
+        return document.documentElement.classList.contains("split-home");
+    }
+
+    function isMainIndexPage() {
+        var path = window.location.pathname.toLowerCase();
+        return path.endsWith("/") || path.endsWith("/index.html") || path === "index.html";
+    }
 
     function readSaved(key, valid, fallback) {
         try {
@@ -38,13 +47,42 @@
     }
 
     function applyDesign(design) {
+        if (isSplitPage()) {
+            document.documentElement.removeAttribute("data-mobile-view");
+            document.documentElement.setAttribute("data-design", "split");
+            syncGroupState(".theme-option[data-design-value]", "data-design-value", "split");
+            return;
+        }
+
+        if (design === "mobile") {
+            document.documentElement.setAttribute("data-design", "mobile");
+            document.documentElement.setAttribute("data-mobile-view", "true");
+            syncGroupState(".theme-option[data-design-value]", "data-design-value", "mobile");
+            return;
+        }
+
         var safeDesign = VALID_DESIGNS.indexOf(design) !== -1 ? design : "classic";
+        document.documentElement.removeAttribute("data-mobile-view");
         if (safeDesign === "classic") {
             document.documentElement.removeAttribute("data-design");
         } else {
             document.documentElement.setAttribute("data-design", safeDesign);
         }
         syncGroupState(".theme-option[data-design-value]", "data-design-value", safeDesign);
+    }
+
+    function applySavedDesign() {
+        var savedDesign = readSaved(DESIGN_KEY, VALID_DESIGNS, "classic");
+        try {
+            if (window.localStorage.getItem("churchMobileView") === "true") {
+                savedDesign = "mobile";
+                window.localStorage.setItem(DESIGN_KEY, "mobile");
+                window.localStorage.removeItem("churchMobileView");
+            }
+        } catch (e) {
+            // Keep the normal saved design when storage is unavailable.
+        }
+        applyDesign(savedDesign);
     }
 
     function syncGroupState(selector, attr, activeValue) {
@@ -58,21 +96,21 @@
 
     // Apply saved preferences immediately before first paint to prevent flash.
     applyTheme(readSaved(THEME_KEY, VALID_THEMES, "original"));
-    applyDesign(readSaved(DESIGN_KEY, VALID_DESIGNS, "classic"));
+    applySavedDesign();
 
     function initThemeMenu() {
         var toggle = document.getElementById("themeToggle");
         var menu = document.getElementById("themeMenu");
 
         applyTheme(readSaved(THEME_KEY, VALID_THEMES, "original"));
-        applyDesign(readSaved(DESIGN_KEY, VALID_DESIGNS, "classic"));
+        applySavedDesign();
 
         window.addEventListener("storage", function (event) {
             if (event.key === THEME_KEY || event.key === null) {
                 applyTheme(readSaved(THEME_KEY, VALID_THEMES, "original"));
             }
             if (event.key === DESIGN_KEY || event.key === null) {
-                applyDesign(readSaved(DESIGN_KEY, VALID_DESIGNS, "classic"));
+                applySavedDesign();
             }
         });
 
@@ -126,6 +164,19 @@
                 }
                 if (selectedDesign) {
                     saveValue(DESIGN_KEY, selectedDesign, "classic");
+                    try {
+                        window.localStorage.removeItem("churchMobileView");
+                    } catch (e) {
+                        // Storage unavailable; the current design still applies.
+                    }
+                    if (selectedDesign === "split" && !isSplitPage() && isMainIndexPage()) {
+                        window.location.href = "index-split.html";
+                        return;
+                    }
+                    if (selectedDesign !== "split" && isSplitPage()) {
+                        window.location.href = "index.html";
+                        return;
+                    }
                     applyDesign(selectedDesign);
                 }
             });
@@ -159,6 +210,7 @@
                 setOpen(false, true);
             }
         });
+
     }
 
     if (document.readyState === "loading") {

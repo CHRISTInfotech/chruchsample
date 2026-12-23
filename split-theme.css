@@ -1,0 +1,1772 @@
+/* ============================================================
+   St. Thomas Orthodox Syrian Church — Split-Screen Theme
+   File: split-theme.css (used exclusively by index-split.html)
+   Note: Original style.css is untouched.
+
+   Colour palette (strictly 4 colours as CSS variables):
+     - Primary    : Deep Navy #14305A
+     - Background : Ivory #FBF8F1
+     - Accent     : Soft Silver-Gold #B8A56A
+     - Text       : Charcoal #2B2B2B
+
+   WCAG contrast guide:
+     - Ivory #FBF8F1 on Navy #14305A         : 12.37:1 (AAA)
+     - Charcoal #2B2B2B on Ivory #FBF8F1     : 13.35:1 (AAA)
+     - Silver-Gold #B8A56A on Navy #14305A   :  5.39:1 (AA)
+     - Navy #14305A on Silver-Gold #B8A56A   :  5.39:1 (AA)
+     - Charcoal #2B2B2B on Silver-Gold       :  5.82:1 (AA)
+     (Never place #B8A56A text on #FBF8F1 or #2B2B2B text on #14305A.)
+   ============================================================ */
+
+:root.split-home,
+html.split-home[data-theme] {
+    --split-primary: #14305A;
+    --split-background: #FBF8F1;
+    --split-accent: #B8A56A;
+    --split-text: #2B2B2B;
+
+    /* Derived translucent tokens from the 4 palette colours only */
+    --split-primary-soft: rgba(20, 48, 90, 0.08);
+    --split-primary-shadow: rgba(20, 48, 90, 0.14);
+    --split-hero-overlay-1: rgba(20, 48, 90, 0.72);
+    --split-hero-overlay-2: rgba(20, 48, 90, 0.50);
+    --split-hero-overlay-3: rgba(20, 48, 90, 0.86);
+    --split-accent-soft: rgba(184, 165, 106, 0.18);
+    --split-ivory-border: rgba(251, 248, 241, 0.28);
+
+    /* Typography stacks (system-safe, no external deps) */
+    --split-serif: "Palatino Linotype", "Book Antiqua", Georgia, Cambria, "Times New Roman", serif;
+    --split-sans: "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+
+    /* Override theme.css custom properties so no foreign theme colours leak */
+    --t-primary: var(--split-primary);
+    --t-primary-hover: var(--split-primary);
+    --t-primary-deep: var(--split-primary);
+    --t-primary-bright: var(--split-accent);
+    --t-primary-soft: var(--split-primary-soft);
+    --t-primary-border: var(--split-accent);
+    --t-header-bg: var(--split-background);
+    --t-header-text: var(--split-primary);
+    --t-header-accent: var(--split-primary);
+    --t-page-bg: var(--split-background);
+    --t-surface: var(--split-background);
+    --t-surface-alt: var(--split-background);
+    --t-card-border: var(--split-accent);
+    --t-text-body: var(--split-text);
+    --t-text-muted: var(--split-text);
+    --t-footer-text: var(--split-background);
+    --t-focus-ring: rgba(20, 48, 90, 0.28);
+    --t-marquee-bg: var(--split-primary);
+    --t-gold: var(--split-accent);
+    --t-gold-bright: var(--split-accent);
+    --t-gold-deep: var(--split-primary);
+    --t-gold-ink: var(--split-primary);
+}
+
+/* ============================================================
+   1. BASE & SHELL
+   ============================================================ */
+
+html.split-home,
+html.split-home body {
+    background-color: var(--split-background) !important;
+    color: var(--split-text) !important;
+    font-family: var(--split-sans);
+    height: auto;
+}
+
+html.split-home body {
+    display: block;
+    overflow-x: hidden;
+}
+
+html.split-home .split-site-shell {
+    padding: 0 !important;
+    margin: 0 !important;
+    width: 100%;
+    max-width: 100%;
+}
+
+html.split-home section[id] {
+    scroll-margin-top: 84px;
+}
+
+html.split-home h1,
+html.split-home h2,
+html.split-home h3,
+html.split-home .section-title,
+html.split-home .about-title,
+html.split-home .donate-title {
+    font-family: var(--split-serif);
+}
+
+html.split-home a:focus-visible,
+html.split-home button:focus-visible,
+html.split-home input:focus-visible,
+html.split-home select:focus-visible,
+html.split-home textarea:focus-visible {
+    outline: 2px solid var(--split-primary);
+    outline-offset: 2px;
+}
+
+/* ============================================================
+   2. NAVIGATION BAR & HEADER PALETTE SWITCHER
+   ============================================================ */
+
+html.split-home .church-navbar.transparent-navbar,
+html.split-home .church-navbar.transparent-navbar.scrolled {
+    background: var(--split-background) !important;
+    background-image: none !important;
+    border-bottom: 2px solid var(--split-accent);
+    box-shadow: 0 4px 18px var(--split-primary-shadow) !important;
+    padding: 10px 0;
+}
+
+html.split-home .church-navbar .navbar-wide-container {
+    max-width: 100% !important;
+    padding-left: clamp(16px, 2.5vw, 36px) !important;
+    padding-right: clamp(16px, 2.5vw, 36px) !important;
+}
+
+html.split-home .church-navbar .navbar-brand,
+html.split-home .church-navbar .navbar-brand strong,
+html.split-home .church-navbar .navbar-brand small,
+html.split-home .church-navbar .church-cross,
+html.split-home .church-navbar .navbar-brand:hover,
+html.split-home .church-navbar.scrolled .navbar-brand,
+html.split-home .church-navbar.scrolled .navbar-brand * {
+    color: var(--split-primary) !important;
+}
+
+html.split-home .church-navbar .church-cross {
+    font-size: 32px;
+    line-height: 1;
+}
+
+html.split-home .church-navbar .navbar-brand strong {
+    font-family: var(--split-serif);
+    font-size: 18px;
+    letter-spacing: 0.08em;
+}
+
+html.split-home .church-navbar .navbar-brand small {
+    color: var(--split-text) !important;
+    font-size: 10px;
+    letter-spacing: 0.1em;
+}
+
+html.split-home .church-navbar .nav-link,
+html.split-home .church-navbar.scrolled .nav-link,
+html.split-home .church-navbar .navbar-nav .nav-link {
+    color: var(--split-primary) !important;
+    background-color: transparent !important;
+    font-weight: 600;
+    font-size: 0.95rem;
+    margin-left: 10px;
+    padding: 8px 6px;
+    position: relative;
+}
+
+html.split-home .church-navbar .nav-link:hover,
+html.split-home .church-navbar .nav-link:focus,
+html.split-home .church-navbar .nav-link.active,
+html.split-home .church-navbar.scrolled .nav-link:hover {
+    color: var(--split-primary) !important;
+    background-color: transparent !important;
+}
+
+/* Silver-Gold underline bar (separate from text color for full legibility) */
+html.split-home .church-navbar .nav-link::after {
+    content: "";
+    position: absolute;
+    left: 6px;
+    right: 6px;
+    bottom: 2px;
+    width: auto;
+    height: 2px;
+    background-color: var(--split-accent);
+    transform: scaleX(0);
+    transform-origin: left center;
+    transition: transform 0.25s ease;
+}
+
+html.split-home .church-navbar .nav-link:hover::after,
+html.split-home .church-navbar .nav-link.active::after {
+    transform: scaleX(1);
+    width: auto;
+}
+
+/* Keep Bootstrap dropdown caret visible in Deep Navy */
+html.split-home .church-navbar .nav-item.dropdown > .nav-link::after {
+    position: static;
+    display: inline-block;
+    width: 0;
+    height: 0;
+    margin-left: 0.4em;
+    vertical-align: 0.18em;
+    background-color: transparent;
+    border-top: 0.35em solid var(--split-primary) !important;
+    border-right: 0.32em solid transparent !important;
+    border-bottom: 0 !important;
+    border-left: 0.32em solid transparent !important;
+    transform: none;
+}
+
+/* Donate button in header */
+html.split-home .church-navbar .church-donate-btn,
+html.split-home .church-navbar.scrolled .church-donate-btn {
+    background-color: var(--split-primary) !important;
+    border: 1.5px solid var(--split-primary) !important;
+    color: var(--split-background) !important;
+    font-weight: 600;
+    padding: 8px 18px;
+    border-radius: 6px;
+    transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+html.split-home .church-navbar .church-donate-btn:hover,
+html.split-home .church-navbar .church-donate-btn:focus,
+html.split-home .church-navbar.scrolled .church-donate-btn:hover {
+    background-color: var(--split-accent) !important;
+    border-color: var(--split-accent) !important;
+    color: var(--split-primary) !important;
+}
+
+/* Mobile toggler icon in Deep Navy */
+html.split-home .church-navbar .navbar-toggler {
+    border: 1.5px solid var(--split-primary);
+    border-radius: 6px;
+    padding: 5px 9px;
+}
+
+html.split-home .church-navbar .navbar-toggler-icon {
+    filter: none !important;
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='%2314305A' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2.25' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e") !important;
+}
+
+/* Dropdown menu & Theme palette menu */
+html.split-home .church-navbar .dropdown-menu,
+html.split-home .theme-menu {
+    background-color: var(--split-background) !important;
+    border: 1px solid var(--split-accent) !important;
+    border-radius: 10px;
+    box-shadow: 0 12px 30px var(--split-primary-shadow);
+}
+
+html.split-home .church-navbar .dropdown-item,
+html.split-home .theme-menu .theme-option {
+    color: var(--split-text) !important;
+    background-color: transparent;
+}
+
+html.split-home .theme-menu .theme-menu-heading {
+    color: var(--split-primary) !important;
+}
+
+html.split-home .theme-menu .theme-menu-divider {
+    background-color: var(--split-accent);
+}
+
+html.split-home .church-navbar .dropdown-item:hover,
+html.split-home .church-navbar .dropdown-item:focus,
+html.split-home .theme-menu .theme-option:hover,
+html.split-home .theme-menu .theme-option:focus-visible {
+    background-color: var(--split-primary-soft) !important;
+    color: var(--split-primary) !important;
+}
+
+html.split-home .theme-menu .theme-option.is-active {
+    background-color: var(--split-primary) !important;
+    color: var(--split-background) !important;
+}
+
+html.split-home .theme-menu .theme-option.is-active .theme-design-icon,
+html.split-home .theme-menu .theme-option.is-active .theme-swatch {
+    border-color: var(--split-accent);
+}
+
+html.split-home .church-navbar .theme-toggle-btn,
+html.split-home .church-navbar.transparent-navbar.scrolled .theme-toggle-btn {
+    background-color: var(--split-background) !important;
+    color: var(--split-primary) !important;
+    border: 1.5px solid var(--split-accent) !important;
+}
+
+html.split-home .church-navbar .theme-toggle-btn:hover,
+html.split-home .church-navbar.transparent-navbar.scrolled .theme-toggle-btn:hover {
+    background-color: var(--split-primary) !important;
+    color: var(--split-background) !important;
+    border-color: var(--split-primary) !important;
+}
+
+/* ============================================================
+   3. GLOBAL BUTTONS, TYPOGRAPHY & FORM CONTROLS
+   ============================================================ */
+
+html.split-home .btn-primary,
+html.split-home .read-more-btn {
+    background-color: var(--split-primary) !important;
+    border-color: var(--split-primary) !important;
+    color: var(--split-background) !important;
+    font-weight: 600;
+    border-radius: 6px;
+    padding: 10px 22px;
+    text-decoration: none;
+    display: inline-block;
+    transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+html.split-home .btn-primary:hover,
+html.split-home .btn-primary:focus,
+html.split-home .btn-primary:active,
+html.split-home .read-more-btn:hover,
+html.split-home .read-more-btn:focus {
+    background-color: var(--split-accent) !important;
+    border-color: var(--split-accent) !important;
+    color: var(--split-primary) !important;
+    box-shadow: 0 0 0 0.2rem var(--split-accent-soft) !important;
+    text-decoration: none;
+}
+
+html.split-home .btn-outline-primary {
+    background-color: transparent !important;
+    border: 1.5px solid var(--split-primary) !important;
+    color: var(--split-primary) !important;
+    font-weight: 600;
+    border-radius: 6px;
+    transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+html.split-home .btn-outline-primary:hover,
+html.split-home .btn-outline-primary:focus,
+html.split-home .btn-outline-primary:active {
+    background-color: var(--split-primary) !important;
+    border-color: var(--split-primary) !important;
+    color: var(--split-background) !important;
+    box-shadow: 0 0 0 0.2rem var(--split-primary-soft) !important;
+}
+
+/* Labels on Ivory backgrounds MUST use Deep Navy (12.37:1), with Silver-Gold accent bar */
+html.split-home .section-label,
+html.split-home .donate-label,
+html.split-home .qurbana-label,
+html.split-home #gallery .text-primary {
+    display: inline-block;
+    color: var(--split-primary) !important;
+    font-family: var(--split-sans);
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    padding-bottom: 4px;
+    border-bottom: 2px solid var(--split-accent);
+    margin-bottom: 12px;
+}
+
+html.split-home .section-title,
+html.split-home .about-title,
+html.split-home .vicar-section h2,
+html.split-home #gallery h2,
+html.split-home .contact-info-card h3,
+html.split-home .contact-form-card h3,
+html.split-home .contact-location-card h4 {
+    color: var(--split-primary) !important;
+    font-weight: 700;
+}
+
+html.split-home .section-subtitle,
+html.split-home .about-text,
+html.split-home .vicar-message-text,
+html.split-home #gallery p,
+html.split-home .text-secondary {
+    color: var(--split-text) !important;
+}
+
+html.split-home .form-control,
+html.split-home .form-select {
+    background-color: var(--split-background) !important;
+    border: 1.5px solid var(--split-accent) !important;
+    color: var(--split-text) !important;
+    border-radius: 6px;
+}
+
+html.split-home .form-control::placeholder {
+    color: var(--split-text);
+    opacity: 0.65;
+}
+
+html.split-home .form-control:focus,
+html.split-home .form-select:focus {
+    border-color: var(--split-primary) !important;
+    box-shadow: 0 0 0 0.2rem var(--split-primary-soft) !important;
+}
+
+/* ============================================================
+   4. FIRST SCREEN: 50 / 50 SPLIT LAYOUT
+      Left Half  : Full-height hero photo + church name + announcement
+      Right Half : News, prayer timings, important dates, announcements
+   ============================================================ */
+
+html.split-home .split-screen-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    width: 100%;
+    height: 100vh;
+    height: 100svh;
+    min-height: 680px;
+    overflow: hidden;
+    background-color: var(--split-background);
+}
+
+/* --- Left Half: Hero Carousel --- */
+html.split-home .split-hero-column {
+    position: relative;
+    min-width: 0;
+    height: 100%;
+    overflow: hidden;
+    background-color: var(--split-primary);
+}
+
+html.split-home #home,
+html.split-home #churchCarousel,
+html.split-home #churchCarousel .carousel-inner,
+html.split-home #churchCarousel .carousel-item {
+    width: 100% !important;
+    height: 100% !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+html.split-home #churchCarousel .carousel-item {
+    position: relative;
+    background-position: center center !important;
+    background-repeat: no-repeat !important;
+    background-size: cover !important;
+}
+
+html.split-home #churchCarousel .slide-1 {
+    background-image: linear-gradient(155deg, var(--split-hero-overlay-1) 0%, var(--split-hero-overlay-2) 50%, var(--split-hero-overlay-3) 100%), url("images/church.jpg") !important;
+}
+
+html.split-home #churchCarousel .slide-2 {
+    background-image: linear-gradient(155deg, var(--split-hero-overlay-1) 0%, var(--split-hero-overlay-2) 50%, var(--split-hero-overlay-3) 100%), url("images/church1.jpg") !important;
+}
+
+html.split-home #churchCarousel .slide-3 {
+    background-image: linear-gradient(155deg, var(--split-hero-overlay-1) 0%, var(--split-hero-overlay-2) 50%, var(--split-hero-overlay-3) 100%), url("images/church2.jpg") !important;
+}
+
+html.split-home #churchCarousel .carousel-item::before,
+html.split-home #churchCarousel .carousel-item::after {
+    content: none !important;
+    display: none !important;
+}
+
+html.split-home #churchCarousel .carousel-item .container-fluid,
+html.split-home #churchCarousel .carousel-item .row {
+    height: 100% !important;
+    margin: 0 !important;
+}
+
+html.split-home #churchCarousel .carousel-wide-container {
+    max-width: none !important;
+    padding: 84px clamp(28px, 5vw, 68px) 92px !important;
+}
+
+html.split-home #churchCarousel .carousel-item .col-lg-8 {
+    width: 100%;
+    max-width: 620px;
+    padding: 0;
+}
+
+html.split-home #churchCarousel .carousel-item .text-uppercase {
+    color: var(--split-accent) !important;
+    letter-spacing: 0.18em;
+    font-size: 0.85rem;
+    margin-bottom: 12px;
+}
+
+html.split-home #churchCarousel .carousel-item h1 {
+    color: var(--split-background) !important;
+    font-family: var(--split-serif);
+    font-size: clamp(2.1rem, 3.8vw, 3.45rem);
+    line-height: 1.12;
+}
+
+html.split-home #churchCarousel .carousel-item .lead {
+    color: var(--split-background) !important;
+    font-size: clamp(1rem, 1.3vw, 1.2rem);
+    line-height: 1.65;
+}
+
+/* Silver-Gold CTA button on dark Navy hero overlay (5.39:1 AA contrast) */
+html.split-home #churchCarousel .hero-btn,
+html.split-home #churchCarousel .btn-warning {
+    background-color: var(--split-accent) !important;
+    border: 1.5px solid var(--split-accent) !important;
+    color: var(--split-primary) !important;
+    font-weight: 700;
+    padding: 12px 26px;
+    border-radius: 6px;
+    transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+html.split-home #churchCarousel .hero-btn:hover,
+html.split-home #churchCarousel .hero-btn:focus,
+html.split-home #churchCarousel .btn-warning:hover,
+html.split-home #churchCarousel .btn-warning:focus {
+    background-color: var(--split-background) !important;
+    border-color: var(--split-background) !important;
+    color: var(--split-primary) !important;
+    transform: translateY(-2px);
+}
+
+html.split-home #churchCarousel .carousel-indicators {
+    bottom: 74px;
+    margin-bottom: 0;
+}
+
+html.split-home #churchCarousel .carousel-indicators [data-bs-target] {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background-color: var(--split-background);
+    border: 1px solid var(--split-accent);
+    opacity: 0.65;
+}
+
+html.split-home #churchCarousel .carousel-indicators .active {
+    background-color: var(--split-accent);
+    opacity: 1;
+}
+
+html.split-home #churchCarousel .carousel-control-prev,
+html.split-home #churchCarousel .carousel-control-next {
+    width: 44px;
+    opacity: 0.8;
+}
+
+html.split-home #churchCarousel .carousel-control-prev:hover,
+html.split-home #churchCarousel .carousel-control-next:hover {
+    opacity: 1;
+}
+
+html.split-home #churchCarousel .carousel-control-prev-icon,
+html.split-home #churchCarousel .carousel-control-next-icon {
+    filter: none;
+}
+
+/* Announcement marquee bar over the bottom of the left hero */
+html.split-home #churchCarousel .announcement-marquee {
+    position: absolute;
+    left: 20px;
+    right: 20px;
+    bottom: 20px;
+    z-index: 20;
+    background-color: var(--split-primary) !important;
+    color: var(--split-background) !important;
+    border: 1px solid var(--split-accent);
+    border-radius: 6px;
+    padding: 10px 16px;
+}
+
+html.split-home #churchCarousel .announcement-marquee marquee {
+    color: var(--split-background) !important;
+    font-size: 0.95rem;
+    font-weight: 600;
+    display: block;
+}
+
+/* --- Right Half: Scrollable News, Service Timings, Events & Announcements --- */
+html.split-home .split-dashboard {
+    min-width: 0;
+    height: 100%;
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 94px clamp(20px, 2.8vw, 44px) 40px;
+    background-color: var(--split-background);
+    color: var(--split-text);
+    border-left: 3px solid var(--split-accent);
+    scrollbar-width: thin;
+    scrollbar-color: var(--split-accent) var(--split-background);
+}
+
+html.split-home .split-dashboard::-webkit-scrollbar {
+    width: 8px;
+}
+
+html.split-home .split-dashboard::-webkit-scrollbar-track {
+    background: var(--split-background);
+}
+
+html.split-home .split-dashboard::-webkit-scrollbar-thumb {
+    background: var(--split-accent);
+    border-radius: 999px;
+}
+
+html.split-home .split-dashboard > section,
+html.split-home .split-dashboard > .split-worship-panel {
+    padding: 26px 0 !important;
+    margin: 0 !important;
+    border-bottom: 1px solid var(--split-accent);
+    background-color: transparent !important;
+}
+
+html.split-home .split-dashboard > section:first-child {
+    padding-top: 8px !important;
+}
+
+html.split-home .split-dashboard > section:last-child {
+    border-bottom: none;
+}
+
+html.split-home .split-dashboard .container {
+    width: 100%;
+    max-width: none;
+    padding: 0;
+}
+
+html.split-home .split-dashboard .text-center.mb-5,
+html.split-home .split-dashboard .text-center.mb-4 {
+    text-align: left !important;
+    margin-bottom: 18px !important;
+}
+
+html.split-home .split-dashboard .section-title {
+    font-size: clamp(1.45rem, 2vw, 1.8rem);
+    margin-bottom: 6px;
+}
+
+html.split-home .split-dashboard .section-subtitle {
+    font-size: 0.94rem;
+    margin-bottom: 0;
+}
+
+/* Dashboard: Latest News — compact horizontal split cards */
+html.split-home .split-dashboard #news .row {
+    --bs-gutter-y: 14px;
+}
+
+html.split-home .split-dashboard #news .row > .col-md-4 {
+    flex: 0 0 100%;
+    width: 100%;
+    max-width: 100%;
+}
+
+html.split-home .split-dashboard .news-card {
+    display: grid;
+    grid-template-columns: 128px minmax(0, 1fr);
+    align-items: stretch;
+    background-color: var(--split-background) !important;
+    border: 1px solid var(--split-accent) !important;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: none !important;
+    transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+html.split-home .split-dashboard .news-card:hover {
+    border-color: var(--split-primary) !important;
+    transform: translateY(-2px);
+}
+
+html.split-home .split-dashboard .news-image {
+    width: 100%;
+    height: 100% !important;
+    min-height: 124px;
+    overflow: hidden;
+}
+
+html.split-home .split-dashboard .news-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+html.split-home .split-dashboard .news-content {
+    padding: 14px 16px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+html.split-home .split-dashboard .news-content small {
+    color: var(--split-primary) !important;
+    font-weight: 700;
+    font-size: 0.78rem;
+    letter-spacing: 0.04em;
+    margin-bottom: 4px;
+    display: block;
+}
+
+html.split-home .split-dashboard .news-content h4 {
+    color: var(--split-primary) !important;
+    font-family: var(--split-serif);
+    font-size: 1.12rem;
+    font-weight: 700;
+    margin-bottom: 6px;
+}
+
+html.split-home .split-dashboard .news-content p {
+    color: var(--split-text) !important;
+    font-size: 0.88rem;
+    line-height: 1.5;
+    margin-bottom: 8px;
+}
+
+html.split-home .split-dashboard .news-content .read-more {
+    color: var(--split-primary) !important;
+    font-weight: 700;
+    font-size: 0.86rem;
+    text-decoration: underline;
+    text-decoration-color: var(--split-accent);
+    text-underline-offset: 3px;
+}
+
+html.split-home .split-dashboard .news-content .read-more:hover {
+    text-decoration-color: var(--split-primary);
+}
+
+/* Dashboard: Prayer Timings — crisp 2x2 grid */
+html.split-home .split-dashboard .split-worship-panel .row {
+    --bs-gutter-x: 12px;
+    --bs-gutter-y: 12px;
+}
+
+html.split-home .split-dashboard .split-worship-panel .row > [class*="col-"] {
+    flex: 0 0 50%;
+    width: 50%;
+    max-width: 50%;
+}
+
+html.split-home .split-dashboard .worship-card {
+    height: 100%;
+    background-color: var(--split-background) !important;
+    border: 1px solid var(--split-accent) !important;
+    border-top: 3px solid var(--split-primary) !important;
+    border-radius: 8px;
+    padding: 16px 14px;
+    text-align: center;
+    box-shadow: none !important;
+}
+
+html.split-home .split-dashboard .worship-card .worship-icon {
+    width: 44px;
+    height: 44px;
+    margin: 0 auto 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--split-accent-soft) !important;
+    border: 1px solid var(--split-accent);
+    border-radius: 50%;
+    font-size: 1.25rem;
+}
+
+html.split-home .split-dashboard .worship-card h4 {
+    color: var(--split-primary) !important;
+    font-family: var(--split-serif);
+    font-size: 1rem;
+    font-weight: 700;
+    margin-bottom: 4px;
+}
+
+html.split-home .split-dashboard .worship-card p {
+    color: var(--split-text) !important;
+    font-size: 0.84rem;
+    margin-bottom: 4px;
+}
+
+html.split-home .split-dashboard .worship-card strong {
+    color: var(--split-primary) !important;
+    font-size: 0.96rem;
+}
+
+/* Dashboard: Important Dates (Events) — neutralize style.css offset hacks */
+html.split-home .split-dashboard .dates-list {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+    max-width: none;
+}
+
+html.split-home .split-dashboard .date-item {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    min-height: 0 !important;
+    margin: 0 !important;
+    padding: 14px 16px;
+    background-color: var(--split-background) !important;
+    border: 1px solid var(--split-accent) !important;
+    border-radius: 8px;
+    box-shadow: none !important;
+}
+
+html.split-home .split-dashboard .date-box {
+    flex-shrink: 0;
+    width: 62px !important;
+    min-width: 62px !important;
+    height: 66px !important;
+    margin: 0 !important;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--split-primary) !important;
+    border: 2px solid var(--split-primary) !important;
+    border-radius: 8px;
+}
+
+html.split-home .split-dashboard .date-day {
+    color: var(--split-background) !important;
+    font-size: 1.4rem;
+    font-weight: 700;
+    line-height: 1;
+}
+
+html.split-home .split-dashboard .date-month {
+    color: var(--split-accent) !important;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    margin-top: 3px;
+}
+
+html.split-home .split-dashboard .date-details {
+    min-height: 0 !important;
+    display: block;
+}
+
+html.split-home .split-dashboard .date-details h4 {
+    color: var(--split-primary) !important;
+    font-family: var(--split-serif);
+    font-size: 1.08rem;
+    font-weight: 700;
+    margin: 0 0 3px;
+}
+
+html.split-home .split-dashboard .date-details p,
+html.split-home .split-dashboard .parish-meeting-text {
+    color: var(--split-text) !important;
+    font-size: 0.88rem;
+    margin: 0 0 4px;
+    transform: none !important;
+}
+
+html.split-home .split-dashboard .date-time,
+html.split-home .split-dashboard .parish-meeting-time,
+html.split-home .split-dashboard .dates-list .date-item:nth-child(1) .date-time,
+html.split-home .split-dashboard .dates-list .date-item:nth-child(2) .date-time {
+    position: static !important;
+    top: 0 !important;
+    color: var(--split-primary) !important;
+    font-size: 0.84rem;
+    font-weight: 600;
+}
+
+/* Dashboard: Church Announcements */
+html.split-home .split-dashboard #announcements .row {
+    --bs-gutter-y: 12px;
+}
+
+html.split-home .split-dashboard #announcements .row > .col-lg-4,
+html.split-home .split-dashboard #announcements .row > .col-md-6 {
+    flex: 0 0 100%;
+    width: 100%;
+    max-width: 100%;
+}
+
+html.split-home .split-dashboard .announcement-card {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 16px;
+    background-color: var(--split-background) !important;
+    border: 1px solid var(--split-accent) !important;
+    border-left: 4px solid var(--split-primary) !important;
+    border-radius: 8px;
+    box-shadow: none !important;
+}
+
+html.split-home .split-dashboard .announcement-date {
+    flex-shrink: 0;
+    min-width: 58px;
+    height: 64px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--split-primary) !important;
+    border: none !important;
+    border-radius: 8px;
+}
+
+html.split-home .split-dashboard .announcement-date .day {
+    color: var(--split-background) !important;
+    font-size: 1.35rem;
+    font-weight: 700;
+    line-height: 1;
+}
+
+html.split-home .split-dashboard .announcement-date .month {
+    color: var(--split-accent) !important;
+    font-size: 0.72rem;
+    font-weight: 700;
+    margin-top: 3px;
+}
+
+html.split-home .split-dashboard .announcement-tag {
+    display: inline-block;
+    background-color: var(--split-accent) !important;
+    color: var(--split-primary) !important;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    padding: 2px 8px;
+    border-radius: 4px;
+    margin-bottom: 6px;
+}
+
+html.split-home .split-dashboard .announcement-content h4 {
+    color: var(--split-primary) !important;
+    font-family: var(--split-serif);
+    font-size: 1.08rem;
+    font-weight: 700;
+    margin-bottom: 4px;
+}
+
+html.split-home .split-dashboard .announcement-content p {
+    color: var(--split-text) !important;
+    font-size: 0.88rem;
+    line-height: 1.5;
+    margin-bottom: 6px;
+}
+
+html.split-home .split-dashboard .announcement-time,
+html.split-home .split-dashboard .sunday-worship-announcement .announcement-time {
+    position: static !important;
+    top: 0 !important;
+    color: var(--split-primary) !important;
+    font-size: 0.84rem;
+    font-weight: 600;
+}
+
+html.split-home .split-dashboard #announcements .text-center.mt-5 {
+    text-align: left !important;
+    margin-top: 18px !important;
+}
+
+/* ============================================================
+   5. SECTIONS BELOW: ALTERNATING SPLIT LAYOUTS
+   ============================================================ */
+
+html.split-home .split-site-shell > section:not(#home) {
+    padding-top: clamp(56px, 7vw, 88px) !important;
+    padding-bottom: clamp(56px, 7vw, 88px) !important;
+}
+
+html.split-home .split-site-shell > section:not(#home) > .container {
+    max-width: 1200px;
+}
+
+/* --- Band A: Quick Access Strip (Deep Navy Band) --- */
+html.split-home .quick-access-section {
+    background-color: var(--split-primary) !important;
+    border-top: 3px solid var(--split-accent);
+    border-bottom: 3px solid var(--split-accent);
+    padding-top: 36px !important;
+    padding-bottom: 36px !important;
+}
+
+html.split-home .quick-access-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    padding: 22px 16px;
+    text-align: center;
+    text-decoration: none;
+    background-color: var(--split-background) !important;
+    border: 1.5px solid var(--split-accent) !important;
+    border-radius: 8px;
+    box-shadow: none !important;
+    transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+html.split-home .quick-access-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--split-background) !important;
+}
+
+html.split-home .quick-access-icon {
+    font-size: 1.75rem;
+    margin-bottom: 8px;
+    color: var(--split-primary) !important;
+}
+
+html.split-home .quick-access-card h5 {
+    color: var(--split-primary) !important;
+    font-family: var(--split-serif);
+    font-weight: 700;
+    margin-bottom: 4px;
+}
+
+html.split-home .quick-access-card p {
+    color: var(--split-text) !important;
+    font-size: 0.9rem;
+    margin: 0;
+}
+
+/* --- Band B: About Us (Text Left | Highlights Right) --- */
+html.split-home #about.about-section {
+    background-color: var(--split-background) !important;
+    color: var(--split-text) !important;
+}
+
+html.split-home #about .row {
+    align-items: center !important;
+}
+
+html.split-home #about .about-highlight {
+    margin-top: 0 !important;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    background-color: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+}
+
+html.split-home #about .highlight-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    padding: 20px 22px;
+    background-color: var(--split-background) !important;
+    border: 1px solid var(--split-accent) !important;
+    border-left: 5px solid var(--split-primary) !important;
+    border-radius: 8px;
+    box-shadow: none !important;
+}
+
+html.split-home #about .highlight-icon {
+    color: var(--split-primary) !important;
+    font-size: 1.5rem;
+    min-width: 36px;
+    text-align: center;
+}
+
+html.split-home #about .highlight-item h5 {
+    color: var(--split-primary) !important;
+    font-family: var(--split-serif);
+    font-weight: 700;
+    margin-bottom: 4px;
+}
+
+html.split-home #about .highlight-item p {
+    color: var(--split-text) !important;
+    margin: 0;
+}
+
+/* --- Band C: Vicar's Message (Image Left | Text Right — alternates with About) --- */
+html.split-home #vicar-message.vicar-section {
+    background-color: var(--split-background) !important;
+    border-top: 1px solid var(--split-accent);
+    color: var(--split-text) !important;
+}
+
+html.split-home #vicar-message .row {
+    align-items: center !important;
+}
+
+html.split-home #vicar-message .vicar-image {
+    margin-top: 0 !important;
+    padding: 0 14px 14px 0;
+    display: inline-block;
+    cursor: pointer;
+}
+
+html.split-home #vicar-message .vicar-image img {
+    border: 2px solid var(--split-primary);
+    border-radius: 8px;
+    box-shadow: 12px 12px 0 var(--split-accent);
+    max-height: 460px;
+    width: auto;
+    max-width: 100%;
+    object-fit: cover;
+}
+
+html.split-home #vicar-message .row > .col-lg-6:last-child {
+    padding-top: 0 !important;
+}
+
+html.split-home #vicar-message .vicar-name {
+    color: var(--split-primary) !important;
+    font-size: 1rem;
+    margin-top: 16px;
+}
+
+/* --- Band D: Sunday Worship / Holy Qurbana (Content Left | Time Block Right on Deep Navy) --- */
+html.split-home #worship.worship-section {
+    background-color: var(--split-primary) !important;
+    border-top: 3px solid var(--split-accent);
+    border-bottom: 3px solid var(--split-accent);
+    padding-top: 52px !important;
+    padding-bottom: 52px !important;
+}
+
+html.split-home #worship .holy-qurbana {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 28px;
+    margin: 0 !important;
+    padding: 32px 36px;
+    background-color: var(--split-primary) !important;
+    border: 2px solid var(--split-accent) !important;
+    border-radius: 10px;
+    box-shadow: none !important;
+}
+
+html.split-home #worship .qurbana-icon {
+    width: 66px;
+    height: 66px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--split-accent) !important;
+    color: var(--split-primary) !important;
+    border-radius: 50%;
+    font-size: 2rem;
+    font-weight: 700;
+}
+
+html.split-home #worship .qurbana-label {
+    color: var(--split-accent) !important;
+    border-bottom-color: var(--split-ivory-border);
+    margin-bottom: 8px;
+}
+
+html.split-home #worship .holy-qurbana h3 {
+    color: var(--split-background) !important;
+    font-family: var(--split-serif);
+    font-size: clamp(1.7rem, 2.6vw, 2.2rem);
+    margin-bottom: 8px;
+}
+
+html.split-home #worship .holy-qurbana p {
+    color: var(--split-background) !important;
+    margin: 0;
+    font-size: 1rem;
+    line-height: 1.6;
+}
+
+html.split-home #worship .qurbana-time {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 16px 24px;
+    border: 2px solid var(--split-accent);
+    border-radius: 8px;
+    color: var(--split-background) !important;
+    font-family: var(--split-serif);
+    font-size: 1.45rem;
+    white-space: nowrap;
+}
+
+html.split-home #worship .qurbana-time strong {
+    color: var(--split-background) !important;
+}
+
+/* --- Band E: Management Committee (Heading Left | 2x2 Cards Right) --- */
+html.split-home #management.management-section {
+    background-color: var(--split-background) !important;
+}
+
+html.split-home #management > .container {
+    display: grid;
+    grid-template-columns: minmax(250px, 0.85fr) minmax(0, 1.55fr);
+    gap: 40px;
+    align-items: start;
+}
+
+html.split-home #management > .container > .text-center.mb-5 {
+    text-align: left !important;
+    margin-bottom: 0 !important;
+    position: sticky;
+    top: 106px;
+}
+
+html.split-home #management > .container > .row {
+    --bs-gutter-x: 20px;
+    --bs-gutter-y: 20px;
+}
+
+html.split-home #management > .container > .row > .col-md-6.col-lg-3 {
+    flex: 0 0 50%;
+    width: 50%;
+    max-width: 50%;
+}
+
+html.split-home #management .committee-card {
+    height: 100%;
+    padding: 16px;
+    text-align: left;
+    background-color: var(--split-background) !important;
+    border: 1px solid var(--split-accent) !important;
+    border-top: 4px solid var(--split-primary) !important;
+    border-radius: 8px;
+    box-shadow: none !important;
+    transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+html.split-home #management .committee-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--split-primary) !important;
+}
+
+html.split-home #management .committee-image {
+    height: 210px;
+    margin-bottom: 14px;
+    border-radius: 6px;
+    border: 1px solid var(--split-accent);
+}
+
+html.split-home #management .committee-card h4 {
+    color: var(--split-primary) !important;
+    font-family: var(--split-serif);
+    font-size: 1.2rem;
+    font-weight: 700;
+    margin-bottom: 6px;
+}
+
+html.split-home #management .committee-card p {
+    color: var(--split-text) !important;
+    font-size: 0.92rem;
+    margin: 0;
+}
+
+/* --- Band F: Donate (Text Left | Mission Card Right on Deep Navy) --- */
+html.split-home #donate.donate-section {
+    background-color: var(--split-primary) !important;
+    border-top: 3px solid var(--split-accent);
+    border-bottom: 3px solid var(--split-accent);
+    color: var(--split-background) !important;
+}
+
+html.split-home #donate .row {
+    align-items: center !important;
+}
+
+html.split-home #donate .col-lg-7,
+html.split-home #donate .col-lg-5 {
+    position: static !important;
+    top: 0 !important;
+    padding-top: 0 !important;
+}
+
+html.split-home #donate .donate-label {
+    color: var(--split-accent) !important;
+    border-bottom-color: var(--split-ivory-border);
+}
+
+html.split-home #donate .donate-title {
+    color: var(--split-background) !important;
+    font-size: clamp(1.9rem, 3vw, 2.5rem);
+    margin-bottom: 16px;
+}
+
+html.split-home #donate .donate-text {
+    color: var(--split-background) !important;
+    font-size: 1.02rem;
+    line-height: 1.7;
+    margin-bottom: 20px;
+}
+
+html.split-home #donate .donate-btn {
+    background-color: var(--split-accent) !important;
+    border-color: var(--split-accent) !important;
+    color: var(--split-primary) !important;
+    font-weight: 700;
+    padding: 12px 28px;
+}
+
+html.split-home #donate .donate-btn:hover,
+html.split-home #donate .donate-btn:focus {
+    background-color: var(--split-background) !important;
+    border-color: var(--split-background) !important;
+    color: var(--split-primary) !important;
+}
+
+html.split-home #donate .donate-card {
+    position: static !important;
+    top: 0 !important;
+    background-color: var(--split-background) !important;
+    color: var(--split-text) !important;
+    border: 2px solid var(--split-accent) !important;
+    border-radius: 10px;
+    padding: 30px;
+    box-shadow: none !important;
+}
+
+html.split-home #donate .donate-icon {
+    width: 52px;
+    height: 52px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background-color: var(--split-primary);
+    color: var(--split-accent);
+    font-size: 1.5rem;
+    margin-bottom: 14px;
+}
+
+html.split-home #donate .donate-card h4 {
+    color: var(--split-primary) !important;
+    font-family: var(--split-serif);
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+html.split-home #donate .donate-card p,
+html.split-home #donate .donation-points div {
+    color: var(--split-text) !important;
+}
+
+html.split-home #donate .donation-points {
+    margin-top: 16px;
+    display: grid;
+    gap: 10px;
+}
+
+html.split-home #donate .donation-points div {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 600;
+}
+
+html.split-home #donate .donation-points span {
+    width: 24px;
+    height: 24px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background-color: var(--split-primary);
+    color: var(--split-accent);
+    font-size: 0.85rem;
+    font-weight: 700;
+}
+
+/* --- Band G: Gallery (Photos Left | Heading & Filters Right — alternates with Donate) --- */
+html.split-home #gallery {
+    background-color: var(--split-background) !important;
+}
+
+html.split-home #gallery > .container {
+    display: grid;
+    grid-template-columns: minmax(0, 1.55fr) minmax(260px, 0.85fr);
+    grid-template-rows: auto 1fr;
+    column-gap: 44px;
+    row-gap: 20px;
+    align-items: start;
+}
+
+html.split-home #gallery > .container > .text-center.mb-4 {
+    grid-column: 2;
+    grid-row: 1;
+    text-align: left !important;
+    margin-bottom: 0 !important;
+}
+
+html.split-home #gallery > .container > .text-center.mb-4 p.mx-auto {
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+}
+
+html.split-home #gallery > .container > .text-center.mb-5 {
+    grid-column: 2;
+    grid-row: 2;
+    text-align: left !important;
+    margin-bottom: 0 !important;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+html.split-home #gallery > .container > .row.g-3 {
+    grid-column: 1;
+    grid-row: 1 / span 2;
+}
+
+html.split-home #gallery > .container > .row.g-3 > .col-6.col-md-4.col-lg-3 {
+    flex: 0 0 33.3333%;
+    width: 33.3333%;
+    max-width: 33.3333%;
+}
+
+html.split-home #gallery .gallery-item {
+    height: 185px;
+    border: 1.5px solid var(--split-accent);
+    border-radius: 8px;
+    overflow: hidden;
+    cursor: pointer;
+    transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+html.split-home #gallery .gallery-item:hover {
+    border-color: var(--split-primary);
+    transform: translateY(-2px);
+}
+
+html.split-home #gallery .gallery-item img,
+html.split-home #gallery .gallery-placeholder img {
+    height: 100% !important;
+    width: 100% !important;
+    object-fit: cover !important;
+}
+
+html.split-home #gallery .gallery-filter {
+    margin: 0;
+    padding: 8px 16px;
+}
+
+html.split-home #gallery > .container > .row.g-3 > .text-center.mt-5 {
+    text-align: left !important;
+    margin-top: 20px !important;
+}
+
+/* --- Band H: Contact (Two Alternating Split Rows) --- */
+html.split-home #contact {
+    margin-top: 0 !important;
+    background-color: var(--split-background) !important;
+    border-top: 1px solid var(--split-accent);
+}
+
+/* Row 1: Info Card (Deep Navy, Left) | Contact Form (Ivory, Right) */
+html.split-home #contact .contact-info-card {
+    height: 100%;
+    padding: 32px !important;
+    background-color: var(--split-primary) !important;
+    color: var(--split-background) !important;
+    border: 2px solid var(--split-accent) !important;
+    border-radius: 10px;
+}
+
+html.split-home #contact .contact-info-card h3,
+html.split-home #contact .contact-info-card h6 {
+    color: var(--split-background) !important;
+}
+
+html.split-home #contact .contact-info-card p,
+html.split-home #contact .contact-info-card .text-secondary {
+    color: var(--split-background) !important;
+}
+
+html.split-home #contact .contact-info-card .contact-item {
+    border-bottom: 1px solid var(--split-ivory-border);
+    padding: 14px 0;
+}
+
+html.split-home #contact .contact-info-card .contact-item:last-child {
+    border-bottom: none;
+}
+
+html.split-home #contact .contact-info-card .contact-icon {
+    width: 42px;
+    height: 42px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 8px;
+    background-color: var(--split-accent-soft);
+    border: 1px solid var(--split-accent);
+    color: var(--split-background) !important;
+    flex-shrink: 0;
+}
+
+html.split-home #contact .contact-form-card {
+    height: 100%;
+    padding: 32px !important;
+    background-color: var(--split-background) !important;
+    border: 1.5px solid var(--split-accent) !important;
+    border-top: 4px solid var(--split-primary) !important;
+    border-radius: 10px;
+}
+
+html.split-home #contact .contact-form-card .form-label {
+    color: var(--split-primary) !important;
+    font-weight: 600;
+}
+
+/* Row 2: Map (Left) | Visit Our Church (Right) — alternates with Row 1 */
+html.split-home #contact .container > .row:nth-of-type(2) {
+    flex-direction: row-reverse;
+}
+
+html.split-home #contact .contact-location-card {
+    padding: 32px !important;
+    background-color: var(--split-background) !important;
+    border: 1.5px solid var(--split-accent) !important;
+    border-top: 4px solid var(--split-primary) !important;
+    border-radius: 10px;
+    box-shadow: none !important;
+}
+
+html.split-home #contact .contact-location-card h4,
+html.split-home #contact .contact-location-card h6 {
+    color: var(--split-primary) !important;
+    font-family: var(--split-serif);
+    font-weight: 700;
+}
+
+html.split-home #contact .contact-location-card p {
+    color: var(--split-text) !important;
+}
+
+html.split-home #contact .contact-location-card .contact-icon {
+    width: 42px;
+    height: 42px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 8px;
+    background-color: var(--split-accent-soft);
+    border: 1px solid var(--split-accent);
+    color: var(--split-primary) !important;
+    flex-shrink: 0;
+}
+
+html.split-home #contact .map-placeholder {
+    min-height: 360px;
+    border: 2px solid var(--split-accent) !important;
+    border-radius: 10px;
+    overflow: hidden;
+    padding: 0;
+    box-shadow: none !important;
+}
+
+/* ============================================================
+   6. FOOTER & MODALS
+   ============================================================ */
+
+html.split-home .simple-footer {
+    margin-top: 0 !important;
+    background-color: var(--split-primary) !important;
+    border-top: 3px solid var(--split-accent);
+    color: var(--split-background) !important;
+    padding: 26px 0;
+}
+
+html.split-home .simple-footer p {
+    color: var(--split-background) !important;
+    margin: 0;
+}
+
+html.split-home .footer-social a {
+    background-color: var(--split-accent) !important;
+    border: 1.5px solid var(--split-accent) !important;
+    color: var(--split-primary) !important;
+    font-weight: 700;
+    transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+html.split-home .footer-social a:hover,
+html.split-home .footer-social a:focus {
+    background-color: var(--split-background) !important;
+    border-color: var(--split-background) !important;
+    color: var(--split-primary) !important;
+}
+
+html.split-home .modal-content {
+    background-color: var(--split-background);
+    color: var(--split-text);
+    border: 2px solid var(--split-accent);
+    border-radius: 10px;
+}
+
+html.split-home .modal-header {
+    border-bottom: 1px solid var(--split-accent);
+}
+
+html.split-home .modal-title {
+    color: var(--split-primary);
+    font-family: var(--split-serif);
+    font-weight: 700;
+}
+
+/* ============================================================
+   7. RESPONSIVE — TABLET & PHONE STACKING (Image on top, content below)
+   ============================================================ */
+
+@media (max-width: 991.98px) {
+    html.split-home .church-navbar .theme-menu {
+        position: static;
+        width: 100%;
+        max-width: 260px;
+        margin-top: 8px;
+    }
+
+    html.split-home .split-screen-layout {
+        grid-template-columns: minmax(0, 1fr);
+        height: auto;
+        min-height: 0;
+        overflow: visible;
+    }
+
+    html.split-home .split-hero-column {
+        height: 76vh;
+        height: 76svh;
+        min-height: 540px;
+    }
+
+    html.split-home .split-dashboard {
+        height: auto;
+        overflow: visible;
+        border-left: none;
+        border-top: 3px solid var(--split-accent);
+        padding: 32px 24px 40px;
+    }
+
+    html.split-home #management > .container {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 24px;
+    }
+
+    html.split-home #management > .container > .text-center.mb-5 {
+        position: static;
+    }
+
+    html.split-home #gallery > .container {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-rows: auto auto auto;
+    }
+
+    html.split-home #gallery > .container > .text-center.mb-4 {
+        grid-column: 1;
+        grid-row: 1;
+    }
+
+    html.split-home #gallery > .container > .text-center.mb-5 {
+        grid-column: 1;
+        grid-row: 2;
+    }
+
+    html.split-home #gallery > .container > .row.g-3 {
+        grid-column: 1;
+        grid-row: 3;
+    }
+
+    /* Reset Contact row reversal on stacked screens: info/form & map/location */
+    html.split-home #contact .container > .row:first-child {
+        flex-direction: column !important;
+    }
+
+    html.split-home #contact .container > .row:first-child > .col-lg-5,
+    html.split-home #contact .container > .row:first-child > .col-lg-7 {
+        width: 100% !important;
+    }
+
+    html.split-home #contact .container > .row:nth-of-type(2) {
+        flex-direction: column-reverse;
+    }
+
+    html.split-home #worship .holy-qurbana {
+        grid-template-columns: auto minmax(0, 1fr);
+        gap: 20px;
+        padding: 26px;
+    }
+
+    html.split-home #worship .qurbana-time {
+        grid-column: 1 / -1;
+        justify-content: center;
+    }
+
+    html.split-home #vicar-message .vicar-image {
+        margin-bottom: 16px;
+    }
+}
+
+@media (max-width: 575.98px) {
+    html.split-home .split-hero-column {
+        min-height: 500px;
+    }
+
+    html.split-home #churchCarousel .carousel-wide-container {
+        padding: 82px 22px 96px !important;
+    }
+
+    html.split-home #churchCarousel .announcement-marquee {
+        left: 12px;
+        right: 12px;
+        bottom: 14px;
+        padding: 8px 12px;
+    }
+
+    html.split-home #churchCarousel .carousel-indicators {
+        bottom: 62px;
+    }
+
+    html.split-home .split-dashboard {
+        padding: 24px 16px 32px;
+    }
+
+    /* On phones, news cards stack image on top, content below */
+    html.split-home .split-dashboard .news-card {
+        grid-template-columns: 1fr;
+    }
+
+    html.split-home .split-dashboard .news-image {
+        height: 180px !important;
+    }
+
+    html.split-home .split-dashboard .split-worship-panel .row > [class*="col-"] {
+        flex: 0 0 100%;
+        width: 100%;
+        max-width: 100%;
+    }
+
+    html.split-home #management > .container > .row > .col-md-6.col-lg-3 {
+        flex: 0 0 100%;
+        width: 100%;
+        max-width: 100%;
+    }
+
+    html.split-home #gallery > .container > .row.g-3 > .col-6.col-md-4.col-lg-3 {
+        flex: 0 0 50%;
+        width: 50%;
+        max-width: 50%;
+    }
+
+    html.split-home #gallery .gallery-item {
+        height: 145px;
+    }
+
+    html.split-home #contact .contact-info-card,
+    html.split-home #contact .contact-form-card,
+    html.split-home #contact .contact-location-card {
+        padding: 22px !important;
+    }
+
+    html.split-home #worship .holy-qurbana {
+        grid-template-columns: 1fr;
+        text-align: center;
+    }
+
+    html.split-home #worship .qurbana-icon {
+        margin: 0 auto;
+    }
+
+    html.split-home #worship .qurbana-time {
+        grid-column: 1;
+    }
+}
