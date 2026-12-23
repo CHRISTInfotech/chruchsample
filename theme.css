@@ -3713,3 +3713,518 @@ html[data-mobile-view="true"]:not(.split-home) .footer-content {
         top: 0 !important;
     }
 }
+
+/* ============================================================
+   MOBILE VIEW — VARIED NATIVE APP SECTION DESIGNS
+   Gives each section a distinct mobile UI pattern while keeping
+   Aegean Teal (#0F5257), Warm Sand (#F8F7F3) & Terracotta (#B24E32).
+   ============================================================ */
+
+/* 1. Hero — curved bottom sheet + pill carousel indicator */
+html[data-mobile-view="true"]:not(.split-home) #home {
+    background-color: var(--t-surface-alt) !important;
+}
+
+html[data-mobile-view="true"]:not(.split-home) #churchCarousel,
+html[data-mobile-view="true"]:not(.split-home) #churchCarousel .carousel-inner {
+    border-radius: 0 0 28px 28px !important;
+    overflow: hidden !important;
+    box-shadow: 0 10px 26px rgba(9, 54, 58, 0.16);
+}
+
+html[data-mobile-view="true"]:not(.split-home) #churchCarousel .carousel-indicators button {
+    width: 8px !important;
+    height: 8px !important;
+    border-radius: 999px !important;
+    background-color: rgba(255, 255, 255, 0.55) !important;
+    border: none !important;
+    transition: width 0.25s ease, background-color 0.25s ease;
+}
+
+html[data-mobile-view="true"]:not(.split-home) #churchCarousel .carousel-indicators button.active {
+    width: 24px !important;
+    background-color: #F4C4B3 !important;
+    opacity: 1 !important;
+}
+
+/* 2. Vicar's Message — editorial profile portrait + tinted quote card */
+html[data-mobile-view="true"]:not(.split-home) #vicar-message .vicar-image {
+    padding: 6px;
+    background: linear-gradient(135deg, var(--t-primary), var(--mv-accent));
+    border-radius: 26px;
+    box-shadow: 0 10px 26px rgba(9, 54, 58, 0.16);
+}
+
+html[data-mobile-view="true"]:not(.split-home) #vicar-message .vicar-image img {
+    border-radius: 20px !important;
+    border: 3px solid #FFFFFF !important;
+    width: 100% !important;
+    max-height: 290px;
+    object-fit: cover;
+    object-position: center top;
+}
+
+html[data-mobile-view="true"]:not(.split-home) #vicar-message .row > .col-lg-6:last-child {
+    position: relative;
+    margin-top: 16px;
+    padding: 22px 20px !important;
+    background-color: var(--t-surface);
+    border: 1px solid var(--t-card-border);
+    border-top: 4px solid var(--mv-accent);
+    border-radius: 20px;
+    box-shadow: 0 6px 20px rgba(15, 82, 87, 0.08);
+    overflow: hidden;
+}
+
+html[data-mobile-view="true"]:not(.split-home) #vicar-message .row > .col-lg-6:last-child::after {
+    content: "“";
+    position: absolute;
+    top: -10px;
+    right: 14px;
+    font-family: Georgia, serif;
+    font-size: 5.5rem;
+    line-height: 1;
+    color: rgba(178, 78, 50, 0.14);
+    pointer-events: none;
+}
+
+html[data-mobile-view="true"]:not(.split-home) #vicar-message .vicar-name {
+    border-left: 3px solid var(--t-primary);
+    padding-left: 10px;
+    color: var(--t-primary) !important;
+}
+
+/* 3. About Us — iOS grouped settings-style feature list */
+html[data-mobile-view="true"]:not(.split-home) #about .about-highlight {
+    background-color: var(--t-surface) !important;
+    border: 1px solid var(--t-card-border) !important;
+    border-radius: 20px !important;
+    padding: 4px 16px !important;
+    box-shadow: 0 6px 20px rgba(15, 82, 87, 0.07) !important;
+    overflow: hidden;
+}
+
+html[data-mobile-view="true"]:not(.split-home) #about .highlight-item {
+    display: flex !important;
+    align-items: center !important;
+    gap: 14px !important;
+    padding: 14px 0 !important;
+    margin: 0 !important;
+    background: transparent !important;
+    border: none !important;
+    border-bottom: 1px solid var(--t-primary-border) !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+}
+
+html[data-mobile-view="true"]:not(.split-home) #about .highlight-item:last-child {
+    border-bottom: none !important;
+}
+
+html[data-mobile-view="true"]:not(.split-home) #about .highlight-icon {
+    width: 44px !important;
+    min-width: 44px !important;
+    height: 44px !important;
+    border-radius: 14px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    background-color: var(--t-surface-alt) !important;
+    color: var(--t-primary) !important;
+    font-size: 1.25rem !important;
+    flex-shrink: 0;
+}
+
+html[data-mobile-view="true"]:not(.split-home) #about .highlight-item:nth-child(2) .highlight-icon {
+    background-color: var(--mv-accent-soft) !important;
+    color: var(--mv-accent-ink) !important;
+}
+
+html[data-mobile-view="true"]:not(.split-home) #about .highlight-item h5 {
+    margin: 0 0 2px !important;
+    font-size: 1rem !important;
+}
+
+html[data-mobile-view="true"]:not(.split-home) #about .highlight-item p {
+    margin: 0 !important;
+    font-size: 0.85rem !important;
+    line-height: 1.35 !important;
+}
+
+/* 4. Prayer Timings — horizontal snap-scroll card rail + ticket-style Holy Qurbana */
+html[data-mobile-view="true"]:not(.split-home) #worship .row.g-4 {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    overflow-x: auto !important;
+    scroll-snap-type: x mandatory !important;
+    gap: 12px !important;
+    padding: 4px 2px 12px !important;
+    margin: 0 !important;
+    scrollbar-width: thin;
+    scrollbar-color: var(--t-primary) transparent;
+}
+
+html[data-mobile-view="true"]:not(.split-home) #worship .row.g-4 > [class*="col-"] {
+    flex: 0 0 74% !important;
+    width: 74% !important;
+    max-width: 74% !important;
+    padding: 0 !important;
+    scroll-snap-align: start;
+}
+
+html[data-mobile-view="true"]:not(.split-home) #worship .worship-card {
+    height: 100%;
+    padding: 20px 16px !important;
+    text-align: left !important;
+    border-radius: 20px !important;
+    border: 1px solid var(--t-card-border) !important;
+    background-color: var(--t-surface) !important;
+    box-shadow: 0 6px 18px rgba(15, 82, 87, 0.08) !important;
+}
+
+html[data-mobile-view="true"]:not(.split-home) #worship .row.g-4 > [class*="col-"]:nth-child(odd) .worship-card {
+    background-color: var(--t-primary) !important;
+    border-color: var(--t-primary) !important;
+}
+
+html[data-mobile-view="true"]:not(.split-home) #worship .row.g-4 > [class*="col-"]:nth-child(odd) .worship-card h4,
+html[data-mobile-view="true"]:not(.split-home) #worship .row.g-4 > [class*="col-"]:nth-child(odd) .worship-card p {
+    color: #FFFFFF !important;
+}
+
+html[data-mobile-view="true"]:not(.split-home) #worship .worship-card .worship-icon {
+    width: 44px;
+    height: 44px;
+    margin: 0 0 12px !important;
+    border-radius: 14px;
+    background-color: var(--mv-accent-soft) !important;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+html[data-mobile-view="true"]:not(.split-home) #worship .worship-card strong {
+    display: inline-block;
+    margin-top: 8px;
+    padding: 5px 12px;
+    border-radius: 999px;
+    background-color: var(--mv-accent);
+    color: #FFFFFF !important;
+    font-size: 0.85rem;
+}
+
+html[data-mobile-view="true"]:not(.split-home) #worship .holy-qurbana {
+    border: 1px solid rgba(244, 196, 179, 0.45) !important;
+    box-shadow: 0 10px 26px rgba(9, 54, 58, 0.20) !important;
+}
+
+html[data-mobile-view="true"]:not(.split-home) #worship .qurbana-time {
+    width: 100%;
+    padding-top: 14px;
+    border-top: 1.5px dashed rgba(244, 196, 179, 0.6);
+    justify-content: center !important;
+}
+
+/* 5. Latest News — compact horizontal story feed rows */
+html[data-mobile-view="true"]:not(.split-home) #news .news-card {
+    display: grid !important;
+    grid-template-columns: 102px minmax(0, 1fr) !important;
+    align-items: stretch !important;
+    overflow: hidden !important;
+    border-radius: 18px !important;
+    border: 1px solid var(--t-card-border) !important;
+    box-shadow: 0 5px 16px rgba(15, 82, 87, 0.07) !important;
+}
+
+html[data-mobile-view="true"]:not(.split-home) #news .news-image {
+    width: 102px !important;
+    height: 100% !important;
+    min-height: 118px !important;
+    margin: 0 !important;
+}
+
+html[data-mobile-view="true"]:not(.split-home) #news .news-image img {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover !important;
+}
+
+html[data-mobile-view="true"]:not(.split-home) #news .news-content {
+    padding: 12px 13px !important;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+html[data-mobile-view="true"]:not(.split-home) #news .news-content small {
+    color: var(--mv-accent-ink) !important;
+    font-weight: 700;
+    font-size: 0.72rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+html[data-mobile-view="true"]:not(.split-home) #news .news-content h4 {
+    font-size: 0.98rem !important;
+    margin: 2px 0 4px !important;
+}
+
+html[data-mobile-view="true"]:not(.split-home) #news .news-content p {
+    font-size: 0.80rem !important;
+    line-height: 1.38 !important;
+    margin-bottom: 6px !important;
+}
+
+html[data-mobile-view="true"]:not(.split-home) #news .news-content .read-more {
+    font-size: 0.80rem !important;
+    font-weight: 700;
+    color: var(--t-primary) !important;
+}
+
+/* 6. Announcements — calendar-stub bulletin cards */
+html[data-mobile-view="true"]:not(.split-home) #announcements .announcement-card {
+    border-left: 4px solid var(--mv-accent) !important;
+    border-radius: 16px !important;
+    box-shadow: 0 5px 16px rgba(15, 82, 87, 0.07) !important;
+}
+
+html[data-mobile-view="true"]:not(.split-home) #announcements .announcement-date {
+    border-radius: 14px !important;
+    min-width: 58px !important;
+    height: 66px !important;
+    box-shadow: 0 4px 10px rgba(178, 78, 50, 0.25);
+}
+
+html[data-mobile-view="true"]:not(.split-home) #announcements .announcement-time {
+    display: inline-block;
+    margin-top: 4px;
+    padding: 3px 10px;
+    border-radius: 999px;
+    background-color: var(--t-surface-alt);
+    color: var(--t-primary) !important;
+    font-size: 0.78rem;
+    font-weight: 600;
+}
+
+/* 7. Management Committee — 2x2 circular avatar grid */
+html[data-mobile-view="true"]:not(.split-home) #management .row.g-4 {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 12px !important;
+    margin: 0 !important;
+}
+
+html[data-mobile-view="true"]:not(.split-home) #management .row.g-4 > [class*="col-"] {
+    flex: none !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    padding: 0 !important;
+}
+
+html[data-mobile-view="true"]:not(.split-home) #management .committee-card {
+    height: 100%;
+    padding: 14px 10px !important;
+    text-align: center !important;
+    border-radius: 18px !important;
+    box-shadow: 0 5px 14px rgba(15, 82, 87, 0.07) !important;
+}
+
+html[data-mobile-view="true"]:not(.split-home) #management .committee-image {
+    width: 92px !important;
+    height: 92px !important;
+    margin: 0 auto 10px !important;
+    border-radius: 50% !important;
+    border: 3px solid var(--t-surface-alt) !important;
+    outline: 2px solid var(--mv-accent);
+    outline-offset: 2px;
+    overflow: hidden !important;
+}
+
+html[data-mobile-view="true"]:not(.split-home) #management .committee-image img {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover !important;
+    object-position: center top !important;
+}
+
+html[data-mobile-view="true"]:not(.split-home) #management .committee-card h4 {
+    font-size: 0.92rem !important;
+    margin-bottom: 4px !important;
+}
+
+html[data-mobile-view="true"]:not(.split-home) #management .committee-card p {
+    font-size: 0.76rem !important;
+    line-height: 1.32 !important;
+    margin: 0 !important;
+}
+
+/* 8. Donate — 2x2 impact chips + full-width terracotta pill CTA */
+html[data-mobile-view="true"]:not(.split-home) #donate .donate-btn {
+    display: block !important;
+    width: 100% !important;
+    text-align: center !important;
+    padding: 13px 20px !important;
+    box-shadow: 0 6px 18px rgba(178, 78, 50, 0.35);
+}
+
+html[data-mobile-view="true"]:not(.split-home) #donate .donation-points {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 8px !important;
+    margin-top: 14px !important;
+}
+
+html[data-mobile-view="true"]:not(.split-home) #donate .donation-points div {
+    background-color: var(--t-surface-alt);
+    color: var(--t-primary) !important;
+    border-radius: 12px;
+    padding: 8px 10px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+html[data-mobile-view="true"]:not(.split-home) #donate .donation-points span {
+    color: var(--mv-accent-ink) !important;
+    font-weight: 700;
+}
+
+/* 9. Important Dates — vertical metro-line timeline */
+html[data-mobile-view="true"]:not(.split-home) #important-dates .dates-list {
+    position: relative;
+    padding-left: 16px;
+}
+
+html[data-mobile-view="true"]:not(.split-home) #important-dates .dates-list::before {
+    content: "";
+    position: absolute;
+    left: 44px;
+    top: 22px;
+    bottom: 22px;
+    width: 2px;
+    background: linear-gradient(180deg, var(--t-primary), var(--mv-accent));
+    opacity: 0.35;
+}
+
+html[data-mobile-view="true"]:not(.split-home) #important-dates .date-item {
+    position: relative;
+    z-index: 1;
+    margin-bottom: 12px !important;
+    box-shadow: 0 5px 14px rgba(15, 82, 87, 0.07) !important;
+}
+
+html[data-mobile-view="true"]:not(.split-home) #important-dates .date-box {
+    background-color: var(--t-primary) !important;
+    border-color: var(--t-primary) !important;
+    border-radius: 14px !important;
+    width: 58px !important;
+    min-width: 58px !important;
+    height: 62px !important;
+}
+
+html[data-mobile-view="true"]:not(.split-home) #important-dates .date-time {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 999px;
+    background-color: var(--mv-accent-soft);
+    color: var(--mv-accent-ink) !important;
+    font-size: 0.78rem;
+    font-weight: 600;
+}
+
+/* 10. Gallery — scrollable filter chip bar + bento photo mosaic */
+html[data-mobile-view="true"]:not(.split-home) #gallery .text-center.mb-5 {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    overflow-x: auto !important;
+    gap: 8px !important;
+    padding: 2px 2px 8px !important;
+    margin-bottom: 18px !important;
+    justify-content: flex-start !important;
+    scrollbar-width: none;
+}
+
+html[data-mobile-view="true"]:not(.split-home) #gallery .text-center.mb-5::-webkit-scrollbar {
+    display: none;
+}
+
+html[data-mobile-view="true"]:not(.split-home) #gallery .gallery-filter {
+    flex: 0 0 auto !important;
+    white-space: nowrap !important;
+    border-radius: 999px !important;
+    margin: 0 !important;
+    padding: 7px 15px !important;
+}
+
+html[data-mobile-view="true"]:not(.split-home) #gallery .row.g-3 > [class*="col-"]:first-child {
+    flex: 0 0 100% !important;
+    width: 100% !important;
+    max-width: 100% !important;
+}
+
+html[data-mobile-view="true"]:not(.split-home) #gallery .row.g-3 > [class*="col-"]:first-child .gallery-item,
+html[data-mobile-view="true"]:not(.split-home) #gallery .row.g-3 > [class*="col-"]:first-child .gallery-item img,
+html[data-mobile-view="true"]:not(.split-home) #gallery .row.g-3 > [class*="col-"]:first-child .gallery-placeholder img {
+    height: 195px !important;
+}
+
+html[data-mobile-view="true"]:not(.split-home) #gallery .gallery-item {
+    border-radius: 14px !important;
+    border: 1px solid var(--t-card-border) !important;
+    overflow: hidden !important;
+}
+
+/* 11. Contact — dark teal info tile + rounded app form + map card */
+html[data-mobile-view="true"]:not(.split-home) #contact .contact-info-card {
+    background-color: var(--t-primary) !important;
+    border: none !important;
+    color: #FFFFFF !important;
+    border-radius: 22px !important;
+    box-shadow: 0 8px 24px rgba(9, 54, 58, 0.18) !important;
+}
+
+html[data-mobile-view="true"]:not(.split-home) #contact .contact-info-card h3,
+html[data-mobile-view="true"]:not(.split-home) #contact .contact-info-card h6,
+html[data-mobile-view="true"]:not(.split-home) #contact .contact-info-card p,
+html[data-mobile-view="true"]:not(.split-home) #contact .contact-info-card .text-secondary {
+    color: #FFFFFF !important;
+}
+
+html[data-mobile-view="true"]:not(.split-home) #contact .contact-info-card .contact-item {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.18) !important;
+    padding: 12px 0 !important;
+}
+
+html[data-mobile-view="true"]:not(.split-home) #contact .contact-info-card .contact-icon {
+    background-color: rgba(255, 255, 255, 0.14) !important;
+    border-radius: 12px !important;
+}
+
+html[data-mobile-view="true"]:not(.split-home) #contact .form-control,
+html[data-mobile-view="true"]:not(.split-home) #contact .form-select {
+    background-color: var(--t-page-bg) !important;
+    border: 1px solid var(--t-primary-border) !important;
+    border-radius: 12px !important;
+    padding: 10px 14px !important;
+}
+
+html[data-mobile-view="true"]:not(.split-home) #contact form .btn-primary {
+    display: block !important;
+    width: 100% !important;
+    padding: 12px !important;
+}
+
+html[data-mobile-view="true"]:not(.split-home) #contact .map-placeholder {
+    border: 2px solid var(--t-primary) !important;
+    border-radius: 20px !important;
+    overflow: hidden !important;
+}
+
+/* 12. Footer — rounded app bottom bar */
+html[data-mobile-view="true"]:not(.split-home) .simple-footer {
+    border-radius: 24px 24px 0 0 !important;
+    margin-top: 24px !important;
+}
