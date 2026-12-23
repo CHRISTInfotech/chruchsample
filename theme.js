@@ -103,6 +103,9 @@
             options[i].classList.toggle("is-active", isSelected);
             options[i].setAttribute("aria-checked", isSelected ? "true" : "false");
         }
+        if (typeof window.updateLiturgicalSeason === "function") {
+            window.updateLiturgicalSeason();
+        }
     }
 
     // Apply saved preferences immediately before first paint to prevent flash.

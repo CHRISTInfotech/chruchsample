@@ -1,0 +1,336 @@
+/* ============================================================
+   St. Thomas Orthodox Syrian Church — Seasonal Liturgical Theme
+   File: seasons.css (loaded on index.html & underconstruction.html)
+   Works exclusively when html[data-design="liturgical"] is active.
+   Driven by 5 CSS variables set dynamically by seasons.js:
+     --main, --dark, --tint, --soft, --accent
+   ============================================================ */
+
+html[data-design="liturgical"][data-liturgical-season],
+html[data-design="liturgical"][data-liturgical-season][data-theme] {
+    --t-primary: var(--main);
+    --t-primary-hover: var(--dark);
+    --t-primary-deep: var(--dark);
+    --t-primary-bright: var(--accent);
+    --t-primary-soft: var(--tint);
+    --t-primary-border: var(--tint);
+    --t-header-bg: var(--dark);
+    --t-header-text: #FFFFFF;
+    --t-header-accent: var(--accent);
+    --t-page-bg: var(--soft);
+    --t-surface: var(--soft);
+    --t-surface-alt: var(--tint);
+    --t-card-border: var(--tint);
+    --t-text-body: #242424;
+    --t-text-muted: #454545;
+    --t-footer-text: #F6F4EF;
+    --t-focus-ring: color-mix(in srgb, var(--main) 35%, transparent);
+    --t-marquee-bg: var(--dark);
+    --t-gold: var(--accent);
+    --t-gold-bright: var(--accent);
+    --t-gold-deep: var(--main);
+    --t-gold-ink: var(--dark);
+    --hero-1: color-mix(in srgb, var(--dark) 78%, transparent);
+    --hero-2: color-mix(in srgb, var(--main) 48%, transparent);
+    --hero-3: color-mix(in srgb, var(--dark) 90%, transparent);
+    --l-parchment: var(--soft);
+    --l-parchment-alt: var(--tint);
+    --l-line: color-mix(in srgb, var(--main) 24%, var(--soft));
+    --l-ink: #222222;
+    --l-muted: #444444;
+}
+
+/* Header / Navbar */
+html[data-design="liturgical"][data-liturgical-season] .church-navbar.transparent-navbar {
+    background-color: color-mix(in srgb, var(--dark) 82%, transparent) !important;
+    border-bottom: 1.5px solid var(--accent) !important;
+}
+
+html[data-design="liturgical"][data-liturgical-season] .church-navbar.transparent-navbar.scrolled {
+    background-color: var(--dark) !important;
+    border-bottom: 2px solid var(--accent) !important;
+}
+
+html[data-design="liturgical"][data-liturgical-season] .church-navbar .church-cross,
+html[data-design="liturgical"][data-liturgical-season] .church-navbar .nav-link:hover,
+html[data-design="liturgical"][data-liturgical-season] .church-navbar .nav-link.active {
+    color: var(--accent) !important;
+}
+
+html[data-design="liturgical"][data-liturgical-season] .church-navbar .nav-link::after {
+    background-color: var(--accent) !important;
+}
+
+html[data-design="liturgical"][data-liturgical-season] .church-navbar .church-donate-btn {
+    border-color: var(--accent) !important;
+    color: #FFFFFF !important;
+}
+
+html[data-design="liturgical"][data-liturgical-season] .church-navbar .church-donate-btn:hover {
+    background-color: var(--accent) !important;
+    color: var(--dark) !important;
+}
+
+/* Alternating Section Backgrounds */
+html[data-design="liturgical"][data-liturgical-season] .quick-access-section,
+html[data-design="liturgical"][data-liturgical-season] .vicar-section,
+html[data-design="liturgical"][data-liturgical-season] .worship-section,
+html[data-design="liturgical"][data-liturgical-season] .announcements-section,
+html[data-design="liturgical"][data-liturgical-season] #gallery {
+    background-color: var(--soft) !important;
+    background-image: radial-gradient(color-mix(in srgb, var(--main) 12%, transparent) 1px, transparent 1px) !important;
+    background-size: 24px 24px !important;
+}
+
+html[data-design="liturgical"][data-liturgical-season] #about,
+html[data-design="liturgical"][data-liturgical-season] .news-section,
+html[data-design="liturgical"][data-liturgical-season] .management-section,
+html[data-design="liturgical"][data-liturgical-season] .important-dates-section,
+html[data-design="liturgical"][data-liturgical-season] #contact.bg-light {
+    background-color: var(--tint) !important;
+    background-image:
+        repeating-linear-gradient(45deg, color-mix(in srgb, var(--main) 4%, transparent) 0 1px, transparent 1px 16px),
+        repeating-linear-gradient(-45deg, color-mix(in srgb, var(--accent) 6%, transparent) 0 1px, transparent 1px 16px) !important;
+}
+
+/* Hero wave, marquee & CTA */
+html[data-design="liturgical"][data-liturgical-season] #churchCarousel::after {
+    background-color: var(--soft) !important;
+}
+
+html[data-design="liturgical"][data-liturgical-season] #churchCarousel .announcement-marquee {
+    background-color: var(--dark) !important;
+    border-top: 1px solid var(--accent);
+    border-bottom: 1px solid var(--accent);
+    color: #FFFFFF !important;
+}
+
+html[data-design="liturgical"][data-liturgical-season] #churchCarousel .hero-btn,
+html[data-design="liturgical"][data-liturgical-season] #churchCarousel .btn-warning {
+    background-color: var(--accent) !important;
+    border-color: var(--accent) !important;
+    color: var(--dark) !important;
+}
+
+html[data-design="liturgical"][data-liturgical-season] #churchCarousel .hero-btn:hover,
+html[data-design="liturgical"][data-liturgical-season] #churchCarousel .btn-warning:hover {
+    background-color: #FFFFFF !important;
+    border-color: #FFFFFF !important;
+    color: var(--dark) !important;
+}
+
+/* Headings, Labels & Cards */
+html[data-design="liturgical"][data-liturgical-season] .section-title,
+html[data-design="liturgical"][data-liturgical-season] .about-title,
+html[data-design="liturgical"][data-liturgical-season] .vicar-section h2,
+html[data-design="liturgical"][data-liturgical-season] #gallery h2,
+html[data-design="liturgical"][data-liturgical-season] .contact-info-card h3,
+html[data-design="liturgical"][data-liturgical-season] .contact-form-card h3,
+html[data-design="liturgical"][data-liturgical-season] .contact-location-card h4,
+html[data-design="liturgical"][data-liturgical-season] .quick-access-card h5,
+html[data-design="liturgical"][data-liturgical-season] .worship-card h4,
+html[data-design="liturgical"][data-liturgical-season] .news-content h4,
+html[data-design="liturgical"][data-liturgical-season] .announcement-content h4,
+html[data-design="liturgical"][data-liturgical-season] .committee-card h4,
+html[data-design="liturgical"][data-liturgical-season] .date-details h4,
+html[data-design="liturgical"][data-liturgical-season] .highlight-item h5,
+html[data-design="liturgical"][data-liturgical-season] .donate-card h4 {
+    color: var(--main) !important;
+}
+
+html[data-design="liturgical"][data-liturgical-season] .section-label,
+html[data-design="liturgical"][data-liturgical-season] .qurbana-label,
+html[data-design="liturgical"][data-liturgical-season] #gallery .text-primary,
+html[data-design="liturgical"][data-liturgical-season] .worship-card strong,
+html[data-design="liturgical"][data-liturgical-season] .news-content small,
+html[data-design="liturgical"][data-liturgical-season] .date-time,
+html[data-design="liturgical"][data-liturgical-season] .announcement-time,
+html[data-design="liturgical"][data-liturgical-season] .read-more {
+    color: var(--main) !important;
+}
+
+html[data-design="liturgical"][data-liturgical-season] .section-title::after {
+    color: var(--main) !important;
+}
+
+html[data-design="liturgical"][data-liturgical-season] .quick-access-card,
+html[data-design="liturgical"][data-liturgical-season] .worship-card,
+html[data-design="liturgical"][data-liturgical-season] .news-card,
+html[data-design="liturgical"][data-liturgical-season] .announcement-card,
+html[data-design="liturgical"][data-liturgical-season] .committee-card,
+html[data-design="liturgical"][data-liturgical-season] .date-item,
+html[data-design="liturgical"][data-liturgical-season] .donate-card {
+    border-top: 3px solid var(--main) !important;
+    border-bottom: 1.5px solid var(--accent) !important;
+}
+
+/* Badges & Date Boxes */
+html[data-design="liturgical"][data-liturgical-season] .date-box,
+html[data-design="liturgical"][data-liturgical-season] .announcement-date,
+html[data-design="liturgical"][data-liturgical-season] .qurbana-icon {
+    background-color: var(--main) !important;
+    border-color: var(--main) !important;
+    color: #FFFFFF !important;
+}
+
+html[data-design="liturgical"][data-liturgical-season] .date-day,
+html[data-design="liturgical"][data-liturgical-season] .date-month,
+html[data-design="liturgical"][data-liturgical-season] .announcement-date .day,
+html[data-design="liturgical"][data-liturgical-season] .announcement-date .month {
+    color: #FFFFFF !important;
+}
+
+html[data-design="liturgical"][data-liturgical-season] .announcement-tag {
+    background-color: var(--tint) !important;
+    color: var(--main) !important;
+    border: 1px solid var(--main);
+}
+
+/* Buttons */
+html[data-design="liturgical"][data-liturgical-season] .btn-primary,
+html[data-design="liturgical"][data-liturgical-season] .read-more-btn,
+html[data-design="liturgical"][data-liturgical-season] .back-home {
+    background-color: var(--main) !important;
+    border-color: var(--main) !important;
+    color: #FFFFFF !important;
+}
+
+html[data-design="liturgical"][data-liturgical-season] .btn-primary:hover,
+html[data-design="liturgical"][data-liturgical-season] .read-more-btn:hover,
+html[data-design="liturgical"][data-liturgical-season] .back-home:hover {
+    background-color: var(--dark) !important;
+    border-color: var(--dark) !important;
+    color: #FFFFFF !important;
+}
+
+html[data-design="liturgical"][data-liturgical-season] .btn-outline-primary {
+    border-color: var(--main) !important;
+    color: var(--main) !important;
+}
+
+html[data-design="liturgical"][data-liturgical-season] .btn-outline-primary:hover {
+    background-color: var(--main) !important;
+    border-color: var(--main) !important;
+    color: #FFFFFF !important;
+}
+
+/* Donate Band & Footer */
+html[data-design="liturgical"][data-liturgical-season] #donate.donate-section {
+    background-color: var(--dark) !important;
+    background-image: repeating-linear-gradient(-45deg, rgba(255, 255, 255, 0.04) 0 1px, transparent 1px 16px) !important;
+    border-top: 3px double var(--accent) !important;
+    border-bottom: 3px double var(--accent) !important;
+}
+
+html[data-design="liturgical"][data-liturgical-season] #donate .donate-label {
+    color: var(--accent) !important;
+}
+
+html[data-design="liturgical"][data-liturgical-season] #donate .donate-title,
+html[data-design="liturgical"][data-liturgical-season] #donate .donate-text {
+    color: #FFFFFF !important;
+}
+
+html[data-design="liturgical"][data-liturgical-season] #donate .donate-btn {
+    background-color: var(--accent) !important;
+    border-color: var(--accent) !important;
+    color: var(--dark) !important;
+    font-weight: 700;
+}
+
+html[data-design="liturgical"][data-liturgical-season] #donate .donate-card {
+    background-color: var(--soft) !important;
+    border: 2px solid var(--accent) !important;
+}
+
+html[data-design="liturgical"][data-liturgical-season] .simple-footer {
+    background-color: var(--dark) !important;
+    border-top: 3px double var(--accent) !important;
+}
+
+html[data-design="liturgical"][data-liturgical-season] .simple-footer p,
+html[data-design="liturgical"][data-liturgical-season] .footer-social a {
+    color: #FFFFFF !important;
+}
+
+html[data-design="liturgical"][data-liturgical-season] .footer-social a {
+    border-color: var(--accent) !important;
+}
+
+html[data-design="liturgical"][data-liturgical-season] .footer-social a:hover {
+    background-color: var(--accent) !important;
+    color: var(--dark) !important;
+}
+
+/* ============================================================
+   SMALL FLOATING LITURGICAL SEASON BANNER
+   ============================================================ */
+
+.liturgical-season-banner {
+    position: fixed;
+    left: 16px;
+    bottom: 16px;
+    z-index: 1090;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    max-width: calc(100vw - 32px);
+    padding: 8px 10px 8px 14px;
+    background-color: var(--dark);
+    color: #FFFFFF;
+    border: 1.5px solid var(--accent);
+    border-radius: 999px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
+    font-family: "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.2;
+}
+
+.liturgical-season-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background-color: var(--accent);
+    flex-shrink: 0;
+}
+
+.liturgical-season-text {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.liturgical-season-close {
+    width: 24px;
+    height: 24px;
+    border: none;
+    border-radius: 50%;
+    background-color: rgba(255, 255, 255, 0.14);
+    color: #FFFFFF;
+    font-size: 16px;
+    line-height: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    padding: 0;
+    flex-shrink: 0;
+}
+
+.liturgical-season-close:hover,
+.liturgical-season-close:focus-visible {
+    background-color: var(--accent);
+    color: var(--dark);
+    outline: 2px solid #FFFFFF;
+    outline-offset: 1px;
+}
+
+@media (max-width: 575.98px) {
+    .liturgical-season-banner {
+        left: 12px;
+        bottom: 12px;
+        font-size: 13px;
+        padding: 7px 9px 7px 12px;
+    }
+}
