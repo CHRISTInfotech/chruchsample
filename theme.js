@@ -10,6 +10,10 @@
         return document.documentElement.classList.contains("split-home");
     }
 
+    function isMobileAppPage() {
+        return document.documentElement.classList.contains("mobile-app-home");
+    }
+
     function isMainIndexPage() {
         var path = window.location.pathname.toLowerCase();
         return path.endsWith("/") || path.endsWith("/index.html") || path === "index.html";
@@ -51,6 +55,13 @@
             document.documentElement.removeAttribute("data-mobile-view");
             document.documentElement.setAttribute("data-design", "split");
             syncGroupState(".theme-option[data-design-value]", "data-design-value", "split");
+            return;
+        }
+
+        if (isMobileAppPage()) {
+            document.documentElement.removeAttribute("data-mobile-view");
+            document.documentElement.setAttribute("data-design", "mobile");
+            syncGroupState(".theme-option[data-design-value]", "data-design-value", "mobile");
             return;
         }
 
@@ -169,11 +180,15 @@
                     } catch (e) {
                         // Storage unavailable; the current design still applies.
                     }
-                    if (selectedDesign === "split" && !isSplitPage() && isMainIndexPage()) {
+                    if (selectedDesign === "split" && !isSplitPage() && (isMainIndexPage() || isMobileAppPage())) {
                         window.location.href = "index-split.html";
                         return;
                     }
-                    if (selectedDesign !== "split" && isSplitPage()) {
+                    if (selectedDesign === "mobile" && !isMobileAppPage() && (isMainIndexPage() || isSplitPage())) {
+                        window.location.href = "index-mobile.html";
+                        return;
+                    }
+                    if (selectedDesign !== "split" && selectedDesign !== "mobile" && (isSplitPage() || isMobileAppPage())) {
                         window.location.href = "index.html";
                         return;
                     }

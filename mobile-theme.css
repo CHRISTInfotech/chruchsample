@@ -1,0 +1,1366 @@
+/* ============================================================
+   St. Thomas Orthodox Syrian Church — App-Style Mobile Home
+   File: mobile-theme.css (used exclusively by index-mobile.html)
+   Layout 1: App-style home with fixed bottom menu bar
+             (Home, News, Events, Gallery) and prominent rounded
+             Donate action button.
+   Note: Original style.css is untouched.
+
+   Colour theme (strictly 4 colours as CSS variables):
+     - Primary    : Deep Navy #14305A
+     - Background : Ivory #FBF8F1
+     - Accent     : Soft Silver-Gold #B8A56A
+     - Text       : Charcoal #2B2B2B
+
+   Contrast pairs (WCAG AA/AAA):
+     - Ivory #FBF8F1 on Deep Navy #14305A         : 12.37:1 (AAA)
+     - Charcoal #2B2B2B on Ivory #FBF8F1          : 13.35:1 (AAA)
+     - Soft Silver-Gold #B8A56A on Deep Navy      :  5.39:1 (AA)
+     - Deep Navy #14305A on Soft Silver-Gold      :  5.39:1 (AA)
+     - Charcoal #2B2B2B on Soft Silver-Gold       :  5.82:1 (AA)
+     (Never place #B8A56A text on #FBF8F1 or #2B2B2B on #14305A.)
+   ============================================================ */
+
+:root.mobile-app-home,
+html.mobile-app-home[data-theme] {
+    --m-primary: #14305A;
+    --m-background: #FBF8F1;
+    --m-accent: #B8A56A;
+    --m-text: #2B2B2B;
+
+    /* Translucent derivations strictly from the 4 palette colours */
+    --m-primary-soft: rgba(20, 48, 90, 0.08);
+    --m-primary-shadow: rgba(20, 48, 90, 0.14);
+    --m-primary-overlay-1: rgba(20, 48, 90, 0.72);
+    --m-primary-overlay-2: rgba(20, 48, 90, 0.48);
+    --m-primary-overlay-3: rgba(20, 48, 90, 0.88);
+    --m-accent-soft: rgba(184, 165, 106, 0.20);
+    --m-ivory-rule: rgba(251, 248, 241, 0.28);
+
+    --m-sans: "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+    --m-serif: "Palatino Linotype", "Book Antiqua", Georgia, Cambria, "Times New Roman", serif;
+    --m-bottom-nav-h: 72px;
+
+    /* Override theme.css tokens so no foreign theme colours leak */
+    --t-primary: var(--m-primary);
+    --t-primary-hover: var(--m-primary);
+    --t-primary-deep: var(--m-primary);
+    --t-primary-bright: var(--m-accent);
+    --t-primary-soft: var(--m-primary-soft);
+    --t-primary-border: var(--m-accent);
+    --t-header-bg: var(--m-background);
+    --t-header-text: var(--m-primary);
+    --t-header-accent: var(--m-primary);
+    --t-page-bg: var(--m-background);
+    --t-surface: var(--m-background);
+    --t-surface-alt: var(--m-background);
+    --t-card-border: var(--m-accent);
+    --t-text-body: var(--m-text);
+    --t-text-muted: var(--m-text);
+    --t-footer-text: var(--m-background);
+    --t-focus-ring: rgba(20, 48, 90, 0.28);
+    --t-marquee-bg: var(--m-primary);
+    --t-gold: var(--m-accent);
+    --t-gold-bright: var(--m-accent);
+    --t-gold-deep: var(--m-primary);
+    --t-gold-ink: var(--m-primary);
+}
+
+/* ============================================================
+   1. MOBILE-FIRST BASE (390px wide phone first)
+   ============================================================ */
+
+html.mobile-app-home {
+    font-size: 16px;
+    scroll-behavior: smooth;
+}
+
+html.mobile-app-home,
+html.mobile-app-home body {
+    background-color: var(--m-background) !important;
+    color: var(--m-text) !important;
+    font-family: var(--m-sans);
+    font-size: 16px;
+    line-height: 1.55;
+    height: auto;
+    display: block;
+    overflow-x: hidden;
+}
+
+html.mobile-app-home .mobile-app-shell {
+    padding: 0 !important;
+    margin: 0 auto !important;
+    width: 100%;
+    max-width: 100%;
+    overflow-x: hidden;
+}
+
+html.mobile-app-home section[id] {
+    scroll-margin-top: 82px;
+}
+
+html.mobile-app-home h1,
+html.mobile-app-home h2,
+html.mobile-app-home h3,
+html.mobile-app-home .section-title,
+html.mobile-app-home .about-title,
+html.mobile-app-home .donate-title {
+    font-family: var(--m-serif);
+    color: var(--m-primary) !important;
+}
+
+html.mobile-app-home p,
+html.mobile-app-home li,
+html.mobile-app-home label,
+html.mobile-app-home input,
+html.mobile-app-home select,
+html.mobile-app-home textarea,
+html.mobile-app-home .section-subtitle,
+html.mobile-app-home .about-text,
+html.mobile-app-home .vicar-message-text,
+html.mobile-app-home .text-secondary {
+    font-size: 16px;
+    color: var(--m-text) !important;
+}
+
+html.mobile-app-home a:focus-visible,
+html.mobile-app-home button:focus-visible,
+html.mobile-app-home input:focus-visible,
+html.mobile-app-home select:focus-visible,
+html.mobile-app-home textarea:focus-visible {
+    outline: 3px solid var(--m-accent);
+    outline-offset: 2px;
+}
+
+/* Global tappable buttons >= 44px high, readable >= 16px */
+html.mobile-app-home .btn,
+html.mobile-app-home .btn-primary,
+html.mobile-app-home .btn-outline-primary,
+html.mobile-app-home .read-more-btn,
+html.mobile-app-home .church-donate-btn,
+html.mobile-app-home .theme-toggle-btn,
+html.mobile-app-home .navbar-toggler {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    font-weight: 600;
+    border-radius: 999px;
+    text-decoration: none;
+}
+
+html.mobile-app-home .btn-primary,
+html.mobile-app-home .read-more-btn {
+    background-color: var(--m-primary) !important;
+    border: 2px solid var(--m-primary) !important;
+    color: var(--m-background) !important;
+    padding: 10px 24px;
+}
+
+html.mobile-app-home .btn-primary:hover,
+html.mobile-app-home .btn-primary:focus,
+html.mobile-app-home .read-more-btn:hover,
+html.mobile-app-home .read-more-btn:focus {
+    background-color: var(--m-accent) !important;
+    border-color: var(--m-accent) !important;
+    color: var(--m-primary) !important;
+}
+
+html.mobile-app-home .btn-outline-primary {
+    background-color: transparent !important;
+    border: 2px solid var(--m-primary) !important;
+    color: var(--m-primary) !important;
+    padding: 10px 22px;
+}
+
+html.mobile-app-home .btn-outline-primary:hover,
+html.mobile-app-home .btn-outline-primary:focus {
+    background-color: var(--m-primary) !important;
+    border-color: var(--m-primary) !important;
+    color: var(--m-background) !important;
+}
+
+/* Section eyebrows: Deep Navy text on Ivory (12.37:1), Silver-Gold underline */
+html.mobile-app-home .section-label,
+html.mobile-app-home .donate-label,
+html.mobile-app-home .qurbana-label,
+html.mobile-app-home #gallery .text-primary {
+    display: inline-block;
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--m-primary) !important;
+    border-bottom: 2px solid var(--m-accent);
+    padding-bottom: 3px;
+    margin-bottom: 10px;
+}
+
+/* ============================================================
+   2. TOP APP BAR, DROPDOWN & THEME PALETTE MENU
+   ============================================================ */
+
+html.mobile-app-home .church-navbar.transparent-navbar,
+html.mobile-app-home .church-navbar.transparent-navbar.scrolled {
+    background: var(--m-background) !important;
+    background-image: none !important;
+    border-bottom: 2px solid var(--m-accent);
+    box-shadow: 0 4px 16px var(--m-primary-shadow) !important;
+    padding: 8px 0;
+}
+
+html.mobile-app-home .church-navbar .navbar-wide-container {
+    padding-left: 14px !important;
+    padding-right: 14px !important;
+}
+
+html.mobile-app-home .church-navbar .navbar-brand {
+    gap: 8px;
+}
+
+html.mobile-app-home .church-navbar .church-cross {
+    font-size: 28px;
+    line-height: 1;
+    color: var(--m-primary) !important;
+}
+
+html.mobile-app-home .church-navbar .navbar-brand strong {
+    color: var(--m-primary) !important;
+    font-family: var(--m-serif);
+    font-size: 16px;
+    letter-spacing: 0.06em;
+}
+
+html.mobile-app-home .church-navbar .navbar-brand small {
+    color: var(--m-text) !important;
+    font-size: 10px;
+    letter-spacing: 0.08em;
+}
+
+html.mobile-app-home .church-navbar .navbar-toggler {
+    min-width: 44px;
+    min-height: 44px;
+    border: 2px solid var(--m-primary);
+    border-radius: 12px;
+    padding: 6px 10px;
+}
+
+html.mobile-app-home .church-navbar .navbar-toggler-icon {
+    filter: none !important;
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='%2314305A' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2.25' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e") !important;
+}
+
+html.mobile-app-home .church-navbar .navbar-collapse.show,
+html.mobile-app-home .church-navbar .navbar-collapse.collapsing {
+    max-height: calc(100vh - 80px);
+    max-height: calc(100dvh - 80px);
+    overflow-y: auto;
+    padding: 10px 0 14px;
+}
+
+html.mobile-app-home .church-navbar .nav-link,
+html.mobile-app-home .church-navbar.scrolled .nav-link {
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+    margin-left: 0;
+    padding: 8px 6px;
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--m-primary) !important;
+    background: transparent !important;
+}
+
+html.mobile-app-home .church-navbar .nav-link::after {
+    background-color: var(--m-accent);
+}
+
+html.mobile-app-home .church-navbar .nav-item.dropdown > .nav-link::after {
+    border-top-color: var(--m-primary) !important;
+}
+
+html.mobile-app-home .church-navbar .church-donate-btn {
+    background-color: var(--m-primary) !important;
+    border: 2px solid var(--m-primary) !important;
+    color: var(--m-background) !important;
+    padding: 8px 20px;
+}
+
+html.mobile-app-home .church-navbar .church-donate-btn:hover,
+html.mobile-app-home .church-navbar .church-donate-btn:focus {
+    background-color: var(--m-accent) !important;
+    border-color: var(--m-accent) !important;
+    color: var(--m-primary) !important;
+}
+
+html.mobile-app-home .church-navbar .dropdown-menu,
+html.mobile-app-home .theme-menu {
+    background-color: var(--m-background) !important;
+    border: 1.5px solid var(--m-accent) !important;
+    border-radius: 16px;
+    box-shadow: 0 10px 28px var(--m-primary-shadow);
+}
+
+html.mobile-app-home .church-navbar .dropdown-item,
+html.mobile-app-home .theme-menu .theme-option {
+    min-height: 44px;
+    font-size: 16px;
+    color: var(--m-text) !important;
+    display: flex;
+    align-items: center;
+}
+
+html.mobile-app-home .theme-menu .theme-menu-heading {
+    color: var(--m-primary) !important;
+    font-size: 14px;
+}
+
+html.mobile-app-home .theme-menu .theme-menu-divider {
+    background-color: var(--m-accent);
+}
+
+html.mobile-app-home .church-navbar .dropdown-item:hover,
+html.mobile-app-home .theme-menu .theme-option:hover {
+    background-color: var(--m-primary-soft) !important;
+    color: var(--m-primary) !important;
+}
+
+html.mobile-app-home .theme-menu .theme-option.is-active {
+    background-color: var(--m-primary) !important;
+    color: var(--m-background) !important;
+}
+
+html.mobile-app-home .church-navbar .theme-toggle-btn,
+html.mobile-app-home .church-navbar.transparent-navbar.scrolled .theme-toggle-btn {
+    min-width: 44px;
+    min-height: 44px;
+    background-color: var(--m-background) !important;
+    color: var(--m-primary) !important;
+    border: 2px solid var(--m-accent) !important;
+    border-radius: 50%;
+}
+
+html.mobile-app-home .church-navbar .theme-menu {
+    position: static;
+    width: 100%;
+    max-width: 100%;
+    max-height: 55vh;
+    overflow-y: auto;
+    margin-top: 8px;
+}
+
+/* ============================================================
+   3. HERO CAROUSEL (App-style curved banner)
+   ============================================================ */
+
+html.mobile-app-home #home,
+html.mobile-app-home #churchCarousel,
+html.mobile-app-home #churchCarousel .carousel-inner,
+html.mobile-app-home #churchCarousel .carousel-item {
+    width: 100% !important;
+    height: 560px !important;
+    min-height: 520px !important;
+    max-height: 82vh !important;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+html.mobile-app-home #churchCarousel,
+html.mobile-app-home #churchCarousel .carousel-inner {
+    border-radius: 0 0 28px 28px;
+    overflow: hidden;
+    box-shadow: 0 10px 26px var(--m-primary-shadow);
+}
+
+html.mobile-app-home #churchCarousel .slide-1 {
+    background-image: linear-gradient(160deg, var(--m-primary-overlay-1) 0%, var(--m-primary-overlay-2) 48%, var(--m-primary-overlay-3) 100%), url("images/church.jpg") !important;
+}
+
+html.mobile-app-home #churchCarousel .slide-2 {
+    background-image: linear-gradient(160deg, var(--m-primary-overlay-1) 0%, var(--m-primary-overlay-2) 48%, var(--m-primary-overlay-3) 100%), url("images/church1.jpg") !important;
+}
+
+html.mobile-app-home #churchCarousel .slide-3 {
+    background-image: linear-gradient(160deg, var(--m-primary-overlay-1) 0%, var(--m-primary-overlay-2) 48%, var(--m-primary-overlay-3) 100%), url("images/church2.jpg") !important;
+}
+
+html.mobile-app-home #churchCarousel .carousel-wide-container {
+    padding: 86px 22px 104px !important;
+    height: 100% !important;
+}
+
+html.mobile-app-home #churchCarousel .carousel-item .text-uppercase {
+    color: var(--m-accent) !important;
+    letter-spacing: 0.14em;
+    font-size: 16px;
+    margin-bottom: 8px;
+}
+
+html.mobile-app-home #churchCarousel .carousel-item h1 {
+    color: var(--m-background) !important;
+    font-size: clamp(1.85rem, 7vw, 2.5rem);
+    line-height: 1.15;
+}
+
+html.mobile-app-home #churchCarousel .carousel-item .lead {
+    color: var(--m-background) !important;
+    font-size: 16px;
+    line-height: 1.55;
+}
+
+html.mobile-app-home #churchCarousel .hero-btn,
+html.mobile-app-home #churchCarousel .btn-warning {
+    min-height: 48px;
+    background-color: var(--m-accent) !important;
+    border: 2px solid var(--m-accent) !important;
+    color: var(--m-primary) !important;
+    font-weight: 700;
+    padding: 10px 26px;
+    border-radius: 999px;
+}
+
+html.mobile-app-home #churchCarousel .hero-btn:hover,
+html.mobile-app-home #churchCarousel .btn-warning:hover {
+    background-color: var(--m-background) !important;
+    border-color: var(--m-background) !important;
+    color: var(--m-primary) !important;
+}
+
+html.mobile-app-home #churchCarousel .carousel-control-prev,
+html.mobile-app-home #churchCarousel .carousel-control-next {
+    width: 44px;
+}
+
+html.mobile-app-home #churchCarousel .carousel-indicators {
+    bottom: 72px;
+    margin-bottom: 0;
+}
+
+html.mobile-app-home #churchCarousel .carousel-indicators button {
+    width: 10px;
+    height: 10px;
+    border-radius: 999px;
+    background-color: var(--m-background);
+    border: 1px solid var(--m-accent);
+    opacity: 0.7;
+}
+
+html.mobile-app-home #churchCarousel .carousel-indicators button.active {
+    width: 26px;
+    background-color: var(--m-accent);
+    opacity: 1;
+}
+
+html.mobile-app-home #churchCarousel .announcement-marquee {
+    position: absolute;
+    left: 14px;
+    right: 14px;
+    bottom: 14px;
+    z-index: 20;
+    background-color: var(--m-primary) !important;
+    border: 1.5px solid var(--m-accent);
+    border-radius: 999px;
+    padding: 8px 16px;
+}
+
+html.mobile-app-home #churchCarousel .announcement-marquee marquee {
+    color: var(--m-background) !important;
+    font-size: 16px;
+    font-weight: 600;
+    display: block;
+}
+
+/* ============================================================
+   4. SECTION SHELL & QUICK ACCESS BIG ROUNDED BUTTONS
+   ============================================================ */
+
+html.mobile-app-home .mobile-app-shell > section:not(#home) {
+    padding: 36px 16px !important;
+    background-color: var(--m-background) !important;
+    background-image: radial-gradient(rgba(184, 165, 106, 0.22) 1px, transparent 1px);
+    background-size: 22px 22px;
+}
+
+html.mobile-app-home .mobile-app-shell > section:not(#home) > .container {
+    width: 100%;
+    max-width: 1120px;
+    padding: 0;
+}
+
+/* Quick Access: crisp 2x2 big rounded app buttons (zero inline overlap) */
+html.mobile-app-home .quick-access-section {
+    padding-top: 28px !important;
+    padding-bottom: 20px !important;
+    background-image: none !important;
+}
+
+html.mobile-app-home .quick-access-section .row {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 12px !important;
+    margin: 0 !important;
+}
+
+html.mobile-app-home .quick-access-section .row > [class*="col-"] {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    padding: 0 !important;
+    margin: 0 !important;
+}
+
+html.mobile-app-home .quick-access-card {
+    display: flex !important;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: space-between;
+    width: 100%;
+    height: 100%;
+    min-height: 120px;
+    padding: 16px 14px;
+    text-align: left;
+    text-decoration: none !important;
+    background-color: var(--m-background);
+    border: 1.5px solid var(--m-accent);
+    border-bottom: 4px solid var(--m-primary);
+    border-radius: 20px;
+    box-shadow: 0 5px 16px var(--m-primary-shadow);
+    overflow: hidden;
+    transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+html.mobile-app-home .quick-access-card:hover,
+html.mobile-app-home .quick-access-card:focus-visible {
+    transform: translateY(-2px);
+    border-color: var(--m-primary);
+}
+
+html.mobile-app-home .quick-access-section .row > [class*="col-"]:nth-child(2) .quick-access-card,
+html.mobile-app-home .quick-access-section .row > [class*="col-"]:nth-child(3) .quick-access-card {
+    border-bottom-color: var(--m-accent);
+}
+
+html.mobile-app-home .quick-access-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 14px;
+    background-color: var(--m-primary-soft);
+    border: 1px solid var(--m-accent);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.35rem;
+    margin-bottom: 10px;
+}
+
+html.mobile-app-home .quick-access-card h5 {
+    font-family: var(--m-serif);
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--m-primary) !important;
+    margin: 0 0 2px;
+    line-height: 1.25;
+}
+
+html.mobile-app-home .quick-access-card p {
+    font-size: 16px;
+    line-height: 1.3;
+    color: var(--m-text) !important;
+    margin: 0;
+}
+
+/* ============================================================
+   5. DONATE (Prominent App Action Band — moved right below Quick Access)
+   ============================================================ */
+
+html.mobile-app-home #donate.donate-section {
+    background-color: var(--m-primary) !important;
+    background-image: repeating-linear-gradient(-45deg, rgba(251, 248, 241, 0.045) 0 1px, transparent 1px 16px) !important;
+    border-top: 3px solid var(--m-accent);
+    border-bottom: 3px solid var(--m-accent);
+    color: var(--m-background) !important;
+}
+
+html.mobile-app-home #donate .col-lg-7,
+html.mobile-app-home #donate .col-lg-5,
+html.mobile-app-home #donate .donate-card {
+    position: static !important;
+    top: 0 !important;
+    padding-top: 0 !important;
+}
+
+html.mobile-app-home #donate .donate-label {
+    color: var(--m-accent) !important;
+    border-bottom-color: var(--m-ivory-rule);
+}
+
+html.mobile-app-home #donate .donate-title,
+html.mobile-app-home #donate .donate-text {
+    color: var(--m-background) !important;
+}
+
+html.mobile-app-home #donate .donate-btn {
+    width: 100%;
+    min-height: 54px;
+    background-color: var(--m-accent) !important;
+    border: 2px solid var(--m-accent) !important;
+    color: var(--m-primary) !important;
+    font-size: 1.08rem;
+    font-weight: 700;
+    border-radius: 999px;
+    box-shadow: 0 8px 20px var(--m-primary-shadow);
+    margin: 12px 0 8px;
+}
+
+html.mobile-app-home #donate .donate-btn:hover,
+html.mobile-app-home #donate .donate-btn:focus {
+    background-color: var(--m-background) !important;
+    border-color: var(--m-background) !important;
+    color: var(--m-primary) !important;
+}
+
+html.mobile-app-home #donate .donate-card {
+    background-color: var(--m-background) !important;
+    border: 2px solid var(--m-accent) !important;
+    border-radius: 22px;
+    padding: 24px 20px;
+}
+
+html.mobile-app-home #donate .donate-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background-color: var(--m-primary);
+    color: var(--m-accent);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.4rem;
+    margin-bottom: 12px;
+}
+
+html.mobile-app-home #donate .donate-card h4 {
+    color: var(--m-primary) !important;
+    font-family: var(--m-serif);
+    font-weight: 700;
+}
+
+html.mobile-app-home #donate .donate-card p,
+html.mobile-app-home #donate .donation-points div {
+    color: var(--m-text) !important;
+    font-size: 16px;
+}
+
+html.mobile-app-home #donate .donation-points {
+    display: grid;
+    gap: 10px;
+    margin-top: 14px;
+}
+
+html.mobile-app-home #donate .donation-points div {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 600;
+    padding: 10px 12px;
+    border-radius: 12px;
+    background-color: var(--m-primary-soft);
+}
+
+html.mobile-app-home #donate .donation-points span {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background-color: var(--m-primary);
+    color: var(--m-accent);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    flex-shrink: 0;
+}
+
+/* ============================================================
+   6. NEWS, EVENTS, ANNOUNCEMENTS, WORSHIP
+   ============================================================ */
+
+/* Latest News — compact horizontal story cards on mobile */
+html.mobile-app-home #news .news-card {
+    display: grid;
+    grid-template-columns: 110px minmax(0, 1fr);
+    overflow: hidden;
+    background-color: var(--m-background) !important;
+    border: 1.5px solid var(--m-accent) !important;
+    border-radius: 20px;
+    box-shadow: 0 5px 14px var(--m-primary-shadow);
+    height: 100%;
+}
+
+html.mobile-app-home #news .news-image {
+    width: 110px;
+    height: 100% !important;
+    min-height: 140px;
+}
+
+html.mobile-app-home #news .news-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+html.mobile-app-home #news .news-content {
+    padding: 14px 16px;
+}
+
+html.mobile-app-home #news .news-content small {
+    color: var(--m-primary) !important;
+    font-size: 16px;
+    font-weight: 700;
+    display: block;
+    margin-bottom: 4px;
+}
+
+html.mobile-app-home #news .news-content h4 {
+    color: var(--m-primary) !important;
+    font-family: var(--m-serif);
+    font-weight: 700;
+    margin-bottom: 6px;
+}
+
+html.mobile-app-home #news .read-more {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    color: var(--m-primary) !important;
+    font-size: 16px;
+    font-weight: 700;
+    text-decoration: underline;
+    text-decoration-color: var(--m-accent);
+    text-underline-offset: 4px;
+}
+
+/* Important Dates (Events) */
+html.mobile-app-home #important-dates .dates-list {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+}
+
+html.mobile-app-home #important-dates .date-item {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    min-height: 0 !important;
+    margin: 0 !important;
+    padding: 16px;
+    background-color: var(--m-background) !important;
+    border: 1.5px solid var(--m-accent) !important;
+    border-radius: 20px;
+    box-shadow: 0 5px 14px var(--m-primary-shadow);
+}
+
+html.mobile-app-home #important-dates .date-box {
+    min-width: 68px !important;
+    width: 68px !important;
+    height: 74px !important;
+    margin: 0 !important;
+    background-color: var(--m-primary) !important;
+    border: 2px solid var(--m-primary) !important;
+    border-radius: 16px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+html.mobile-app-home #important-dates .date-day {
+    color: var(--m-background) !important;
+    font-size: 1.5rem;
+    font-weight: 700;
+    line-height: 1;
+}
+
+html.mobile-app-home #important-dates .date-month {
+    color: var(--m-accent) !important;
+    font-size: 16px;
+    font-weight: 700;
+    margin-top: 2px;
+}
+
+html.mobile-app-home #important-dates .date-details {
+    min-height: 0 !important;
+}
+
+html.mobile-app-home #important-dates .date-details h4 {
+    color: var(--m-primary) !important;
+    font-family: var(--m-serif);
+    font-weight: 700;
+    margin: 0 0 4px;
+}
+
+html.mobile-app-home #important-dates .parish-meeting-text {
+    transform: none !important;
+}
+
+html.mobile-app-home #important-dates .date-time,
+html.mobile-app-home #important-dates .parish-meeting-time,
+html.mobile-app-home #important-dates .dates-list .date-item:nth-child(1) .date-time,
+html.mobile-app-home #important-dates .dates-list .date-item:nth-child(2) .date-time {
+    position: static !important;
+    top: 0 !important;
+    color: var(--m-primary) !important;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+/* Announcements */
+html.mobile-app-home #announcements .announcement-card {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 18px 16px;
+    background-color: var(--m-background) !important;
+    border: 1.5px solid var(--m-accent) !important;
+    border-left: 5px solid var(--m-primary) !important;
+    border-radius: 20px;
+    box-shadow: 0 5px 14px var(--m-primary-shadow);
+    height: 100%;
+}
+
+html.mobile-app-home #announcements .announcement-date {
+    min-width: 64px;
+    height: 70px;
+    background-color: var(--m-primary) !important;
+    border-radius: 14px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+html.mobile-app-home #announcements .announcement-date .day {
+    color: var(--m-background) !important;
+    font-size: 1.4rem;
+    font-weight: 700;
+    line-height: 1;
+}
+
+html.mobile-app-home #announcements .announcement-date .month {
+    color: var(--m-accent) !important;
+    font-size: 16px;
+    font-weight: 700;
+}
+
+html.mobile-app-home #announcements .announcement-tag {
+    display: inline-block;
+    background-color: var(--m-accent) !important;
+    color: var(--m-primary) !important;
+    font-size: 16px;
+    font-weight: 700;
+    padding: 2px 10px;
+    border-radius: 999px;
+    margin-bottom: 6px;
+}
+
+html.mobile-app-home #announcements .announcement-content h4 {
+    color: var(--m-primary) !important;
+    font-family: var(--m-serif);
+    font-weight: 700;
+}
+
+html.mobile-app-home #announcements .announcement-time,
+html.mobile-app-home #announcements .sunday-worship-announcement .announcement-time {
+    position: static !important;
+    top: 0 !important;
+    color: var(--m-primary) !important;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+/* Worship & Holy Qurbana */
+html.mobile-app-home #worship .worship-card {
+    height: 100%;
+    padding: 18px 14px;
+    background-color: var(--m-background) !important;
+    border: 1.5px solid var(--m-accent) !important;
+    border-top: 4px solid var(--m-primary) !important;
+    border-radius: 20px;
+    box-shadow: 0 5px 14px var(--m-primary-shadow);
+    text-align: center;
+}
+
+html.mobile-app-home #worship .worship-icon {
+    width: 48px;
+    height: 48px;
+    margin: 0 auto 10px;
+    border-radius: 50%;
+    background-color: var(--m-accent-soft) !important;
+    border: 1px solid var(--m-accent);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.35rem;
+}
+
+html.mobile-app-home #worship .worship-card h4,
+html.mobile-app-home #worship .worship-card strong {
+    color: var(--m-primary) !important;
+    font-size: 16px;
+}
+
+html.mobile-app-home #worship .holy-qurbana {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 14px;
+    padding: 26px 20px;
+    background-color: var(--m-primary) !important;
+    border: 2px solid var(--m-accent) !important;
+    border-radius: 24px;
+}
+
+html.mobile-app-home #worship .qurbana-icon {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background-color: var(--m-accent) !important;
+    color: var(--m-primary) !important;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.7rem;
+    font-weight: 700;
+}
+
+html.mobile-app-home #worship .qurbana-label {
+    color: var(--m-accent) !important;
+    border-bottom-color: var(--m-ivory-rule);
+}
+
+html.mobile-app-home #worship .holy-qurbana h3,
+html.mobile-app-home #worship .holy-qurbana p,
+html.mobile-app-home #worship .qurbana-time,
+html.mobile-app-home #worship .qurbana-time strong {
+    color: var(--m-background) !important;
+}
+
+html.mobile-app-home #worship .qurbana-time {
+    padding: 10px 20px;
+    border: 2px solid var(--m-accent);
+    border-radius: 999px;
+    font-size: 1.2rem;
+}
+
+/* ============================================================
+   7. ABOUT, VICAR, COMMITTEE, GALLERY, CONTACT & FOOTER
+   ============================================================ */
+
+/* About */
+html.mobile-app-home #about .about-highlight {
+    margin-top: 12px !important;
+    display: grid;
+    gap: 12px;
+    background: transparent !important;
+    border: none !important;
+    padding: 0 !important;
+}
+
+html.mobile-app-home #about .highlight-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 18px 16px;
+    background-color: var(--m-background) !important;
+    border: 1.5px solid var(--m-accent) !important;
+    border-left: 5px solid var(--m-primary) !important;
+    border-radius: 18px;
+}
+
+html.mobile-app-home #about .highlight-icon {
+    color: var(--m-primary) !important;
+    font-size: 1.5rem;
+    min-width: 36px;
+}
+
+html.mobile-app-home #about .highlight-item h5 {
+    color: var(--m-primary) !important;
+    font-family: var(--m-serif);
+    font-weight: 700;
+}
+
+/* Vicar */
+html.mobile-app-home #vicar-message .vicar-image {
+    margin-top: 0 !important;
+    display: inline-block;
+    max-width: 300px;
+}
+
+html.mobile-app-home #vicar-message .vicar-image img {
+    border: 2px solid var(--m-primary);
+    border-radius: 22px;
+    box-shadow: 10px 10px 0 var(--m-accent);
+}
+
+html.mobile-app-home #vicar-message .row > .col-lg-6:last-child {
+    padding-top: 12px !important;
+}
+
+html.mobile-app-home #vicar-message .vicar-name {
+    color: var(--m-primary) !important;
+}
+
+/* Management Committee */
+html.mobile-app-home #management .row.g-4 {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    margin: 0;
+}
+
+html.mobile-app-home #management .row.g-4 > [class*="col-"] {
+    width: 100%;
+    max-width: 100%;
+    padding: 0;
+}
+
+html.mobile-app-home #management .committee-card {
+    height: 100%;
+    padding: 16px 12px;
+    text-align: center;
+    background-color: var(--m-background) !important;
+    border: 1.5px solid var(--m-accent) !important;
+    border-top: 4px solid var(--m-primary) !important;
+    border-radius: 20px;
+    box-shadow: 0 5px 14px var(--m-primary-shadow);
+}
+
+html.mobile-app-home #management .committee-image {
+    width: 96px;
+    height: 96px;
+    margin: 0 auto 12px;
+    border-radius: 50%;
+    border: 3px solid var(--m-accent);
+    overflow: hidden;
+}
+
+html.mobile-app-home #management .committee-card h4 {
+    color: var(--m-primary) !important;
+    font-family: var(--m-serif);
+    font-size: 16px;
+    font-weight: 700;
+}
+
+html.mobile-app-home #management .committee-card p {
+    font-size: 16px;
+    margin: 0;
+}
+
+/* Gallery */
+html.mobile-app-home #gallery .text-center.mb-5 {
+    display: flex;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    gap: 8px;
+    padding-bottom: 8px;
+    justify-content: flex-start !important;
+}
+
+html.mobile-app-home #gallery .gallery-filter {
+    flex: 0 0 auto;
+    white-space: nowrap;
+    min-height: 44px;
+    padding: 8px 18px;
+}
+
+html.mobile-app-home #gallery .gallery-item {
+    height: 160px;
+    border: 1.5px solid var(--m-accent);
+    border-radius: 16px;
+    overflow: hidden;
+}
+
+html.mobile-app-home #gallery .gallery-item img,
+html.mobile-app-home #gallery .gallery-placeholder img {
+    height: 100% !important;
+    width: 100% !important;
+    object-fit: cover !important;
+}
+
+/* Contact (override style.css !important desktop side-by-side rule) */
+html.mobile-app-home #contact {
+    margin-top: 0 !important;
+    border-top: 2px solid var(--m-accent);
+}
+
+html.mobile-app-home #contact .container > .row:first-child {
+    flex-direction: column !important;
+}
+
+html.mobile-app-home #contact .container > .row:first-child > .col-lg-5,
+html.mobile-app-home #contact .container > .row:first-child > .col-lg-7 {
+    width: 100% !important;
+    max-width: 100% !important;
+}
+
+html.mobile-app-home #contact .contact-info-card {
+    background-color: var(--m-primary) !important;
+    border: 2px solid var(--m-accent) !important;
+    border-radius: 22px;
+    padding: 24px 20px !important;
+}
+
+html.mobile-app-home #contact .contact-info-card h3,
+html.mobile-app-home #contact .contact-info-card h6,
+html.mobile-app-home #contact .contact-info-card p,
+html.mobile-app-home #contact .contact-info-card .text-secondary {
+    color: var(--m-background) !important;
+}
+
+html.mobile-app-home #contact .contact-info-card .contact-item {
+    border-bottom: 1px solid var(--m-ivory-rule);
+    padding: 12px 0;
+}
+
+html.mobile-app-home #contact .contact-info-card .contact-icon {
+    background-color: var(--m-accent-soft);
+    border: 1px solid var(--m-accent);
+    border-radius: 12px;
+}
+
+html.mobile-app-home #contact .contact-form-card,
+html.mobile-app-home #contact .contact-location-card {
+    background-color: var(--m-background) !important;
+    border: 1.5px solid var(--m-accent) !important;
+    border-top: 4px solid var(--m-primary) !important;
+    border-radius: 22px;
+    padding: 24px 20px !important;
+}
+
+html.mobile-app-home #contact .form-control,
+html.mobile-app-home #contact .form-select {
+    min-height: 48px;
+    font-size: 16px;
+    background-color: var(--m-background);
+    border: 1.5px solid var(--m-accent);
+    border-radius: 14px;
+    color: var(--m-text);
+}
+
+html.mobile-app-home #contact form .btn-primary {
+    width: 100%;
+    min-height: 50px;
+}
+
+html.mobile-app-home #contact .map-placeholder {
+    min-height: 280px;
+    height: 280px;
+    border: 2px solid var(--m-accent);
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+/* Footer — leave clear space above the fixed bottom menu bar */
+html.mobile-app-home .simple-footer {
+    margin-top: 0 !important;
+    padding: 28px 16px calc(var(--m-bottom-nav-h) + 28px + env(safe-area-inset-bottom, 0px)) !important;
+    background-color: var(--m-primary) !important;
+    border-top: 3px solid var(--m-accent);
+    color: var(--m-background) !important;
+}
+
+html.mobile-app-home .simple-footer p {
+    color: var(--m-background) !important;
+    font-size: 16px;
+}
+
+html.mobile-app-home .footer-content {
+    flex-direction: column;
+    text-align: center;
+    gap: 14px;
+}
+
+html.mobile-app-home .footer-social a {
+    width: 44px;
+    height: 44px;
+    background-color: var(--m-accent) !important;
+    border: 2px solid var(--m-accent) !important;
+    color: var(--m-primary) !important;
+    font-size: 16px;
+    font-weight: 700;
+}
+
+/* Modals */
+html.mobile-app-home .modal-content {
+    background-color: var(--m-background);
+    border: 2px solid var(--m-accent);
+    border-radius: 20px;
+}
+
+html.mobile-app-home .modal-title {
+    color: var(--m-primary);
+    font-family: var(--m-serif);
+}
+
+/* ============================================================
+   8. APP-STYLE BOTTOM MENU BAR (Home, News, Events, Gallery)
+   ============================================================ */
+
+html.mobile-app-home .mobile-bottom-nav {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 1100;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 4px;
+    min-height: var(--m-bottom-nav-h);
+    padding: 8px 8px calc(8px + env(safe-area-inset-bottom, 0px));
+    background-color: var(--m-primary);
+    border-top: 2px solid var(--m-accent);
+    box-shadow: 0 -6px 24px var(--m-primary-shadow);
+}
+
+html.mobile-app-home .mobile-bottom-link {
+    min-height: 52px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    border-radius: 14px;
+    text-decoration: none;
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 1.1;
+    color: var(--m-background);
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+html.mobile-app-home .mobile-bottom-link:hover,
+html.mobile-app-home .mobile-bottom-link:focus-visible {
+    background-color: var(--m-accent-soft);
+    color: var(--m-background);
+}
+
+html.mobile-app-home .mobile-bottom-link.is-active {
+    background-color: var(--m-accent);
+    color: var(--m-primary);
+}
+
+/* ============================================================
+   9. TABLET ENHANCEMENTS (>= 768px)
+   ============================================================ */
+
+@media (min-width: 768px) {
+    html.mobile-app-home .mobile-app-shell > section:not(#home) {
+        padding: 56px 28px !important;
+    }
+
+    html.mobile-app-home #churchCarousel .carousel-wide-container {
+        padding: 96px 48px 112px !important;
+    }
+
+    html.mobile-app-home .quick-access-section .row {
+        grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+        gap: 16px !important;
+    }
+
+    html.mobile-app-home #news .news-card {
+        grid-template-columns: 1fr;
+    }
+
+    html.mobile-app-home #news .news-image {
+        width: 100%;
+        height: 200px !important;
+    }
+
+    html.mobile-app-home #important-dates .dates-list {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
+    }
+
+    html.mobile-app-home #worship .holy-qurbana {
+        flex-direction: row;
+        text-align: left;
+        justify-content: space-between;
+        padding: 32px;
+    }
+
+    html.mobile-app-home #donate .donate-btn {
+        width: auto;
+        min-width: 240px;
+    }
+
+    html.mobile-app-home #gallery .text-center.mb-5 {
+        justify-content: center !important;
+        flex-wrap: wrap;
+    }
+}
+
+/* ============================================================
+   10. DESKTOP ENHANCEMENTS (>= 1024px)
+   ============================================================ */
+
+@media (min-width: 1024px) {
+    html.mobile-app-home .church-navbar .nav-link {
+        margin-left: 10px;
+    }
+
+    html.mobile-app-home .church-navbar .theme-menu {
+        position: absolute;
+        width: auto;
+        min-width: 230px;
+        max-height: none;
+    }
+
+    html.mobile-app-home #churchCarousel,
+    html.mobile-app-home #churchCarousel .carousel-inner,
+    html.mobile-app-home #churchCarousel .carousel-item,
+    html.mobile-app-home #home {
+        height: 600px !important;
+        max-height: 600px !important;
+    }
+
+    html.mobile-app-home #management .row.g-4 {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 20px;
+    }
+
+    html.mobile-app-home #contact .container > .row:first-child {
+        flex-direction: row !important;
+    }
+
+    html.mobile-app-home #contact .container > .row:first-child > .col-lg-5 {
+        width: 41.666667% !important;
+    }
+
+    html.mobile-app-home #contact .container > .row:first-child > .col-lg-7 {
+        width: 58.333333% !important;
+    }
+
+    html.mobile-app-home #contact .map-placeholder {
+        height: 100%;
+        min-height: 360px;
+    }
+
+    /* Floating pill bottom menu bar on desktop */
+    html.mobile-app-home .mobile-bottom-nav {
+        left: 50%;
+        right: auto;
+        bottom: 16px;
+        transform: translateX(-50%);
+        width: min(560px, calc(100vw - 32px));
+        border: 2px solid var(--m-accent);
+        border-radius: 999px;
+        padding: 8px 10px;
+    }
+
+    html.mobile-app-home .mobile-bottom-link {
+        border-radius: 999px;
+    }
+}
