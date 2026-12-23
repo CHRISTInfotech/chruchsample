@@ -3,36 +3,35 @@
    File: split-theme.css (used exclusively by index-split.html)
    Note: Original style.css is untouched.
 
-   Colour palette (distinct Petrol-Teal editorial theme, 4 colours):
-     - Primary    : Deep Petrol-Teal #0E3A40
-     - Background : Soft Alabaster #F6F8F7
-     - Accent     : Warm Amber-Gold #D4B06A
-     - Text       : Graphite #23292A
+   Colour palette (Parisian Slate & Soft Rose-Blush, 4 colours):
+     - Primary    : Parisian Slate #34495E
+     - Background : Warm Pearl #F9F7F4
+     - Accent     : Soft Rose-Blush #E6AC94
+     - Text       : Deep Slate Ink #252D35
 
    WCAG contrast guide:
-     - Alabaster #F6F8F7 on Petrol-Teal #0E3A40 : 11.60:1 (AAA)
-     - Graphite #23292A on Alabaster #F6F8F7    : 13.84:1 (AAA)
-     - Amber-Gold #D4B06A on Petrol-Teal        :  6.02:1 (AA)
-     - Petrol-Teal #0E3A40 on Amber-Gold        :  6.02:1 (AA)
-     - Graphite #23292A on Amber-Gold           :  7.19:1 (AAA)
-     (Never place #D4B06A text on #F6F8F7 or #23292A text on #0E3A40.)
+     - Warm Pearl #F9F7F4 on Slate #34495E      :  8.69:1 (AAA)
+     - Deep Slate #252D35 on Warm Pearl #F9F7F4 : 13.05:1 (AAA)
+     - Rose-Blush #E6AC94 on Slate #34495E      :  4.73:1 (AA)
+     - Deep Slate #252D35 on Rose-Blush #E6AC94 :  7.10:1 (AAA)
+     (Never place #E6AC94 text on #F9F7F4 or #252D35 text on #34495E.)
    ============================================================ */
 
 :root.split-home,
 html.split-home[data-theme] {
-    --split-primary: #0E3A40;
-    --split-background: #F6F8F7;
-    --split-accent: #D4B06A;
-    --split-text: #23292A;
+    --split-primary: #34495E;
+    --split-background: #F9F7F4;
+    --split-accent: #E6AC94;
+    --split-text: #252D35;
 
     /* Derived translucent tokens from the 4 palette colours only */
-    --split-primary-soft: rgba(14, 58, 64, 0.08);
-    --split-primary-shadow: rgba(14, 58, 64, 0.14);
-    --split-hero-overlay-1: rgba(14, 58, 64, 0.72);
-    --split-hero-overlay-2: rgba(14, 58, 64, 0.50);
-    --split-hero-overlay-3: rgba(14, 58, 64, 0.86);
-    --split-accent-soft: rgba(212, 176, 106, 0.20);
-    --split-ivory-border: rgba(246, 248, 247, 0.28);
+    --split-primary-soft: rgba(52, 73, 94, 0.08);
+    --split-primary-shadow: rgba(52, 73, 94, 0.14);
+    --split-hero-overlay-1: rgba(52, 73, 94, 0.72);
+    --split-hero-overlay-2: rgba(52, 73, 94, 0.50);
+    --split-hero-overlay-3: rgba(52, 73, 94, 0.86);
+    --split-accent-soft: rgba(230, 172, 148, 0.22);
+    --split-ivory-border: rgba(249, 247, 244, 0.28);
 
     /* Typography stacks (system-safe, no external deps) */
     --split-serif: "Palatino Linotype", "Book Antiqua", Georgia, Cambria, "Times New Roman", serif;
@@ -55,7 +54,7 @@ html.split-home[data-theme] {
     --t-text-body: var(--split-text);
     --t-text-muted: var(--split-text);
     --t-footer-text: var(--split-background);
-    --t-focus-ring: rgba(14, 58, 64, 0.28);
+    --t-focus-ring: rgba(52, 73, 94, 0.28);
     --t-marquee-bg: var(--split-primary);
     --t-gold: var(--split-accent);
     --t-gold-bright: var(--split-accent);
@@ -241,7 +240,7 @@ html.split-home .church-navbar .navbar-toggler {
 
 html.split-home .church-navbar .navbar-toggler-icon {
     filter: none !important;
-    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='%230E3A40' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2.25' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e") !important;
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='%2334495E' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2.25' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e") !important;
 }
 
 /* Dropdown menu & Theme palette menu */
@@ -588,7 +587,7 @@ html.split-home .split-dashboard {
     overscroll-behavior: contain;
     padding: 94px clamp(20px, 2.8vw, 44px) 40px;
     background-color: var(--split-background);
-    background-image: radial-gradient(rgba(212, 176, 106, 0.28) 1px, transparent 1px);
+    background-image: radial-gradient(rgba(230, 172, 148, 0.30) 1px, transparent 1px);
     background-size: 20px 20px;
     color: var(--split-text);
     border-left: 3px solid var(--split-accent);
@@ -979,7 +978,7 @@ html.split-home .split-site-shell > section:not(#home) > .container {
 /* --- Band A: Quick Access Strip (Deep Navy Band) --- */
 html.split-home .quick-access-section {
     background-color: var(--split-primary) !important;
-    background-image: repeating-linear-gradient(-45deg, rgba(246, 248, 247, 0.05) 0 1px, transparent 1px 16px) !important;
+    background-image: repeating-linear-gradient(-45deg, rgba(249, 247, 244, 0.055) 0 1px, transparent 1px 16px) !important;
     border-top: 3px solid var(--split-accent);
     border-bottom: 3px solid var(--split-accent);
     padding-top: 36px !important;
@@ -1119,7 +1118,7 @@ html.split-home #vicar-message .vicar-name {
 /* --- Band D: Sunday Worship / Holy Qurbana (Content Left | Time Block Right on Deep Navy) --- */
 html.split-home #worship.worship-section {
     background-color: var(--split-primary) !important;
-    background-image: repeating-linear-gradient(-45deg, rgba(246, 248, 247, 0.05) 0 1px, transparent 1px 16px) !important;
+    background-image: repeating-linear-gradient(-45deg, rgba(249, 247, 244, 0.055) 0 1px, transparent 1px 16px) !important;
     border-top: 3px solid var(--split-accent);
     border-bottom: 3px solid var(--split-accent);
     padding-top: 52px !important;
@@ -1192,7 +1191,7 @@ html.split-home #worship .qurbana-time strong {
 /* --- Band E: Management Committee (Heading Left | 2x2 Cards Right) --- */
 html.split-home #management.management-section {
     background-color: var(--split-background) !important;
-    background-image: radial-gradient(rgba(212, 176, 106, 0.26) 1px, transparent 1px);
+    background-image: radial-gradient(rgba(230, 172, 148, 0.28) 1px, transparent 1px);
     background-size: 22px 22px;
 }
 
@@ -1262,7 +1261,7 @@ html.split-home #management .committee-card p {
 /* --- Band F: Donate (Text Left | Mission Card Right on Deep Navy) --- */
 html.split-home #donate.donate-section {
     background-color: var(--split-primary) !important;
-    background-image: repeating-linear-gradient(-45deg, rgba(246, 248, 247, 0.05) 0 1px, transparent 1px 16px) !important;
+    background-image: repeating-linear-gradient(-45deg, rgba(249, 247, 244, 0.055) 0 1px, transparent 1px 16px) !important;
     border-top: 3px solid var(--split-accent);
     border-bottom: 3px solid var(--split-accent);
     color: var(--split-background) !important;
@@ -1377,7 +1376,7 @@ html.split-home #donate .donation-points span {
 /* --- Band G: Gallery (Photos Left | Heading & Filters Right — alternates with Donate) --- */
 html.split-home #gallery {
     background-color: var(--split-background) !important;
-    background-image: radial-gradient(rgba(212, 176, 106, 0.26) 1px, transparent 1px);
+    background-image: radial-gradient(rgba(230, 172, 148, 0.28) 1px, transparent 1px);
     background-size: 22px 22px;
 }
 
