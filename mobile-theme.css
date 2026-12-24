@@ -524,7 +524,7 @@ html.mobile-app-home #churchCarousel .slide-3 {
 }
 
 html.mobile-app-home #churchCarousel .carousel-wide-container {
-    padding: 78px 22px 104px !important;
+    padding: 78px 42px 104px !important;
     height: 100% !important;
 }
 
@@ -1403,6 +1403,7 @@ html.mobile-app-home #vicar-message {
 /* Full background shade in the Worship area (right below View All Announcements) */
 html.mobile-app-home #worship {
     background-image: none !important;
+    isolation: isolate;
 }
 
 html.mobile-app-home #worship::before {
@@ -1411,10 +1412,12 @@ html.mobile-app-home #worship::before {
     inset: 0;
     background-image: url("images/angel-motif.jpg");
     background-repeat: no-repeat;
-    background-position: center 14px;
-    background-size: 340px auto;
+    background-position: center 92px;
+    background-size: 360px auto;
     mix-blend-mode: multiply;
-    opacity: 0.38;
+    opacity: 0.65;
+    -webkit-mask-image: radial-gradient(ellipse 72% 48% at 50% 270px, #000 55%, transparent 100%);
+    mask-image: radial-gradient(ellipse 72% 48% at 50% 270px, #000 55%, transparent 100%);
     pointer-events: none;
     z-index: 0;
 }
@@ -1425,9 +1428,9 @@ html.mobile-app-home #worship > .container {
 }
 
 html.mobile-app-home #worship .worship-card {
-    background-color: rgba(251, 248, 241, 0.82) !important;
-    backdrop-filter: blur(2px);
-    -webkit-backdrop-filter: blur(2px);
+    background-color: rgba(251, 248, 241, 0.52) !important;
+    backdrop-filter: blur(1.5px);
+    -webkit-backdrop-filter: blur(1.5px);
 }
 
 html.mobile-app-home #management::before {
@@ -1450,6 +1453,7 @@ html.mobile-app-home #management::before {
 html.mobile-app-home #about {
     position: relative;
     overflow: hidden;
+    isolation: isolate;
     background-image: none !important;
 }
 
@@ -1459,12 +1463,18 @@ html.mobile-app-home #about::before {
     inset: 0;
     background-image: url("images/angel-motif.jpg");
     background-repeat: no-repeat;
-    background-position: center 40px;
-    background-size: 320px auto;
+    background-position: center 30px;
+    background-size: 340px auto;
     mix-blend-mode: multiply;
-    opacity: 0.24;
+    opacity: 0.42;
     pointer-events: none;
     z-index: 0;
+}
+
+html.mobile-app-home #about .highlight-item {
+    background-color: rgba(251, 248, 241, 0.62) !important;
+    backdrop-filter: blur(1.5px);
+    -webkit-backdrop-filter: blur(1.5px);
 }
 
 html.mobile-app-home #about > .container {
@@ -1490,7 +1500,7 @@ html.mobile-app-home #donate .donate-card::after {
     background-position: center center;
     background-size: contain;
     mix-blend-mode: multiply;
-    opacity: 0.22;
+    opacity: 0.32;
     pointer-events: none;
 }
 
