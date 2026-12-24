@@ -1899,9 +1899,36 @@ html[data-design="liturgical"] .vicar-section,
 html[data-design="liturgical"] #about,
 html[data-design="liturgical"] .news-section,
 html[data-design="liturgical"] .management-section,
-html[data-design="liturgical"] #donate.donate-section,
 html[data-design="liturgical"] #gallery {
     background-color: #FAF8F4 !important;
+}
+
+/* Fix Classic (no data-theme) Donate section text contrast — style.css left pale
+   #9ec9ff / #e5edf5 text on a transparent (white) background! */
+html:not([data-design]):not([data-theme]):not(.split-home):not(.mobile-app-home) #donate .donate-label {
+    color: #6b1f2a !important;
+}
+
+html:not([data-design]):not([data-theme]):not(.split-home):not(.mobile-app-home) #donate .donate-title {
+    color: #240B05 !important;
+}
+
+html:not([data-design]):not([data-theme]):not(.split-home):not(.mobile-app-home) #donate .donate-text {
+    color: #2D2322 !important;
+}
+
+/* Ensure Liturgical Donate section stays dark evergreen with crisp light text */
+html[data-design="liturgical"] #donate.donate-section {
+    background-color: var(--t-primary-deep) !important;
+}
+
+html[data-design="liturgical"] #donate .donate-label {
+    color: var(--t-gold-bright) !important;
+}
+
+html[data-design="liturgical"] #donate .donate-title,
+html[data-design="liturgical"] #donate .donate-text {
+    color: #F5F0E3 !important;
 }
 
 html[data-design="liturgical"] .section-label,
