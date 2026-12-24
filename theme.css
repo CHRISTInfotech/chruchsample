@@ -1905,15 +1905,18 @@ html[data-design="liturgical"] #gallery {
 
 /* Fix Classic (no data-theme) Donate section text contrast — style.css left pale
    #9ec9ff / #e5edf5 text on a transparent (white) background! */
-html:not([data-design]):not([data-theme]):not(.split-home):not(.mobile-app-home) #donate .donate-label {
+html:not([data-design]):not([data-theme]):not(.split-home):not(.mobile-app-home) #donate .donate-label,
+html[data-design="classic"]:not([data-theme]) #donate .donate-label {
     color: #6b1f2a !important;
 }
 
-html:not([data-design]):not([data-theme]):not(.split-home):not(.mobile-app-home) #donate .donate-title {
+html:not([data-design]):not([data-theme]):not(.split-home):not(.mobile-app-home) #donate .donate-title,
+html[data-design="classic"]:not([data-theme]) #donate .donate-title {
     color: #240B05 !important;
 }
 
-html:not([data-design]):not([data-theme]):not(.split-home):not(.mobile-app-home) #donate .donate-text {
+html:not([data-design]):not([data-theme]):not(.split-home):not(.mobile-app-home) #donate .donate-text,
+html[data-design="classic"]:not([data-theme]) #donate .donate-text {
     color: #2D2322 !important;
 }
 

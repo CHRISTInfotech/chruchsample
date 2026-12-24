@@ -609,6 +609,9 @@ html.mobile-app-home #churchCarousel .announcement-marquee marquee {
 
 html.mobile-app-home .mobile-app-shell > section:not(#home) {
     padding: 32px 16px !important;
+}
+
+html.mobile-app-home .mobile-app-shell > section:not(#home):not(#donate) {
     background-color: var(--m-background) !important;
     background-image: radial-gradient(rgba(184, 165, 106, 0.22) 1px, transparent 1px);
     background-size: 20px 20px;
@@ -687,7 +690,7 @@ html.mobile-app-home .quick-access-card p {
    5. DONATE (Prominent big rounded button right near the top)
    ============================================================ */
 
-html.mobile-app-home #donate.donate-section {
+html.mobile-app-home .mobile-app-shell > section#donate.donate-section {
     background-color: var(--m-primary) !important;
     background-image: repeating-linear-gradient(-45deg, rgba(251, 248, 241, 0.045) 0 1px, transparent 1px 16px) !important;
     border-top: 3px solid var(--m-accent);
