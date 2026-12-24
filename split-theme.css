@@ -478,7 +478,7 @@ html.split-home #churchCarousel .carousel-item .row {
 
 html.split-home #churchCarousel .carousel-wide-container {
     max-width: none !important;
-    padding: 84px clamp(28px, 5vw, 68px) 104px !important;
+    padding: 84px clamp(28px, 5vw, 68px) 124px !important;
 }
 
 html.split-home #churchCarousel .carousel-item .col-lg-8 {
@@ -533,7 +533,7 @@ html.split-home #churchCarousel .btn-warning:focus {
 }
 
 html.split-home #churchCarousel .carousel-indicators {
-    bottom: 74px;
+    bottom: 88px;
     margin-bottom: 0;
 }
 
@@ -567,25 +567,57 @@ html.split-home #churchCarousel .carousel-control-next-icon {
     filter: none;
 }
 
-/* Announcement marquee bar over the bottom of the left hero */
-html.split-home #churchCarousel .announcement-marquee {
+/* Frosted editorial info strip replacing the scrolling marquee tag */
+html.split-home #churchCarousel .split-hero-info-strip {
     position: absolute;
     left: 20px;
     right: 20px;
-    bottom: 20px;
+    bottom: 18px;
     z-index: 20;
-    background-color: var(--split-primary) !important;
-    color: var(--split-background) !important;
-    border: 1px solid var(--split-accent);
-    border-radius: 6px;
-    padding: 10px 16px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 4px 12px;
+    padding: 11px 18px;
+    background-color: rgba(37, 32, 46, 0.74);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(223, 190, 146, 0.55);
+    border-top: 2px solid var(--split-accent);
+    border-radius: 10px;
+    color: var(--split-background);
+    font-size: 0.86rem;
+    font-weight: 500;
+    line-height: 1.35;
+    text-align: center;
+    box-shadow: 0 8px 24px rgba(37, 32, 46, 0.35);
 }
 
-html.split-home #churchCarousel .announcement-marquee marquee {
-    color: var(--split-background) !important;
-    font-size: 0.95rem;
+html.split-home #churchCarousel .split-info-lead {
+    flex: 0 0 100%;
     font-weight: 600;
-    display: block;
+    letter-spacing: 0.02em;
+    padding-bottom: 4px;
+    border-bottom: 1px solid rgba(223, 190, 146, 0.28);
+    margin-bottom: 2px;
+}
+
+html.split-home #churchCarousel .split-info-item {
+    color: var(--split-background);
+    white-space: nowrap;
+}
+
+html.split-home #churchCarousel .split-info-highlight {
+    color: var(--split-accent);
+    font-weight: 700;
+    letter-spacing: 0.02em;
+}
+
+html.split-home #churchCarousel .split-info-sep {
+    color: var(--split-accent);
+    font-size: 0.72rem;
+    opacity: 0.85;
 }
 
 /* --- Right Half: Scrollable News, Service Timings, Events & Announcements --- */
@@ -1766,18 +1798,28 @@ html.split-home .modal-title {
     }
 
     html.split-home #churchCarousel .carousel-wide-container {
-        padding: 82px 22px 96px !important;
+        padding: 82px 22px 132px !important;
     }
 
-    html.split-home #churchCarousel .announcement-marquee {
+    html.split-home #churchCarousel .split-hero-info-strip {
         left: 12px;
         right: 12px;
-        bottom: 14px;
-        padding: 8px 12px;
+        bottom: 12px;
+        padding: 9px 12px;
+        gap: 4px 10px;
+        font-size: 0.78rem;
+    }
+
+    html.split-home #churchCarousel .split-info-item {
+        white-space: normal;
+    }
+
+    html.split-home #churchCarousel .split-info-sep {
+        display: none;
     }
 
     html.split-home #churchCarousel .carousel-indicators {
-        bottom: 62px;
+        bottom: 92px;
     }
 
     html.split-home .split-dashboard {
