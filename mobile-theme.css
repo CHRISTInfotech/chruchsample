@@ -1400,7 +1400,36 @@ html.mobile-app-home #vicar-message {
     overflow: hidden;
 }
 
-html.mobile-app-home #worship::before,
+/* Full background shade in the Worship area (right below View All Announcements) */
+html.mobile-app-home #worship {
+    background-image: none !important;
+}
+
+html.mobile-app-home #worship::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: url("images/angel-motif.jpg");
+    background-repeat: no-repeat;
+    background-position: center 14px;
+    background-size: 340px auto;
+    mix-blend-mode: multiply;
+    opacity: 0.38;
+    pointer-events: none;
+    z-index: 0;
+}
+
+html.mobile-app-home #worship > .container {
+    position: relative;
+    z-index: 1;
+}
+
+html.mobile-app-home #worship .worship-card {
+    background-color: rgba(251, 248, 241, 0.82) !important;
+    backdrop-filter: blur(2px);
+    -webkit-backdrop-filter: blur(2px);
+}
+
 html.mobile-app-home #management::before {
     content: "";
     display: block;
@@ -1417,7 +1446,7 @@ html.mobile-app-home #management::before {
     border-bottom: 1px solid var(--m-accent);
 }
 
-/* Idea 3: Soft angelic watermark behind About section (text stays 13.35:1 crisp) */
+/* Idea 3: Soft angelic watermark behind About section (text stays crisp & readable) */
 html.mobile-app-home #about {
     position: relative;
     overflow: hidden;
@@ -1433,7 +1462,7 @@ html.mobile-app-home #about::before {
     background-position: center 40px;
     background-size: 320px auto;
     mix-blend-mode: multiply;
-    opacity: 0.15;
+    opacity: 0.24;
     pointer-events: none;
     z-index: 0;
 }
@@ -1461,7 +1490,7 @@ html.mobile-app-home #donate .donate-card::after {
     background-position: center center;
     background-size: contain;
     mix-blend-mode: multiply;
-    opacity: 0.16;
+    opacity: 0.22;
     pointer-events: none;
 }
 
