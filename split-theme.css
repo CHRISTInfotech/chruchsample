@@ -27,9 +27,9 @@ html.split-home[data-theme] {
     /* Derived translucent tokens from the 4 palette colours only */
     --split-primary-soft: rgba(52, 73, 94, 0.08);
     --split-primary-shadow: rgba(52, 73, 94, 0.14);
-    --split-hero-overlay-1: rgba(52, 73, 94, 0.72);
-    --split-hero-overlay-2: rgba(52, 73, 94, 0.50);
-    --split-hero-overlay-3: rgba(52, 73, 94, 0.86);
+    --split-hero-overlay-1: rgba(52, 73, 94, 0.42);
+    --split-hero-overlay-2: rgba(52, 73, 94, 0.22);
+    --split-hero-overlay-3: rgba(52, 73, 94, 0.58);
     --split-accent-soft: rgba(230, 172, 148, 0.22);
     --split-ivory-border: rgba(249, 247, 244, 0.28);
 
@@ -488,6 +488,7 @@ html.split-home #churchCarousel .carousel-item .text-uppercase {
     letter-spacing: 0.18em;
     font-size: 0.85rem;
     margin-bottom: 12px;
+    text-shadow: 0 2px 12px rgba(37, 45, 53, 0.92), 0 0 20px rgba(37, 45, 53, 0.72);
 }
 
 html.split-home #churchCarousel .carousel-item h1 {
@@ -495,12 +496,14 @@ html.split-home #churchCarousel .carousel-item h1 {
     font-family: var(--split-serif);
     font-size: clamp(2.1rem, 3.8vw, 3.45rem);
     line-height: 1.12;
+    text-shadow: 0 2px 16px rgba(37, 45, 53, 0.82), 0 0 28px rgba(37, 45, 53, 0.45);
 }
 
 html.split-home #churchCarousel .carousel-item .lead {
     color: var(--split-background) !important;
     font-size: clamp(1rem, 1.3vw, 1.2rem);
     line-height: 1.65;
+    text-shadow: 0 2px 14px rgba(37, 45, 53, 0.92), 0 0 22px rgba(37, 45, 53, 0.65);
 }
 
 /* Silver-Gold CTA button on dark Navy hero overlay (5.39:1 AA contrast) */
