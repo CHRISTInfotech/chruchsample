@@ -3,35 +3,35 @@
    File: split-theme.css (used exclusively by index-split.html)
    Note: Original style.css is untouched.
 
-   Colour palette (Parisian Slate & Soft Rose-Blush, 4 colours):
-     - Primary    : Parisian Slate #34495E
-     - Background : Warm Pearl #F9F7F4
-     - Accent     : Soft Rose-Blush #E6AC94
-     - Text       : Deep Slate Ink #252D35
+   Colour palette (Royal Plum-Indigo & Champagne-Gold, 4 colours):
+     - Primary    : Royal Plum-Indigo #3B285C
+     - Background : Soft Warm Linen #FAF7F5
+     - Accent     : Champagne-Gold #DFBE92
+     - Text       : Deep Ink #25202E
 
    WCAG contrast guide:
-     - Warm Pearl #F9F7F4 on Slate #34495E      :  8.69:1 (AAA)
-     - Deep Slate #252D35 on Warm Pearl #F9F7F4 : 13.05:1 (AAA)
-     - Rose-Blush #E6AC94 on Slate #34495E      :  4.73:1 (AA)
-     - Deep Slate #252D35 on Rose-Blush #E6AC94 :  7.10:1 (AAA)
-     (Never place #E6AC94 text on #F9F7F4 or #252D35 text on #34495E.)
+     - Warm Linen #FAF7F5 on Royal Plum #3B285C : 11.98:1 (AAA)
+     - Deep Ink #25202E on Warm Linen #FAF7F5   : 14.86:1 (AAA)
+     - Champagne #DFBE92 on Royal Plum #3B285C  :  7.25:1 (AAA)
+     - Deep Ink #25202E on Champagne #DFBE92    :  9.00:1 (AAA)
+     (Never place #DFBE92 text on #FAF7F5 or #25202E text on #3B285C.)
    ============================================================ */
 
 :root.split-home,
 html.split-home[data-theme] {
-    --split-primary: #34495E;
-    --split-background: #F9F7F4;
-    --split-accent: #E6AC94;
-    --split-text: #252D35;
+    --split-primary: #3B285C;
+    --split-background: #FAF7F5;
+    --split-accent: #DFBE92;
+    --split-text: #25202E;
 
     /* Derived translucent tokens from the 4 palette colours only */
-    --split-primary-soft: rgba(52, 73, 94, 0.08);
-    --split-primary-shadow: rgba(52, 73, 94, 0.14);
-    --split-hero-overlay-1: rgba(52, 73, 94, 0.42);
-    --split-hero-overlay-2: rgba(52, 73, 94, 0.22);
-    --split-hero-overlay-3: rgba(52, 73, 94, 0.58);
-    --split-accent-soft: rgba(230, 172, 148, 0.22);
-    --split-ivory-border: rgba(249, 247, 244, 0.28);
+    --split-primary-soft: rgba(59, 40, 92, 0.08);
+    --split-primary-shadow: rgba(59, 40, 92, 0.14);
+    --split-hero-overlay-1: rgba(37, 32, 46, 0.18);
+    --split-hero-overlay-2: rgba(59, 40, 92, 0.22);
+    --split-hero-overlay-3: rgba(37, 32, 46, 0.72);
+    --split-accent-soft: rgba(223, 190, 146, 0.24);
+    --split-ivory-border: rgba(250, 247, 245, 0.30);
 
     /* Typography stacks (system-safe, no external deps) */
     --split-serif: "Palatino Linotype", "Book Antiqua", Georgia, Cambria, "Times New Roman", serif;
@@ -54,7 +54,7 @@ html.split-home[data-theme] {
     --t-text-body: var(--split-text);
     --t-text-muted: var(--split-text);
     --t-footer-text: var(--split-background);
-    --t-focus-ring: rgba(52, 73, 94, 0.28);
+    --t-focus-ring: rgba(59, 40, 92, 0.28);
     --t-marquee-bg: var(--split-primary);
     --t-gold: var(--split-accent);
     --t-gold-bright: var(--split-accent);
@@ -243,7 +243,7 @@ html.split-home .church-navbar .navbar-toggler {
 
 html.split-home .church-navbar .navbar-toggler-icon {
     filter: none !important;
-    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='%2334495E' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2.25' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e") !important;
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='%233B285C' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2.25' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e") !important;
 }
 
 /* Dropdown menu & Theme palette menu */
@@ -443,21 +443,21 @@ html.split-home #churchCarousel .carousel-item {
 
 html.split-home #churchCarousel .carousel-item {
     position: relative;
-    background-position: center center !important;
+    background-position: center 16% !important;
     background-repeat: no-repeat !important;
     background-size: cover !important;
 }
 
 html.split-home #churchCarousel .slide-1 {
-    background-image: linear-gradient(155deg, var(--split-hero-overlay-1) 0%, var(--split-hero-overlay-2) 50%, var(--split-hero-overlay-3) 100%), url("images/church.jpg") !important;
+    background-image: linear-gradient(180deg, var(--split-hero-overlay-1) 0%, var(--split-hero-overlay-2) 48%, var(--split-hero-overlay-3) 100%), url("images/split-hero-jesus.jpg") !important;
 }
 
 html.split-home #churchCarousel .slide-2 {
-    background-image: linear-gradient(155deg, var(--split-hero-overlay-1) 0%, var(--split-hero-overlay-2) 50%, var(--split-hero-overlay-3) 100%), url("images/church1.jpg") !important;
+    background-image: linear-gradient(180deg, var(--split-hero-overlay-1) 0%, var(--split-hero-overlay-2) 48%, var(--split-hero-overlay-3) 100%), url("images/split-hero-mary.jpg") !important;
 }
 
 html.split-home #churchCarousel .slide-3 {
-    background-image: linear-gradient(155deg, var(--split-hero-overlay-1) 0%, var(--split-hero-overlay-2) 50%, var(--split-hero-overlay-3) 100%), url("images/church2.jpg") !important;
+    background-image: linear-gradient(180deg, var(--split-hero-overlay-1) 0%, var(--split-hero-overlay-2) 48%, var(--split-hero-overlay-3) 100%), url("images/split-hero-sanctuary.jpg") !important;
 }
 
 html.split-home #churchCarousel .carousel-item::before,
@@ -472,9 +472,13 @@ html.split-home #churchCarousel .carousel-item .row {
     margin: 0 !important;
 }
 
+html.split-home #churchCarousel .carousel-item .row {
+    align-items: flex-end !important;
+}
+
 html.split-home #churchCarousel .carousel-wide-container {
     max-width: none !important;
-    padding: 84px clamp(28px, 5vw, 68px) 92px !important;
+    padding: 84px clamp(28px, 5vw, 68px) 104px !important;
 }
 
 html.split-home #churchCarousel .carousel-item .col-lg-8 {
@@ -488,7 +492,7 @@ html.split-home #churchCarousel .carousel-item .text-uppercase {
     letter-spacing: 0.18em;
     font-size: 0.85rem;
     margin-bottom: 12px;
-    text-shadow: 0 2px 12px rgba(37, 45, 53, 0.92), 0 0 20px rgba(37, 45, 53, 0.72);
+    text-shadow: 0 2px 12px rgba(37, 32, 46, 0.92), 0 0 20px rgba(37, 32, 46, 0.72);
 }
 
 html.split-home #churchCarousel .carousel-item h1 {
@@ -496,14 +500,14 @@ html.split-home #churchCarousel .carousel-item h1 {
     font-family: var(--split-serif);
     font-size: clamp(2.1rem, 3.8vw, 3.45rem);
     line-height: 1.12;
-    text-shadow: 0 2px 16px rgba(37, 45, 53, 0.82), 0 0 28px rgba(37, 45, 53, 0.45);
+    text-shadow: 0 2px 16px rgba(37, 32, 46, 0.82), 0 0 28px rgba(37, 32, 46, 0.45);
 }
 
 html.split-home #churchCarousel .carousel-item .lead {
     color: var(--split-background) !important;
     font-size: clamp(1rem, 1.3vw, 1.2rem);
     line-height: 1.65;
-    text-shadow: 0 2px 14px rgba(37, 45, 53, 0.92), 0 0 22px rgba(37, 45, 53, 0.65);
+    text-shadow: 0 2px 14px rgba(37, 32, 46, 0.92), 0 0 22px rgba(37, 32, 46, 0.65);
 }
 
 /* Silver-Gold CTA button on dark Navy hero overlay (5.39:1 AA contrast) */
@@ -593,7 +597,7 @@ html.split-home .split-dashboard {
     overscroll-behavior: contain;
     padding: 94px clamp(20px, 2.8vw, 44px) 40px;
     background-color: var(--split-background);
-    background-image: radial-gradient(rgba(230, 172, 148, 0.30) 1px, transparent 1px);
+    background-image: radial-gradient(rgba(223, 190, 146, 0.30) 1px, transparent 1px);
     background-size: 20px 20px;
     color: var(--split-text);
     border-left: 3px solid var(--split-accent);
@@ -984,7 +988,7 @@ html.split-home .split-site-shell > section:not(#home) > .container {
 /* --- Band A: Quick Access Strip (Deep Navy Band) --- */
 html.split-home .quick-access-section {
     background-color: var(--split-primary) !important;
-    background-image: repeating-linear-gradient(-45deg, rgba(249, 247, 244, 0.055) 0 1px, transparent 1px 16px) !important;
+    background-image: repeating-linear-gradient(-45deg, rgba(250, 247, 245, 0.055) 0 1px, transparent 1px 16px) !important;
     border-top: 3px solid var(--split-accent);
     border-bottom: 3px solid var(--split-accent);
     padding-top: 36px !important;
@@ -1124,7 +1128,7 @@ html.split-home #vicar-message .vicar-name {
 /* --- Band D: Sunday Worship / Holy Qurbana (Content Left | Time Block Right on Deep Navy) --- */
 html.split-home #worship.worship-section {
     background-color: var(--split-primary) !important;
-    background-image: repeating-linear-gradient(-45deg, rgba(249, 247, 244, 0.055) 0 1px, transparent 1px 16px) !important;
+    background-image: repeating-linear-gradient(-45deg, rgba(250, 247, 245, 0.055) 0 1px, transparent 1px 16px) !important;
     border-top: 3px solid var(--split-accent);
     border-bottom: 3px solid var(--split-accent);
     padding-top: 52px !important;
@@ -1197,7 +1201,7 @@ html.split-home #worship .qurbana-time strong {
 /* --- Band E: Management Committee (Heading Left | 2x2 Cards Right) --- */
 html.split-home #management.management-section {
     background-color: var(--split-background) !important;
-    background-image: radial-gradient(rgba(230, 172, 148, 0.28) 1px, transparent 1px);
+    background-image: radial-gradient(rgba(223, 190, 146, 0.28) 1px, transparent 1px);
     background-size: 22px 22px;
 }
 
@@ -1267,7 +1271,7 @@ html.split-home #management .committee-card p {
 /* --- Band F: Donate (Text Left | Mission Card Right on Deep Navy) --- */
 html.split-home #donate.donate-section {
     background-color: var(--split-primary) !important;
-    background-image: repeating-linear-gradient(-45deg, rgba(249, 247, 244, 0.055) 0 1px, transparent 1px 16px) !important;
+    background-image: repeating-linear-gradient(-45deg, rgba(250, 247, 245, 0.055) 0 1px, transparent 1px 16px) !important;
     border-top: 3px solid var(--split-accent);
     border-bottom: 3px solid var(--split-accent);
     color: var(--split-background) !important;
@@ -1382,7 +1386,7 @@ html.split-home #donate .donation-points span {
 /* --- Band G: Gallery (Photos Left | Heading & Filters Right — alternates with Donate) --- */
 html.split-home #gallery {
     background-color: var(--split-background) !important;
-    background-image: radial-gradient(rgba(230, 172, 148, 0.28) 1px, transparent 1px);
+    background-image: radial-gradient(rgba(223, 190, 146, 0.28) 1px, transparent 1px);
     background-size: 22px 22px;
 }
 
