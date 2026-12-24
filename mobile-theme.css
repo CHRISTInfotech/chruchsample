@@ -1433,20 +1433,36 @@ html.mobile-app-home #worship .worship-card {
     -webkit-backdrop-filter: blur(1.5px);
 }
 
+html.mobile-app-home #management {
+    background-image: none !important;
+    isolation: isolate;
+}
+
 html.mobile-app-home #management::before {
     content: "";
-    display: block;
-    width: 100%;
-    height: 112px;
-    margin: -10px auto 14px;
+    position: absolute;
+    inset: 0;
     background-image: url("images/angel-motif.jpg");
     background-repeat: no-repeat;
-    background-position: center center;
-    background-size: contain;
+    background-position: center 12px;
+    background-size: 360px auto;
     mix-blend-mode: multiply;
-    opacity: 0.72;
+    opacity: 0.65;
+    -webkit-mask-image: radial-gradient(ellipse 74% 50% at 50% 195px, #000 55%, transparent 100%);
+    mask-image: radial-gradient(ellipse 74% 50% at 50% 195px, #000 55%, transparent 100%);
     pointer-events: none;
-    border-bottom: 1px solid var(--m-accent);
+    z-index: 0;
+}
+
+html.mobile-app-home #management > .container {
+    position: relative;
+    z-index: 1;
+}
+
+html.mobile-app-home #management .committee-card {
+    background-color: rgba(251, 248, 241, 0.56) !important;
+    backdrop-filter: blur(1.5px);
+    -webkit-backdrop-filter: blur(1.5px);
 }
 
 /* Idea 3: Soft angelic watermark behind About section (text stays crisp & readable) */
