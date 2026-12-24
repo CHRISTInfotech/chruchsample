@@ -272,20 +272,33 @@ html.mobile-app-home .church-navbar > .navbar-wide-container {
     padding-right: 14px !important;
 }
 
-html.mobile-app-home .church-navbar .navbar-brand {
+html.mobile-app-home .church-navbar .navbar-brand,
+html.mobile-app-home .church-navbar .navbar-brand:hover {
     display: flex;
     align-items: center;
     gap: 8px;
     margin: 0;
+    color: var(--m-primary) !important;
 }
 
-html.mobile-app-home .church-navbar .church-cross {
+html.mobile-app-home .church-navbar.scrolled .navbar-brand,
+html.mobile-app-home .church-navbar.transparent-navbar.scrolled .navbar-brand,
+html.mobile-app-home .church-navbar.scrolled .navbar-brand *,
+html.mobile-app-home .church-navbar.transparent-navbar.scrolled .navbar-brand * {
+    color: var(--m-primary) !important;
+}
+
+html.mobile-app-home .church-navbar .church-cross,
+html.mobile-app-home .church-navbar.scrolled .church-cross,
+html.mobile-app-home .church-navbar.transparent-navbar.scrolled .church-cross {
     font-size: 26px;
     line-height: 1;
     color: var(--m-primary) !important;
 }
 
-html.mobile-app-home .church-navbar .navbar-brand strong {
+html.mobile-app-home .church-navbar .navbar-brand strong,
+html.mobile-app-home .church-navbar.scrolled .navbar-brand strong,
+html.mobile-app-home .church-navbar.transparent-navbar.scrolled .navbar-brand strong {
     color: var(--m-primary) !important;
     font-family: var(--m-serif);
     font-size: 15px;
@@ -293,11 +306,27 @@ html.mobile-app-home .church-navbar .navbar-brand strong {
     line-height: 1.1;
 }
 
-html.mobile-app-home .church-navbar .navbar-brand small {
+html.mobile-app-home .church-navbar .navbar-brand small,
+html.mobile-app-home .church-navbar.scrolled .navbar-brand small,
+html.mobile-app-home .church-navbar.transparent-navbar.scrolled .navbar-brand small {
     color: var(--m-text) !important;
     font-size: 8.5px;
     letter-spacing: 0.08em;
     line-height: 1.1;
+}
+
+html.mobile-app-home .church-navbar.scrolled .church-donate-btn,
+html.mobile-app-home .church-navbar.transparent-navbar.scrolled .church-donate-btn {
+    background-color: var(--m-primary) !important;
+    border: 2px solid var(--m-primary) !important;
+    color: var(--m-background) !important;
+}
+
+html.mobile-app-home .church-navbar.scrolled .theme-toggle-btn,
+html.mobile-app-home .church-navbar.transparent-navbar.scrolled .theme-toggle-btn {
+    background-color: var(--m-background) !important;
+    color: var(--m-primary) !important;
+    border: 2px solid var(--m-accent) !important;
 }
 
 /* Force mobile hamburger collapse even on wide desktop monitors */

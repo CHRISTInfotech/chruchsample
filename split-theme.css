@@ -133,7 +133,10 @@ html.split-home .church-navbar .navbar-brand small,
 html.split-home .church-navbar .church-cross,
 html.split-home .church-navbar .navbar-brand:hover,
 html.split-home .church-navbar.scrolled .navbar-brand,
-html.split-home .church-navbar.scrolled .navbar-brand * {
+html.split-home .church-navbar.scrolled .navbar-brand *,
+html.split-home .church-navbar.transparent-navbar.scrolled .navbar-brand,
+html.split-home .church-navbar.transparent-navbar.scrolled .navbar-brand *,
+html.split-home .church-navbar.transparent-navbar.scrolled .church-cross {
     color: var(--split-primary) !important;
 }
 
