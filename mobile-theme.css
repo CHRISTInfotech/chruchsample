@@ -1341,3 +1341,118 @@ html.mobile-app-home .mobile-bottom-link.is-active {
     background-color: var(--m-accent);
     color: var(--m-primary);
 }
+
+/* ============================================================
+   9. SACRED ANGEL MOTIF VISUAL ACCENTS (purely decorative CSS)
+   Uses images/angel-motif.jpg (Deep Navy & Silver-Gold engraving
+   on Ivory) blended gently via mix-blend-mode: multiply so every
+   piece of text stays crisp and high-contrast.
+   ============================================================ */
+
+/* Idea 1: Celestial halo aura behind the centered 390px phone frame on desktop */
+@media (min-width: 440px) {
+    html.mobile-app-home body {
+        background-image:
+            radial-gradient(circle at 50% 20%, rgba(184, 165, 106, 0.22) 0%, transparent 48%),
+            radial-gradient(rgba(20, 48, 90, 0.14) 1.2px, transparent 1.2px) !important;
+        background-size: 100% 100%, 20px 20px !important;
+        background-attachment: fixed;
+    }
+}
+
+/* Idea 2: Inter-section angel engraving divider above Worship & Management */
+html.mobile-app-home #worship,
+html.mobile-app-home #management,
+html.mobile-app-home #vicar-message {
+    position: relative;
+    overflow: hidden;
+}
+
+html.mobile-app-home #worship::before,
+html.mobile-app-home #management::before {
+    content: "";
+    display: block;
+    width: 100%;
+    height: 112px;
+    margin: -10px auto 14px;
+    background-image: url("images/angel-motif.jpg");
+    background-repeat: no-repeat;
+    background-position: center center;
+    background-size: contain;
+    mix-blend-mode: multiply;
+    opacity: 0.72;
+    pointer-events: none;
+    border-bottom: 1px solid var(--m-accent);
+}
+
+/* Idea 3: Soft angelic watermark behind About section (text stays 13.35:1 crisp) */
+html.mobile-app-home #about {
+    position: relative;
+    overflow: hidden;
+    background-image: none !important;
+}
+
+html.mobile-app-home #about::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: url("images/angel-motif.jpg");
+    background-repeat: no-repeat;
+    background-position: center 40px;
+    background-size: 320px auto;
+    mix-blend-mode: multiply;
+    opacity: 0.15;
+    pointer-events: none;
+    z-index: 0;
+}
+
+html.mobile-app-home #about > .container {
+    position: relative;
+    z-index: 1;
+}
+
+/* Idea 4: Subtle angelic halo watermark inside the Donate Mission card & Vicar halo */
+html.mobile-app-home #donate .donate-card {
+    position: relative !important;
+    overflow: hidden;
+}
+
+html.mobile-app-home #donate .donate-card::after {
+    content: "";
+    position: absolute;
+    top: -12px;
+    right: -24px;
+    width: 170px;
+    height: 170px;
+    background-image: url("images/angel-motif.jpg");
+    background-repeat: no-repeat;
+    background-position: center center;
+    background-size: contain;
+    mix-blend-mode: multiply;
+    opacity: 0.16;
+    pointer-events: none;
+}
+
+html.mobile-app-home #donate .donate-card > * {
+    position: relative;
+    z-index: 1;
+}
+
+html.mobile-app-home #vicar-message::before {
+    content: "";
+    position: absolute;
+    top: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 240px;
+    height: 240px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(184, 165, 106, 0.24) 0%, rgba(184, 165, 106, 0.08) 55%, transparent 72%);
+    pointer-events: none;
+    z-index: 0;
+}
+
+html.mobile-app-home #vicar-message > .container {
+    position: relative;
+    z-index: 1;
+}
