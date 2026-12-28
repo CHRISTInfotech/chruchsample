@@ -451,8 +451,8 @@ html[data-theme] .church-navbar.transparent-navbar.scrolled .theme-toggle-btn:ho
 
 .theme-design-liturgical {
     border-radius: 2px;
-    background: linear-gradient(180deg, #1D4033 0 46%, #DFB868 46% 58%, #F5F0E3 58% 100%);
-    border-color: #1D4033;
+    background: linear-gradient(180deg, #1E4A7A 0 46%, #A9CBE8 46% 58%, #F4F8FC 58% 100%);
+    border-color: #1E4A7A;
 }
 
 .theme-design-sanctuary {
@@ -1555,36 +1555,36 @@ html[data-design="modern"] .under-construction {
 
 html[data-design="liturgical"],
 html[data-design="liturgical"][data-theme] {
-    --t-primary: #1D4033;
-    --t-primary-hover: #142E24;
-    --t-primary-deep: #112820;
-    --t-primary-bright: #4E856F;
-    --t-primary-soft: #E5EFEA;
-    --t-primary-border: #B6CEC3;
-    --t-header-bg: #112820;
-    --t-header-text: #F5F0E3;
-    --t-header-accent: #DFB868;
-    --t-page-bg: #F5F0E3;
-    --t-surface: #FBF8F0;
-    --t-surface-alt: #EBE3CE;
-    --t-card-border: #CBBF9F;
-    --t-text-body: #1B2822;
-    --t-text-muted: #42514A;
-    --t-footer-text: #EAE4D3;
-    --t-focus-ring: rgba(29, 64, 51, 0.35);
-    --t-marquee-bg: rgba(17, 40, 32, 0.88);
-    --t-gold: #B88B3A;
-    --t-gold-bright: #DFB868;
-    --t-gold-deep: #7E5E1E;
-    --t-gold-ink: #112820;
-    --hero-1: rgba(17, 40, 32, 0.72);
-    --hero-2: rgba(29, 64, 51, 0.44);
-    --hero-3: rgba(11, 26, 20, 0.86);
-    --l-parchment: #F5F0E3;
-    --l-parchment-alt: #EBE3CE;
-    --l-line: #CBBF9F;
-    --l-ink: #1B2822;
-    --l-muted: #42514A;
+    --t-primary: #3E2C6E;
+    --t-primary-hover: #2C1F52;
+    --t-primary-deep: #21173D;
+    --t-primary-bright: #7A63B8;
+    --t-primary-soft: #E5DFF4;
+    --t-primary-border: #C4B9E0;
+    --t-header-bg: #21173D;
+    --t-header-text: #F4F1FA;
+    --t-header-accent: #C4B0EB;
+    --t-page-bg: #F4F1FA;
+    --t-surface: #FAF8FD;
+    --t-surface-alt: #E5DFF4;
+    --t-card-border: #C4B9E0;
+    --t-text-body: #241F33;
+    --t-text-muted: #4C4463;
+    --t-footer-text: #EFEAF7;
+    --t-focus-ring: rgba(62, 44, 110, 0.35);
+    --t-marquee-bg: rgba(33, 23, 61, 0.88);
+    --t-gold: #8E75C4;
+    --t-gold-bright: #C4B0EB;
+    --t-gold-deep: #533D8B;
+    --t-gold-ink: #21173D;
+    --hero-1: rgba(33, 23, 61, 0.72);
+    --hero-2: rgba(62, 44, 110, 0.44);
+    --hero-3: rgba(18, 12, 34, 0.86);
+    --l-parchment: #F4F1FA;
+    --l-parchment-alt: #E5DFF4;
+    --l-line: #C4B9E0;
+    --l-ink: #241F33;
+    --l-muted: #4C4463;
 }
 
 /* Woven linen manuscript pattern on alternating Liturgical bands */
@@ -1595,8 +1595,8 @@ html[data-design="liturgical"] .important-dates-section,
 html[data-design="liturgical"] #contact.bg-light {
     background-color: var(--l-parchment-alt) !important;
     background-image:
-        repeating-linear-gradient(45deg, rgba(29, 64, 51, 0.035) 0 1px, transparent 1px 14px),
-        repeating-linear-gradient(-45deg, rgba(184, 139, 58, 0.05) 0 1px, transparent 1px 14px) !important;
+        repeating-linear-gradient(45deg, rgba(62, 44, 110, 0.035) 0 1px, transparent 1px 14px),
+        repeating-linear-gradient(-45deg, rgba(142, 117, 196, 0.05) 0 1px, transparent 1px 14px) !important;
 }
 
 html[data-design="liturgical"] .quick-access-section,
@@ -1606,14 +1606,14 @@ html[data-design="liturgical"] .announcements-section,
 html[data-design="liturgical"] #gallery {
     background-color: var(--l-parchment) !important;
     background-image:
-        radial-gradient(rgba(184, 139, 58, 0.14) 1px, transparent 1px) !important;
+        radial-gradient(rgba(142, 117, 196, 0.14) 1px, transparent 1px) !important;
     background-size: 24px 24px !important;
 }
 
 html[data-design="liturgical"] #donate.donate-section {
     background-color: var(--t-primary-deep) !important;
     background-image:
-        repeating-linear-gradient(-45deg, rgba(223, 184, 104, 0.06) 0 1px, transparent 1px 16px) !important;
+        repeating-linear-gradient(-45deg, rgba(196, 176, 235, 0.06) 0 1px, transparent 1px 16px) !important;
     border-top: 3px double var(--t-gold-bright);
     border-bottom: 3px double var(--t-gold-bright);
 }
@@ -1688,7 +1688,7 @@ html[data-design="liturgical"] .church-navbar.transparent-navbar {
     background-color: rgba(16, 12, 9, 0.42) !important;
     backdrop-filter: blur(6px);
     -webkit-backdrop-filter: blur(6px);
-    border-bottom: 1px solid rgba(197, 157, 63, 0.28);
+    border-bottom: 1px solid color-mix(in srgb, var(--t-gold) 32%, transparent);
     padding: 16px 0;
 }
 
@@ -1759,7 +1759,7 @@ html[data-design="liturgical"] .church-navbar.transparent-navbar .navbar-toggler
 
 html[data-design="liturgical"] .church-navbar.transparent-navbar.scrolled {
     background-color: var(--t-primary-deep) !important;
-    border-bottom: 1px solid rgba(197, 157, 63, 0.45);
+    border-bottom: 1px solid color-mix(in srgb, var(--t-gold) 45%, transparent);
 }
 
 /* --- Full-Bleed Dark Sanctuary Hero with Organic Wave Bottom --- */
@@ -1961,11 +1961,18 @@ html[data-design="liturgical"] .quick-access-section {
 }
 
 html[data-design="liturgical"] .quick-access-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    width: 100%;
+    height: 100%;
     background: transparent;
     border: none;
     border-radius: 0;
     box-shadow: none;
-    padding: 12px 16px;
+    padding: 20px 16px;
 }
 
 html[data-design="liturgical"] .quick-access-section .col-6:not(:last-child) .quick-access-card {
@@ -1979,7 +1986,7 @@ html[data-design="liturgical"] .quick-access-card h5 {
 
 html[data-design="liturgical"] .quick-access-card:hover {
     transform: none;
-    background-color: rgba(197, 157, 63, 0.08);
+    background-color: color-mix(in srgb, var(--t-gold) 12%, transparent);
 }
 
 /* Worship timings styled like open ruled parish timetable */
@@ -2119,7 +2126,7 @@ html[data-design="liturgical"] .date-item {
 }
 
 html[data-design="liturgical"] .date-item:hover {
-    background-color: rgba(197, 157, 63, 0.07);
+    background-color: color-mix(in srgb, var(--t-gold) 10%, transparent);
     transform: none;
 }
 

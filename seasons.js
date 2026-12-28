@@ -19,10 +19,10 @@
             start: "03-29",
             end: "04-04",
             main: "#7A1F2B",
-            dark: "#2B2B2B",
-            tint: "#EFE0E2",
-            soft: "#F6F2F2",
-            accent: "#E28C96"
+            dark: "#2A1C1F",
+            tint: "#F0DFE2",
+            soft: "#F8F3F4",
+            accent: "#E89CA6"
         },
         {
             id: "lent",
@@ -31,10 +31,10 @@
             start: "02-18",
             end: "03-28",
             main: "#4B2E83",
-            dark: "#2D1A52",
-            tint: "#DDD5EB",
-            soft: "#EDE9F3",
-            accent: "#B49CE0"
+            dark: "#2B184F",
+            tint: "#E3DAF0",
+            soft: "#F3EFF8",
+            accent: "#C4B0EB"
         },
         {
             id: "easter",
@@ -42,11 +42,11 @@
             /* EDIT HERE: placeholder dates — update every year */
             start: "04-05",
             end: "05-23",
-            main: "#8A6D1D",
-            dark: "#47360D",
-            tint: "#F7F1DC",
-            soft: "#FBF8F1",
-            accent: "#D4AF37"
+            main: "#0F6B7A",
+            dark: "#0A3B44",
+            tint: "#D7EFF2",
+            soft: "#F2FAFB",
+            accent: "#8FD8E2"
         },
         {
             id: "pentecost",
@@ -54,11 +54,11 @@
             /* EDIT HERE: placeholder dates — update every year */
             start: "05-24",
             end: "05-30",
-            main: "#B3261E",
-            dark: "#5E130F",
-            tint: "#F6DDD9",
-            soft: "#FBF4EA",
-            accent: "#F0A88A"
+            main: "#A62639",
+            dark: "#54111B",
+            tint: "#F6DCE0",
+            soft: "#FCF4F5",
+            accent: "#F2A7B3"
         },
         {
             id: "st-mary",
@@ -66,11 +66,11 @@
             /* EDIT HERE: placeholder dates — update every year */
             start: "08-01",
             end: "08-15",
-            main: "#1F4E85",
-            dark: "#112D4F",
-            tint: "#DCE8F6",
-            soft: "#F7FAFE",
-            accent: "#88B4E6"
+            main: "#2B50A8",
+            dark: "#172B5E",
+            tint: "#DFE7FA",
+            soft: "#F5F8FE",
+            accent: "#A5BDF5"
         },
         {
             id: "christmas-epiphany",
@@ -78,11 +78,11 @@
             /* EDIT HERE: placeholder dates — wraps across New Year */
             start: "12-25",
             end: "01-06",
-            main: "#8A6D1D",
-            dark: "#3F310C",
-            tint: "#F7F2E1",
-            soft: "#FCFBF7",
-            accent: "#C9A227"
+            main: "#1E4A7A",
+            dark: "#0F2742",
+            tint: "#DFEAF5",
+            soft: "#F4F8FC",
+            accent: "#A9CBE8"
         },
         {
             id: "ordinary-time",
@@ -90,11 +90,11 @@
             /* EDIT HERE: default fallback season when no other range matches */
             start: "01-07",
             end: "12-24",
-            main: "#1F4D3A",
-            dark: "#112B20",
-            tint: "#DCE8E1",
-            soft: "#F6F3EA",
-            accent: "#C5A24B"
+            main: "#1B5E5A",
+            dark: "#0F3533",
+            tint: "#D9ECEA",
+            soft: "#F2F8F7",
+            accent: "#9AD0CA"
         }
     ];
     /* ===================== END OF EDITABLE SEASON DATES ==================== */
