@@ -18,11 +18,11 @@
             /* EDIT HERE: placeholder dates — update every year */
             start: "03-29",
             end: "04-04",
-            main: "#7A1F2B",
-            dark: "#2A1C1F",
-            tint: "#F0DFE2",
-            soft: "#F8F3F4",
-            accent: "#E89CA6"
+            main: "#6E2438",
+            dark: "#26181D",
+            tint: "#EEDEE2",
+            soft: "#F7F2F4",
+            accent: "#E098AB"
         },
         {
             id: "lent",
@@ -30,11 +30,11 @@
             /* EDIT HERE: placeholder dates — update every year */
             start: "02-18",
             end: "03-28",
-            main: "#4B2E83",
-            dark: "#2B184F",
-            tint: "#E3DAF0",
-            soft: "#F3EFF8",
-            accent: "#C4B0EB"
+            main: "#402C7A",
+            dark: "#211545",
+            tint: "#E0DAF2",
+            soft: "#F2F0FA",
+            accent: "#BFAFE8"
         },
         {
             id: "easter",
@@ -42,11 +42,11 @@
             /* EDIT HERE: placeholder dates — update every year */
             start: "04-05",
             end: "05-23",
-            main: "#0F6B7A",
-            dark: "#0A3B44",
-            tint: "#D7EFF2",
-            soft: "#F2FAFB",
-            accent: "#8FD8E2"
+            main: "#8F2E68",
+            dark: "#4A1434",
+            tint: "#F3DEEA",
+            soft: "#FCF5F9",
+            accent: "#EBA8CF"
         },
         {
             id: "pentecost",
@@ -54,11 +54,11 @@
             /* EDIT HERE: placeholder dates — update every year */
             start: "05-24",
             end: "05-30",
-            main: "#A62639",
-            dark: "#54111B",
-            tint: "#F6DCE0",
+            main: "#A3323E",
+            dark: "#4E141A",
+            tint: "#F6DFE2",
             soft: "#FCF4F5",
-            accent: "#F2A7B3"
+            accent: "#F2A7B0"
         },
         {
             id: "st-mary",
@@ -66,11 +66,11 @@
             /* EDIT HERE: placeholder dates — update every year */
             start: "08-01",
             end: "08-15",
-            main: "#2B50A8",
-            dark: "#172B5E",
-            tint: "#DFE7FA",
-            soft: "#F5F8FE",
-            accent: "#A5BDF5"
+            main: "#364B96",
+            dark: "#1B2854",
+            tint: "#E0E5F7",
+            soft: "#F4F6FC",
+            accent: "#AAB8F0"
         },
         {
             id: "christmas-epiphany",
@@ -78,11 +78,11 @@
             /* EDIT HERE: placeholder dates — wraps across New Year */
             start: "12-25",
             end: "01-06",
-            main: "#1E4A7A",
-            dark: "#0F2742",
-            tint: "#DFEAF5",
-            soft: "#F4F8FC",
-            accent: "#A9CBE8"
+            main: "#522B78",
+            dark: "#2C1545",
+            tint: "#E9DFF5",
+            soft: "#F6F2FB",
+            accent: "#D1B4F0"
         },
         {
             id: "ordinary-time",
@@ -90,11 +90,11 @@
             /* EDIT HERE: default fallback season when no other range matches */
             start: "01-07",
             end: "12-24",
-            main: "#1B5E5A",
-            dark: "#0F3533",
-            tint: "#D9ECEA",
-            soft: "#F2F8F7",
-            accent: "#9AD0CA"
+            main: "#2D5E59",
+            dark: "#173633",
+            tint: "#DCEAE8",
+            soft: "#F3F8F7",
+            accent: "#9ED1CC"
         }
     ];
     /* ===================== END OF EDITABLE SEASON DATES ==================== */
@@ -158,6 +158,36 @@
         var existing = document.getElementById("liturgicalSeasonBanner");
         if (existing && existing.parentNode) {
             existing.parentNode.removeChild(existing);
+        }
+        var heroRibbon = document.getElementById("liturgicalHeroRibbon");
+        if (heroRibbon && heroRibbon.parentNode) {
+            heroRibbon.parentNode.removeChild(heroRibbon);
+        }
+    }
+
+    function renderHeroRibbon(season) {
+        var carousel = document.getElementById("churchCarousel");
+        if (!carousel) {
+            return;
+        }
+        var ribbon = document.getElementById("liturgicalHeroRibbon");
+        if (!ribbon) {
+            ribbon = document.createElement("div");
+            ribbon.id = "liturgicalHeroRibbon";
+            ribbon.className = "liturgical-hero-ribbon";
+            ribbon.setAttribute("role", "region");
+            ribbon.setAttribute("aria-label", "Current liturgical season and worship info");
+            ribbon.innerHTML =
+                '<span class="lhr-season"><span class="lhr-dot" aria-hidden="true"></span><span id="lhrSeasonName"></span></span>' +
+                '<span class="lhr-sep" aria-hidden="true">✦</span>' +
+                '<span class="lhr-info">Sunday Worship Service at 8:00 AM</span>' +
+                '<span class="lhr-sep lhr-sep-hide" aria-hidden="true">✦</span>' +
+                '<span class="lhr-info lhr-welcome">Everyone is Welcome</span>';
+            carousel.appendChild(ribbon);
+        }
+        var nameEl = document.getElementById("lhrSeasonName");
+        if (nameEl) {
+            nameEl.textContent = "Season: " + season.name;
         }
     }
 
@@ -223,6 +253,7 @@
         root.style.setProperty("--accent", season.accent);
 
         renderBanner(season);
+        renderHeroRibbon(season);
     }
 
     // Apply immediately in <head> before first paint to prevent flash.

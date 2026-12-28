@@ -93,16 +93,121 @@ html[data-design="liturgical"][data-liturgical-season] #contact.bg-light {
         repeating-linear-gradient(-45deg, color-mix(in srgb, var(--accent) 6%, transparent) 0 1px, transparent 1px 16px) !important;
 }
 
-/* Hero wave, marquee & CTA */
+/* Hero AI imagery, static seasonal ribbon (replaces marquee) & CTA */
+html[data-design="liturgical"][data-liturgical-season] #churchCarousel .slide-1 {
+    background-image:
+        radial-gradient(ellipse at center, rgba(20, 10, 32, 0.24) 0%, color-mix(in srgb, var(--dark) 74%, transparent) 100%),
+        linear-gradient(180deg, color-mix(in srgb, var(--dark) 56%, transparent) 0%, color-mix(in srgb, var(--main) 22%, transparent) 48%, color-mix(in srgb, var(--dark) 82%, transparent) 100%),
+        url("images/liturgical-hero-stainedglass.jpg") !important;
+    background-size: cover !important;
+    background-position: center !important;
+}
+
+html[data-design="liturgical"][data-liturgical-season] #churchCarousel .slide-2 {
+    background-image:
+        radial-gradient(ellipse at center, rgba(20, 10, 32, 0.24) 0%, color-mix(in srgb, var(--dark) 74%, transparent) 100%),
+        linear-gradient(180deg, color-mix(in srgb, var(--dark) 56%, transparent) 0%, color-mix(in srgb, var(--main) 22%, transparent) 48%, color-mix(in srgb, var(--dark) 82%, transparent) 100%),
+        url("images/liturgical-hero-candles.jpg") !important;
+    background-size: cover !important;
+    background-position: center !important;
+}
+
+html[data-design="liturgical"][data-liturgical-season] #churchCarousel .slide-3 {
+    background-image:
+        radial-gradient(ellipse at center, rgba(20, 10, 32, 0.24) 0%, color-mix(in srgb, var(--dark) 74%, transparent) 100%),
+        linear-gradient(180deg, color-mix(in srgb, var(--dark) 56%, transparent) 0%, color-mix(in srgb, var(--main) 22%, transparent) 48%, color-mix(in srgb, var(--dark) 82%, transparent) 100%),
+        url("images/liturgical-hero-cross-dawn.jpg") !important;
+    background-size: cover !important;
+    background-position: center !important;
+}
+
 html[data-design="liturgical"][data-liturgical-season] #churchCarousel::after {
     background-color: var(--soft) !important;
 }
 
-html[data-design="liturgical"][data-liturgical-season] #churchCarousel .announcement-marquee {
-    background-color: var(--dark) !important;
-    border-top: 1px solid var(--accent);
-    border-bottom: 1px solid var(--accent);
-    color: #FFFFFF !important;
+/* Remove classic scrolling marquee on Liturgical design */
+html[data-design="liturgical"] #churchCarousel .announcement-marquee {
+    display: none !important;
+}
+
+/* Static Frosted Seasonal Parish Ribbon replacing marquee */
+html[data-design="liturgical"] #churchCarousel .liturgical-hero-ribbon {
+    position: absolute;
+    left: 50%;
+    bottom: 84px;
+    transform: translateX(-50%);
+    z-index: 6;
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 8px 18px;
+    width: max-content;
+    max-width: min(980px, calc(100% - 36px));
+    padding: 11px 28px;
+    background: color-mix(in srgb, var(--dark) 76%, transparent);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid color-mix(in srgb, var(--accent) 70%, transparent);
+    border-radius: 999px;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.28);
+    color: #FFFFFF;
+    font-size: 0.90rem;
+    letter-spacing: 0.02em;
+    text-align: center;
+}
+
+html[data-design="liturgical"] .lhr-season {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--accent);
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    white-space: nowrap;
+}
+
+html[data-design="liturgical"] .lhr-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background-color: var(--accent);
+    box-shadow: 0 0 8px var(--accent);
+    flex-shrink: 0;
+}
+
+html[data-design="liturgical"] .lhr-info {
+    color: #FFFFFF;
+    font-weight: 500;
+    white-space: nowrap;
+}
+
+html[data-design="liturgical"] .lhr-sep {
+    color: var(--accent);
+    font-size: 0.72rem;
+    opacity: 0.85;
+}
+
+html[data-design="liturgical"] #churchCarousel .carousel-indicators {
+    bottom: 52px !important;
+}
+
+@media (max-width: 767.98px) {
+    html[data-design="liturgical"] #churchCarousel .liturgical-hero-ribbon {
+        bottom: 58px;
+        border-radius: 16px;
+        padding: 10px 16px;
+        gap: 4px 12px;
+        font-size: 0.82rem;
+    }
+
+    html[data-design="liturgical"] .lhr-info {
+        white-space: normal;
+    }
+
+    html[data-design="liturgical"] .lhr-sep-hide {
+        display: none;
+    }
 }
 
 html[data-design="liturgical"][data-liturgical-season] #churchCarousel .hero-btn,

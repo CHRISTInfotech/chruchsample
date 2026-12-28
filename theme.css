@@ -451,8 +451,8 @@ html[data-theme] .church-navbar.transparent-navbar.scrolled .theme-toggle-btn:ho
 
 .theme-design-liturgical {
     border-radius: 2px;
-    background: linear-gradient(180deg, #1E4A7A 0 46%, #A9CBE8 46% 58%, #F4F8FC 58% 100%);
-    border-color: #1E4A7A;
+    background: linear-gradient(180deg, #522B78 0 46%, #D1B4F0 46% 58%, #F6F2FB 58% 100%);
+    border-color: #522B78;
 }
 
 .theme-design-sanctuary {
@@ -1561,36 +1561,36 @@ html[data-design="modern"] .under-construction {
 
 html[data-design="liturgical"],
 html[data-design="liturgical"][data-theme] {
-    --t-primary: #3E2C6E;
-    --t-primary-hover: #2C1F52;
-    --t-primary-deep: #21173D;
-    --t-primary-bright: #7A63B8;
-    --t-primary-soft: #E5DFF4;
-    --t-primary-border: #C4B9E0;
-    --t-header-bg: #21173D;
-    --t-header-text: #F4F1FA;
-    --t-header-accent: #C4B0EB;
-    --t-page-bg: #F4F1FA;
+    --t-primary: #522B78;
+    --t-primary-hover: #3D1F5B;
+    --t-primary-deep: #2C1545;
+    --t-primary-bright: #8A60B5;
+    --t-primary-soft: #E9DFF5;
+    --t-primary-border: #CBB7E3;
+    --t-header-bg: #2C1545;
+    --t-header-text: #F6F2FB;
+    --t-header-accent: #D1B4F0;
+    --t-page-bg: #F6F2FB;
     --t-surface: #FAF8FD;
-    --t-surface-alt: #E5DFF4;
-    --t-card-border: #C4B9E0;
-    --t-text-body: #241F33;
-    --t-text-muted: #4C4463;
-    --t-footer-text: #EFEAF7;
-    --t-focus-ring: rgba(62, 44, 110, 0.35);
-    --t-marquee-bg: rgba(33, 23, 61, 0.88);
-    --t-gold: #8E75C4;
-    --t-gold-bright: #C4B0EB;
-    --t-gold-deep: #533D8B;
-    --t-gold-ink: #21173D;
-    --hero-1: rgba(33, 23, 61, 0.72);
-    --hero-2: rgba(62, 44, 110, 0.44);
-    --hero-3: rgba(18, 12, 34, 0.86);
-    --l-parchment: #F4F1FA;
-    --l-parchment-alt: #E5DFF4;
-    --l-line: #C4B9E0;
-    --l-ink: #241F33;
-    --l-muted: #4C4463;
+    --t-surface-alt: #E9DFF5;
+    --t-card-border: #CBB7E3;
+    --t-text-body: #251B30;
+    --t-text-muted: #504063;
+    --t-footer-text: #F1EAF8;
+    --t-focus-ring: rgba(82, 43, 120, 0.35);
+    --t-marquee-bg: rgba(44, 21, 69, 0.88);
+    --t-gold: #9A74C4;
+    --t-gold-bright: #D1B4F0;
+    --t-gold-deep: #5B3385;
+    --t-gold-ink: #2C1545;
+    --hero-1: rgba(44, 21, 69, 0.65);
+    --hero-2: rgba(82, 43, 120, 0.34);
+    --hero-3: rgba(24, 11, 38, 0.82);
+    --l-parchment: #F6F2FB;
+    --l-parchment-alt: #E9DFF5;
+    --l-line: #CBB7E3;
+    --l-ink: #251B30;
+    --l-muted: #504063;
 }
 
 /* Woven linen manuscript pattern on alternating Liturgical bands */
