@@ -539,7 +539,7 @@ html.mobile-app-home #churchCarousel .slide-3 {
 }
 
 html.mobile-app-home #churchCarousel .carousel-wide-container {
-    padding: 78px 34px 96px !important;
+    padding: 78px 34px 114px !important;
     height: 100% !important;
 }
 
@@ -588,7 +588,7 @@ html.mobile-app-home #churchCarousel .carousel-control-next {
 }
 
 html.mobile-app-home #churchCarousel .carousel-indicators {
-    bottom: 70px;
+    bottom: 84px;
     margin-bottom: 0;
 }
 
@@ -607,23 +607,84 @@ html.mobile-app-home #churchCarousel .carousel-indicators button.active {
     opacity: 1;
 }
 
-html.mobile-app-home #churchCarousel .announcement-marquee {
+/* Native app-style "Next Service" glance card (replaces scrolling marquee) */
+html.mobile-app-home #churchCarousel .mobile-service-chip {
     position: absolute;
     left: 12px;
     right: 12px;
     bottom: 14px;
     z-index: 20;
-    background-color: var(--m-primary) !important;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 58px;
+    padding: 8px 10px 8px 12px;
+    background: rgba(251, 248, 241, 0.94);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
     border: 1.5px solid var(--m-accent);
-    border-radius: 999px;
-    padding: 8px 14px;
+    border-radius: 18px;
+    box-shadow: 0 10px 24px rgba(10, 24, 48, 0.30);
+    text-decoration: none;
+    transition: transform 0.2s ease, background-color 0.2s ease;
 }
 
-html.mobile-app-home #churchCarousel .announcement-marquee marquee {
-    color: var(--m-background) !important;
-    font-size: 16px;
-    font-weight: 600;
-    display: block;
+html.mobile-app-home #churchCarousel .mobile-service-chip:hover,
+html.mobile-app-home #churchCarousel .mobile-service-chip:focus-visible {
+    transform: translateY(-2px);
+    background-color: var(--m-background);
+}
+
+html.mobile-app-home .msc-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    background-color: var(--m-primary);
+    color: var(--m-accent);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    font-weight: 700;
+    flex-shrink: 0;
+}
+
+html.mobile-app-home .msc-copy {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    flex: 1;
+    line-height: 1.2;
+}
+
+html.mobile-app-home .msc-kicker {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: var(--m-primary);
+    opacity: 0.78;
+}
+
+html.mobile-app-home .msc-title {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--m-primary);
+    margin-top: 2px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+html.mobile-app-home .msc-cta {
+    padding: 7px 12px;
+    border-radius: 999px;
+    background-color: var(--m-primary);
+    color: var(--m-background);
+    font-size: 12px;
+    font-weight: 700;
+    white-space: nowrap;
+    flex-shrink: 0;
 }
 
 /* ============================================================
