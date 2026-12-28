@@ -1731,6 +1731,10 @@ html.split-home .modal-title {
         position: static;
     }
 
+    html.split-home #management > .container > .text-center.mb-5 .mgmt-editorial-note {
+        max-width: 640px;
+    }
+
     html.split-home #gallery > .container {
         grid-template-columns: minmax(0, 1fr);
         grid-template-rows: auto auto auto;
@@ -2397,6 +2401,29 @@ html.split-home #management > .container > .text-center.mb-5 .section-subtitle {
     color: var(--split-text) !important;
     font-size: 1rem;
     line-height: 1.7;
+    margin-bottom: 0;
+}
+
+html.split-home #management > .container > .text-center.mb-5 .mgmt-editorial-note {
+    margin-top: 24px;
+    padding-top: 22px;
+    border-top: 1px solid var(--split-accent-line);
+    color: var(--split-text) !important;
+    font-family: var(--split-serif);
+    font-style: italic;
+    font-size: 1.03rem;
+    line-height: 1.85;
+    max-width: 340px;
+}
+
+html.split-home #management > .container > .text-center.mb-5 .mgmt-editorial-note::after {
+    content: "\271D";
+    display: block;
+    margin-top: 24px;
+    font-style: normal;
+    font-size: 1.15rem;
+    color: var(--split-accent);
+    letter-spacing: 0.2em;
 }
 
 html.split-home #management > .container > .row {
