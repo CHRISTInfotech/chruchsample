@@ -463,8 +463,8 @@ html[data-theme] .church-navbar.transparent-navbar.scrolled .theme-toggle-btn:ho
 
 .theme-design-split {
     border-radius: 3px;
-    background: linear-gradient(90deg, #3B285C 0 46%, #DFBE92 46% 54%, #FAF7F5 54% 100%);
-    border-color: #3B285C;
+    background: linear-gradient(90deg, #1F2430 0 46%, #C6A15B 46% 54%, #F8F4EC 54% 100%);
+    border-color: #1F2430;
 }
 
 .theme-design-mobile {

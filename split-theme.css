@@ -3,35 +3,40 @@
    File: split-theme.css (used exclusively by index-split.html)
    Note: Original style.css is untouched.
 
-   Colour palette (Royal Plum-Indigo & Champagne-Gold, 4 colours):
-     - Primary    : Royal Plum-Indigo #3B285C
-     - Background : Soft Warm Linen #FAF7F5
-     - Accent     : Champagne-Gold #DFBE92
-     - Text       : Deep Ink #25202E
+   Colour palette (Museum Editorial — Warm Charcoal-Indigo, Gallery
+   Cream & Candlelight Gold; harmonizes with all 3 sacred paintings):
+     - Primary    : Museum Ink #1F2430
+     - Background : Gallery Cream #F8F4EC
+     - Linen Band : Stone Linen #EFE8DA
+     - Accent     : Candlelight Gold #C6A15B
+     - Text       : Graphite Body #23262E
 
    WCAG contrast guide:
-     - Warm Linen #FAF7F5 on Royal Plum #3B285C : 11.98:1 (AAA)
-     - Deep Ink #25202E on Warm Linen #FAF7F5   : 14.86:1 (AAA)
-     - Champagne #DFBE92 on Royal Plum #3B285C  :  7.25:1 (AAA)
-     - Deep Ink #25202E on Champagne #DFBE92    :  9.00:1 (AAA)
-     (Never place #DFBE92 text on #FAF7F5 or #25202E text on #3B285C.)
+     - Gallery Cream #F8F4EC on Museum Ink #1F2430 : 14.15:1 (AAA)
+     - Graphite #23262E on Gallery Cream #F8F4EC   : 13.79:1 (AAA)
+     - Graphite #23262E on Stone Linen #EFE8DA     : 12.41:1 (AAA)
+     - Candlelight Gold #C6A15B on Museum Ink      :  6.39:1 (AA)
+     - Museum Ink #1F2430 on Candlelight Gold      :  6.39:1 (AA)
+     (Never place #C6A15B text on #F8F4EC/#EFE8DA.)
    ============================================================ */
 
 :root.split-home,
 html.split-home[data-theme] {
-    --split-primary: #3B285C;
-    --split-background: #FAF7F5;
-    --split-accent: #DFBE92;
-    --split-text: #25202E;
+    --split-primary: #1F2430;
+    --split-background: #F8F4EC;
+    --split-linen: #EFE8DA;
+    --split-accent: #C6A15B;
+    --split-text: #23262E;
 
-    /* Derived translucent tokens from the 4 palette colours only */
-    --split-primary-soft: rgba(59, 40, 92, 0.08);
-    --split-primary-shadow: rgba(59, 40, 92, 0.14);
-    --split-hero-overlay-1: rgba(37, 32, 46, 0.18);
-    --split-hero-overlay-2: rgba(59, 40, 92, 0.22);
-    --split-hero-overlay-3: rgba(37, 32, 46, 0.72);
-    --split-accent-soft: rgba(223, 190, 146, 0.24);
-    --split-ivory-border: rgba(250, 247, 245, 0.30);
+    /* Derived translucent tokens */
+    --split-primary-soft: rgba(31, 36, 48, 0.06);
+    --split-primary-shadow: rgba(31, 36, 48, 0.14);
+    --split-hero-overlay-1: rgba(31, 36, 48, 0.16);
+    --split-hero-overlay-2: rgba(31, 36, 48, 0.22);
+    --split-hero-overlay-3: rgba(31, 36, 48, 0.72);
+    --split-accent-soft: rgba(198, 161, 91, 0.18);
+    --split-accent-line: rgba(198, 161, 91, 0.45);
+    --split-ivory-border: rgba(248, 244, 236, 0.24);
 
     /* Typography stacks (system-safe, no external deps) */
     --split-serif: "Palatino Linotype", "Book Antiqua", Georgia, Cambria, "Times New Roman", serif;
@@ -54,7 +59,7 @@ html.split-home[data-theme] {
     --t-text-body: var(--split-text);
     --t-text-muted: var(--split-text);
     --t-footer-text: var(--split-background);
-    --t-focus-ring: rgba(59, 40, 92, 0.28);
+    --t-focus-ring: rgba(31, 36, 48, 0.28);
     --t-marquee-bg: var(--split-primary);
     --t-gold: var(--split-accent);
     --t-gold-bright: var(--split-accent);
@@ -243,7 +248,7 @@ html.split-home .church-navbar .navbar-toggler {
 
 html.split-home .church-navbar .navbar-toggler-icon {
     filter: none !important;
-    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='%233B285C' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2.25' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e") !important;
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='%231F2430' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2.25' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e") !important;
 }
 
 /* Dropdown menu & Theme palette menu */
@@ -492,7 +497,7 @@ html.split-home #churchCarousel .carousel-item .text-uppercase {
     letter-spacing: 0.18em;
     font-size: 0.85rem;
     margin-bottom: 12px;
-    text-shadow: 0 2px 12px rgba(37, 32, 46, 0.92), 0 0 20px rgba(37, 32, 46, 0.72);
+    text-shadow: 0 2px 12px rgba(31, 36, 48, 0.92), 0 0 20px rgba(31, 36, 48, 0.72);
 }
 
 html.split-home #churchCarousel .carousel-item h1 {
@@ -500,14 +505,14 @@ html.split-home #churchCarousel .carousel-item h1 {
     font-family: var(--split-serif);
     font-size: clamp(2.1rem, 3.8vw, 3.45rem);
     line-height: 1.12;
-    text-shadow: 0 2px 16px rgba(37, 32, 46, 0.82), 0 0 28px rgba(37, 32, 46, 0.45);
+    text-shadow: 0 2px 16px rgba(31, 36, 48, 0.82), 0 0 28px rgba(31, 36, 48, 0.45);
 }
 
 html.split-home #churchCarousel .carousel-item .lead {
     color: var(--split-background) !important;
     font-size: clamp(1rem, 1.3vw, 1.2rem);
     line-height: 1.65;
-    text-shadow: 0 2px 14px rgba(37, 32, 46, 0.92), 0 0 22px rgba(37, 32, 46, 0.65);
+    text-shadow: 0 2px 14px rgba(31, 36, 48, 0.92), 0 0 22px rgba(31, 36, 48, 0.65);
 }
 
 /* Silver-Gold CTA button on dark Navy hero overlay (5.39:1 AA contrast) */
@@ -580,10 +585,10 @@ html.split-home #churchCarousel .split-hero-info-strip {
     justify-content: center;
     gap: 4px 12px;
     padding: 11px 18px;
-    background-color: rgba(37, 32, 46, 0.74);
+    background-color: rgba(31, 36, 48, 0.74);
     backdrop-filter: blur(10px);
     -webkit-backdrop-filter: blur(10px);
-    border: 1px solid rgba(223, 190, 146, 0.55);
+    border: 1px solid rgba(198, 161, 91, 0.55);
     border-top: 2px solid var(--split-accent);
     border-radius: 10px;
     color: var(--split-background);
@@ -591,7 +596,7 @@ html.split-home #churchCarousel .split-hero-info-strip {
     font-weight: 500;
     line-height: 1.35;
     text-align: center;
-    box-shadow: 0 8px 24px rgba(37, 32, 46, 0.35);
+    box-shadow: 0 8px 24px rgba(31, 36, 48, 0.35);
 }
 
 html.split-home #churchCarousel .split-info-lead {
@@ -599,7 +604,7 @@ html.split-home #churchCarousel .split-info-lead {
     font-weight: 600;
     letter-spacing: 0.02em;
     padding-bottom: 4px;
-    border-bottom: 1px solid rgba(223, 190, 146, 0.28);
+    border-bottom: 1px solid rgba(198, 161, 91, 0.22);
     margin-bottom: 2px;
 }
 
@@ -629,7 +634,7 @@ html.split-home .split-dashboard {
     overscroll-behavior: contain;
     padding: 94px clamp(20px, 2.8vw, 44px) 40px;
     background-color: var(--split-background);
-    background-image: radial-gradient(rgba(223, 190, 146, 0.30) 1px, transparent 1px);
+    background-image: radial-gradient(rgba(198, 161, 91, 0.24) 1px, transparent 1px);
     background-size: 20px 20px;
     color: var(--split-text);
     border-left: 3px solid var(--split-accent);
@@ -1020,7 +1025,7 @@ html.split-home .split-site-shell > section:not(#home) > .container {
 /* --- Band A: Quick Access Strip (Deep Navy Band) --- */
 html.split-home .quick-access-section {
     background-color: var(--split-primary) !important;
-    background-image: repeating-linear-gradient(-45deg, rgba(250, 247, 245, 0.055) 0 1px, transparent 1px 16px) !important;
+    background-image: repeating-linear-gradient(-45deg, rgba(248, 244, 236, 0.045) 0 1px, transparent 1px 16px) !important;
     border-top: 3px solid var(--split-accent);
     border-bottom: 3px solid var(--split-accent);
     padding-top: 36px !important;
@@ -1160,7 +1165,7 @@ html.split-home #vicar-message .vicar-name {
 /* --- Band D: Sunday Worship / Holy Qurbana (Content Left | Time Block Right on Deep Navy) --- */
 html.split-home #worship.worship-section {
     background-color: var(--split-primary) !important;
-    background-image: repeating-linear-gradient(-45deg, rgba(250, 247, 245, 0.055) 0 1px, transparent 1px 16px) !important;
+    background-image: repeating-linear-gradient(-45deg, rgba(248, 244, 236, 0.045) 0 1px, transparent 1px 16px) !important;
     border-top: 3px solid var(--split-accent);
     border-bottom: 3px solid var(--split-accent);
     padding-top: 52px !important;
@@ -1233,7 +1238,7 @@ html.split-home #worship .qurbana-time strong {
 /* --- Band E: Management Committee (Heading Left | 2x2 Cards Right) --- */
 html.split-home #management.management-section {
     background-color: var(--split-background) !important;
-    background-image: radial-gradient(rgba(223, 190, 146, 0.28) 1px, transparent 1px);
+    background-image: radial-gradient(rgba(198, 161, 91, 0.22) 1px, transparent 1px);
     background-size: 22px 22px;
 }
 
@@ -1303,7 +1308,7 @@ html.split-home #management .committee-card p {
 /* --- Band F: Donate (Text Left | Mission Card Right on Deep Navy) --- */
 html.split-home #donate.donate-section {
     background-color: var(--split-primary) !important;
-    background-image: repeating-linear-gradient(-45deg, rgba(250, 247, 245, 0.055) 0 1px, transparent 1px 16px) !important;
+    background-image: repeating-linear-gradient(-45deg, rgba(248, 244, 236, 0.045) 0 1px, transparent 1px 16px) !important;
     border-top: 3px solid var(--split-accent);
     border-bottom: 3px solid var(--split-accent);
     color: var(--split-background) !important;
@@ -1418,7 +1423,7 @@ html.split-home #donate .donation-points span {
 /* --- Band G: Gallery (Photos Left | Heading & Filters Right — alternates with Donate) --- */
 html.split-home #gallery {
     background-color: var(--split-background) !important;
-    background-image: radial-gradient(rgba(223, 190, 146, 0.28) 1px, transparent 1px);
+    background-image: radial-gradient(rgba(198, 161, 91, 0.22) 1px, transparent 1px);
     background-size: 22px 22px;
 }
 
@@ -1874,5 +1879,1133 @@ html.split-home .modal-title {
 
     html.split-home #worship .qurbana-time {
         grid-column: 1;
+    }
+}
+
+/* ============================================================
+   8. MUSEUM-EDITORIAL BELOW-THE-FOLD REDESIGN
+   Distinct visual archetype for every band below #home:
+     - Quick Access : Hairline-ruled architectural index ribbon
+     - About Us     : Broadsheet essay + unboxed numbered pillars
+     - Vicar        : Stone linen monograph + mat-frame portrait
+     - Holy Qurbana : Dark monument band w/ double gold rules
+     - Committee    : Borderless tall portrait monographs
+     - Donate       : True 50/50 split ink/linen ledger
+     - Gallery      : Asymmetric 4-col mosaic + underline tabs
+     - Contact      : Minimalist correspondence sheet
+     - Footer       : Clean architectural colophon
+   ============================================================ */
+
+/* Shared editorial button refinement below #home */
+html.split-home .split-site-shell > section:not(#home) .btn,
+html.split-home #contact .btn {
+    border-radius: 0 !important;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    font-size: 0.78rem;
+    font-weight: 700;
+    padding: 12px 26px;
+}
+
+/* Right dashboard harmonious polish */
+html.split-home .split-dashboard {
+    background-color: var(--split-background) !important;
+}
+
+html.split-home .split-dashboard .news-card,
+html.split-home .split-dashboard .worship-card,
+html.split-home .split-dashboard .date-item,
+html.split-home .split-dashboard .announcement-card {
+    border-radius: 2px !important;
+    border-color: var(--split-accent-line) !important;
+}
+
+/* --- 8A. Quick Access: Borderless Architectural Index Ribbon --- */
+html.split-home .split-site-shell > section.quick-access-section {
+    background-color: var(--split-linen) !important;
+    background-image: none !important;
+    border-top: 1px solid var(--split-accent-line) !important;
+    border-bottom: 1px solid var(--split-accent-line) !important;
+    padding-top: 0 !important;
+    padding-bottom: 0 !important;
+}
+
+html.split-home .quick-access-section > .container {
+    max-width: 1240px;
+}
+
+html.split-home .quick-access-section .row {
+    --bs-gutter-x: 0;
+    --bs-gutter-y: 0;
+    counter-reset: qa-index;
+}
+
+html.split-home .quick-access-section .row > [class*="col-"] {
+    border-right: 1px solid var(--split-accent-line);
+    counter-increment: qa-index;
+}
+
+html.split-home .quick-access-section .row > [class*="col-"]:last-child {
+    border-right: none;
+}
+
+html.split-home .quick-access-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-start;
+    height: 100%;
+    padding: 32px 28px 28px !important;
+    text-align: left !important;
+    background-color: transparent !important;
+    border: none !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    transition: background-color 0.25s ease;
+}
+
+html.split-home .quick-access-card::before {
+    content: "0" counter(qa-index);
+    position: absolute;
+    top: 22px;
+    right: 24px;
+    font-family: var(--split-serif);
+    font-size: 0.9rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    color: var(--split-primary);
+    opacity: 0.42;
+}
+
+html.split-home .quick-access-card::after {
+    content: "";
+    position: absolute;
+    left: 28px;
+    right: 28px;
+    bottom: 0;
+    height: 3px;
+    background-color: var(--split-accent);
+    transform: scaleX(0);
+    transform-origin: left center;
+    transition: transform 0.28s ease;
+}
+
+html.split-home .quick-access-card:hover {
+    transform: none !important;
+    background-color: rgba(31, 36, 48, 0.035) !important;
+}
+
+html.split-home .quick-access-card:hover::after {
+    transform: scaleX(1);
+}
+
+html.split-home .quick-access-icon {
+    font-size: 1.5rem;
+    margin-bottom: 14px;
+    line-height: 1;
+}
+
+html.split-home .quick-access-card h5 {
+    font-family: var(--split-serif);
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--split-primary) !important;
+    margin-bottom: 4px;
+}
+
+html.split-home .quick-access-card p {
+    color: var(--split-text) !important;
+    font-size: 0.88rem;
+    letter-spacing: 0.02em;
+    margin: 0;
+}
+
+/* --- 8B. About Us: Broadsheet Essay + Unboxed Numbered Pillars --- */
+html.split-home .split-site-shell > section#about.about-section {
+    background-color: var(--split-background) !important;
+    background-image: none !important;
+}
+
+html.split-home #about.about-section .col-lg-6:first-child {
+    background: transparent !important;
+    border: none !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    padding: 0 calc(var(--bs-gutter-x) * 0.5) !important;
+    transform: none !important;
+}
+
+@media (min-width: 992px) {
+    html.split-home #about.about-section .col-lg-6:first-child {
+        padding-right: 36px !important;
+    }
+}
+
+html.split-home #about .row {
+    align-items: start !important;
+}
+
+html.split-home #about .section-label {
+    display: inline-block;
+    color: var(--split-primary) !important;
+    border-bottom: 2px solid var(--split-accent);
+    padding-bottom: 4px;
+    letter-spacing: 0.2em;
+    font-size: 0.74rem;
+    margin-bottom: 18px;
+}
+
+html.split-home #about .about-title {
+    font-family: var(--split-serif);
+    font-size: clamp(2.1rem, 3.6vw, 3.05rem);
+    font-weight: 700;
+    line-height: 1.14;
+    color: var(--split-primary) !important;
+    margin-bottom: 24px;
+}
+
+html.split-home #about .about-text {
+    color: var(--split-text) !important;
+    font-size: 1.03rem;
+    line-height: 1.8;
+    border-left: 2px solid var(--split-accent);
+    padding-left: 20px;
+    margin-bottom: 16px;
+}
+
+html.split-home #about .btn-primary {
+    margin-top: 14px !important;
+    background-color: var(--split-primary) !important;
+    border-color: var(--split-primary) !important;
+    color: var(--split-background) !important;
+}
+
+html.split-home #about .btn-primary:hover {
+    background-color: var(--split-accent) !important;
+    border-color: var(--split-accent) !important;
+    color: var(--split-primary) !important;
+}
+
+html.split-home .split-site-shell > section#about .about-highlight {
+    display: flex;
+    flex-direction: column;
+    gap: 0 !important;
+    border-top: 1px solid var(--split-accent-line) !important;
+    border-left: none !important;
+    border-right: none !important;
+    border-bottom: none !important;
+    counter-reset: about-pillar;
+    padding: 0 !important;
+    margin-top: 0 !important;
+    background: transparent !important;
+}
+
+html.split-home .split-site-shell > section#about .highlight-item {
+    position: relative;
+    display: grid !important;
+    grid-template-columns: 58px 36px minmax(0, 1fr) !important;
+    align-items: start;
+    gap: 16px !important;
+    padding: 26px 4px !important;
+    background-color: transparent !important;
+    border-top: none !important;
+    border-left: none !important;
+    border-right: none !important;
+    border-bottom: 1px solid var(--split-accent-line) !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    counter-increment: about-pillar;
+}
+
+html.split-home .split-site-shell > section#about .highlight-item::before {
+    display: block !important;
+    content: "0" counter(about-pillar) !important;
+    font-family: var(--split-serif);
+    font-size: 2.1rem;
+    font-weight: 700;
+    line-height: 0.95;
+    color: var(--split-primary);
+    opacity: 0.24;
+    border: none !important;
+    box-shadow: none !important;
+}
+
+html.split-home .split-site-shell > section#about .highlight-item > div:last-child {
+    min-width: 0;
+}
+
+html.split-home .split-site-shell > section#about .highlight-icon {
+    font-size: 1.35rem;
+    color: var(--split-primary) !important;
+    text-align: center;
+    min-width: 0;
+    height: auto;
+    padding-top: 2px;
+    background: transparent !important;
+    border: none !important;
+}
+
+html.split-home #about .highlight-item h5 {
+    font-family: var(--split-serif);
+    font-size: 1.32rem;
+    font-weight: 700;
+    color: var(--split-primary) !important;
+    margin-bottom: 6px;
+}
+
+html.split-home #about .highlight-item p {
+    color: var(--split-text) !important;
+    font-size: 0.96rem;
+    line-height: 1.65;
+}
+
+/* --- 8C. Vicar's Message: Stone Linen Monograph Spread --- */
+html.split-home #vicar-message.vicar-section {
+    background-color: var(--split-linen) !important;
+    background-image: none !important;
+    border-top: 1px solid var(--split-accent-line) !important;
+    border-bottom: 1px solid var(--split-accent-line) !important;
+}
+
+html.split-home #vicar-message .vicar-image {
+    padding: 14px !important;
+    background-color: var(--split-background);
+    border: 1px solid var(--split-accent);
+    box-shadow: 0 18px 40px rgba(31, 36, 48, 0.12);
+    border-radius: 0 !important;
+}
+
+html.split-home #vicar-message .vicar-image img {
+    border: none !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    max-height: 450px;
+    display: block;
+}
+
+html.split-home #vicar-message .row > .col-lg-6:last-child {
+    position: relative;
+    padding-left: clamp(20px, 4vw, 52px);
+}
+
+html.split-home #vicar-message .row > .col-lg-6:last-child::before {
+    content: "\201C";
+    position: absolute;
+    top: -34px;
+    left: clamp(4px, 2vw, 22px);
+    font-family: var(--split-serif);
+    font-size: 8.5rem;
+    line-height: 1;
+    color: var(--split-primary);
+    opacity: 0.09;
+    pointer-events: none;
+}
+
+html.split-home #vicar-message .section-label {
+    display: inline-block;
+    color: var(--split-primary) !important;
+    border-bottom: 2px solid var(--split-accent);
+    padding-bottom: 4px;
+    letter-spacing: 0.2em;
+    font-size: 0.74rem;
+    margin-bottom: 16px;
+}
+
+html.split-home #vicar-message h2 {
+    font-family: var(--split-serif);
+    font-size: clamp(2rem, 3.2vw, 2.7rem);
+    font-weight: 700;
+    color: var(--split-primary) !important;
+    margin-bottom: 20px;
+}
+
+html.split-home #vicar-message .vicar-message-text {
+    font-family: var(--split-serif);
+    font-style: italic;
+    font-size: 1.12rem;
+    line-height: 1.85;
+    color: var(--split-text) !important;
+    margin-bottom: 16px;
+}
+
+html.split-home #vicar-message .vicar-name {
+    border-top: 1px solid var(--split-accent-line);
+    padding-top: 14px;
+    margin-top: 22px;
+    color: var(--split-primary) !important;
+    font-size: 0.95rem;
+    letter-spacing: 0.03em;
+}
+
+html.split-home #vicar-message .read-more-btn {
+    display: inline-block;
+    margin-top: 14px;
+    padding: 8px 0;
+    background: transparent !important;
+    border: none !important;
+    border-bottom: 2px solid var(--split-primary) !important;
+    border-radius: 0 !important;
+    color: var(--split-primary) !important;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: border-color 0.2s ease, padding-right 0.2s ease;
+}
+
+html.split-home #vicar-message .read-more-btn:hover {
+    border-bottom-color: var(--split-accent) !important;
+    padding-right: 10px;
+}
+
+/* --- 8D. Holy Qurbana: Dark Architectural Monument Band --- */
+html.split-home #worship.worship-section {
+    position: relative;
+    overflow: hidden;
+    background-color: var(--split-primary) !important;
+    background-image: none !important;
+    border-top: none !important;
+    border-bottom: none !important;
+    padding-top: 72px !important;
+    padding-bottom: 72px !important;
+}
+
+html.split-home #worship.worship-section::before {
+    content: "\271D";
+    position: absolute;
+    left: 6%;
+    top: 50%;
+    transform: translateY(-50%);
+    font-family: var(--split-serif);
+    font-size: 16rem;
+    line-height: 1;
+    color: var(--split-background);
+    opacity: 0.035;
+    pointer-events: none;
+}
+
+html.split-home #worship .holy-qurbana {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 36px;
+    padding: 40px 12px !important;
+    background-color: transparent !important;
+    border: none !important;
+    border-top: 3px double var(--split-accent) !important;
+    border-bottom: 3px double var(--split-accent) !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+}
+
+html.split-home #worship .qurbana-icon {
+    width: 68px;
+    height: 68px;
+    background-color: transparent !important;
+    border: 1px solid var(--split-accent) !important;
+    color: var(--split-accent) !important;
+    border-radius: 50%;
+    font-size: 1.9rem;
+}
+
+html.split-home #worship .qurbana-label {
+    color: var(--split-accent) !important;
+    letter-spacing: 0.22em;
+    font-size: 0.74rem;
+    border-bottom: none !important;
+    margin-bottom: 6px;
+    display: block;
+}
+
+html.split-home #worship .holy-qurbana h3 {
+    font-family: var(--split-serif);
+    font-size: clamp(2rem, 3.2vw, 2.75rem);
+    color: var(--split-background) !important;
+    letter-spacing: 0.01em;
+    margin-bottom: 8px;
+}
+
+html.split-home #worship .holy-qurbana p {
+    color: var(--split-background) !important;
+    opacity: 0.88;
+    font-size: 1.02rem;
+    max-width: 560px;
+}
+
+html.split-home #worship .qurbana-time {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    padding: 10px 0 10px 36px !important;
+    border: none !important;
+    border-left: 1px solid var(--split-accent-line) !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    color: var(--split-accent) !important;
+    font-family: var(--split-serif);
+    font-size: clamp(1.9rem, 3vw, 2.6rem) !important;
+    font-weight: 700;
+    line-height: 1;
+}
+
+html.split-home #worship .qurbana-time > span:first-child {
+    filter: grayscale(1) brightness(1.35);
+    font-size: 1.4rem;
+    opacity: 0.72;
+    line-height: 1;
+}
+
+html.split-home #worship .qurbana-time strong {
+    color: var(--split-background) !important;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+}
+
+/* --- 8E. Management Committee: Borderless Tall Portrait Monographs --- */
+html.split-home #management.management-section {
+    background-color: var(--split-background) !important;
+    background-image: none !important;
+}
+
+html.split-home #management > .container {
+    grid-template-columns: minmax(260px, 0.8fr) minmax(0, 1.6fr);
+    gap: 48px;
+}
+
+html.split-home #management > .container > .text-center.mb-5 .section-label {
+    display: inline-block;
+    color: var(--split-primary) !important;
+    border-bottom: 2px solid var(--split-accent);
+    padding-bottom: 4px;
+    letter-spacing: 0.2em;
+    font-size: 0.74rem;
+    margin-bottom: 14px;
+}
+
+html.split-home #management > .container > .text-center.mb-5 .section-title {
+    font-family: var(--split-serif);
+    font-size: clamp(2rem, 3.1vw, 2.6rem);
+    color: var(--split-primary) !important;
+    margin-bottom: 12px;
+}
+
+html.split-home #management > .container > .text-center.mb-5 .section-subtitle {
+    color: var(--split-text) !important;
+    font-size: 1rem;
+    line-height: 1.7;
+}
+
+html.split-home #management > .container > .row {
+    --bs-gutter-x: 28px;
+    --bs-gutter-y: 36px;
+}
+
+html.split-home #management .committee-card {
+    padding: 0 0 18px 0 !important;
+    background-color: transparent !important;
+    border: none !important;
+    border-bottom: 1px solid var(--split-accent-line) !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+}
+
+html.split-home #management .committee-card:hover {
+    transform: none !important;
+    border-bottom-color: var(--split-primary) !important;
+}
+
+html.split-home #management .committee-image {
+    height: 270px !important;
+    padding: 0 !important;
+    background-color: var(--split-linen);
+    border: 1px solid var(--split-accent-line) !important;
+    border-radius: 0 !important;
+    margin-bottom: 16px !important;
+    overflow: hidden;
+}
+
+html.split-home #management .committee-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top center;
+    transition: transform 0.35s ease;
+}
+
+html.split-home #management #committee-members .committee-image img {
+    object-fit: contain !important;
+    object-position: center center !important;
+    background-color: var(--split-background);
+}
+
+html.split-home #management .committee-card:hover .committee-image img {
+    transform: scale(1.04);
+}
+
+html.split-home #management .committee-card h4 {
+    font-family: var(--split-serif);
+    font-size: 1.28rem;
+    font-weight: 700;
+    color: var(--split-primary) !important;
+    margin-bottom: 6px;
+}
+
+html.split-home #management .committee-card p {
+    color: var(--split-text) !important;
+    font-size: 0.93rem;
+    line-height: 1.55;
+}
+
+/* --- 8F. Donate: True 50/50 Ink & Linen Split Ledger --- */
+html.split-home .split-site-shell > section#donate.donate-section {
+    background: linear-gradient(90deg, var(--split-primary) 50%, var(--split-linen) 50%) !important;
+    border-top: 1px solid var(--split-accent-line) !important;
+    border-bottom: 1px solid var(--split-accent-line) !important;
+    padding-top: 0 !important;
+    padding-bottom: 0 !important;
+}
+
+html.split-home #donate > .container {
+    max-width: 1200px;
+}
+
+html.split-home #donate .row {
+    --bs-gutter-x: 0;
+    align-items: stretch !important;
+}
+
+html.split-home #donate .col-lg-7 {
+    flex: 0 0 50%;
+    width: 50%;
+    max-width: 50%;
+    padding: clamp(52px, 6vw, 84px) clamp(28px, 4vw, 60px) clamp(52px, 6vw, 84px) 0 !important;
+    margin-bottom: 0 !important;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    background: transparent !important;
+}
+
+html.split-home #donate .col-lg-5 {
+    flex: 0 0 50%;
+    width: 50%;
+    max-width: 50%;
+    padding: clamp(52px, 6vw, 84px) 0 clamp(52px, 6vw, 84px) clamp(28px, 4vw, 60px) !important;
+    display: flex;
+    align-items: center;
+    background: transparent !important;
+}
+
+html.split-home #donate .donate-label {
+    display: inline-block;
+    color: var(--split-accent) !important;
+    border-bottom: 1px solid var(--split-ivory-border) !important;
+    padding-bottom: 4px;
+    letter-spacing: 0.2em;
+    font-size: 0.74rem;
+    margin-bottom: 18px;
+}
+
+html.split-home #donate .donate-title {
+    font-family: var(--split-serif);
+    font-size: clamp(2rem, 3.3vw, 2.75rem);
+    line-height: 1.15;
+    color: var(--split-background) !important;
+    margin-bottom: 18px;
+}
+
+html.split-home #donate .donate-text {
+    color: var(--split-background) !important;
+    opacity: 0.92;
+    font-size: 1.02rem;
+    line-height: 1.75;
+    margin-bottom: 28px;
+}
+
+html.split-home #donate .donate-btn {
+    background-color: var(--split-accent) !important;
+    border: 1px solid var(--split-accent) !important;
+    color: var(--split-primary) !important;
+    border-radius: 0 !important;
+    padding: 13px 32px !important;
+}
+
+html.split-home #donate .donate-btn:hover {
+    background-color: var(--split-background) !important;
+    border-color: var(--split-background) !important;
+    color: var(--split-primary) !important;
+}
+
+html.split-home #donate .donate-card {
+    width: 100%;
+    position: static !important;
+    top: 0 !important;
+    padding: 0 !important;
+    background-color: transparent !important;
+    border: none !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    color: var(--split-text) !important;
+}
+
+html.split-home #donate .donate-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 0 !important;
+    background-color: transparent !important;
+    border: 1px solid var(--split-primary) !important;
+    color: var(--split-primary) !important;
+    font-size: 1.25rem;
+    margin-bottom: 16px;
+}
+
+html.split-home #donate .donate-card h4 {
+    font-family: var(--split-serif);
+    font-size: 1.65rem;
+    color: var(--split-primary) !important;
+    margin-bottom: 8px;
+}
+
+html.split-home #donate .donate-card p {
+    color: var(--split-text) !important;
+    font-size: 0.98rem;
+    margin-bottom: 20px;
+}
+
+html.split-home #donate .donation-points {
+    margin-top: 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 0 !important;
+    border-top: 1px solid var(--split-accent-line);
+}
+
+html.split-home #donate .donation-points div {
+    padding: 14px 0;
+    border-bottom: 1px solid var(--split-accent-line);
+    color: var(--split-primary) !important;
+    font-family: var(--split-serif);
+    font-size: 1.08rem;
+    font-weight: 600;
+}
+
+html.split-home #donate .donation-points span {
+    background-color: transparent !important;
+    color: var(--split-primary) !important;
+    border: 1px solid var(--split-accent);
+    border-radius: 0 !important;
+    width: 24px;
+    height: 24px;
+    font-size: 0.8rem;
+}
+
+/* --- 8G. Gallery: Asymmetric 4-Col Editorial Mosaic + Underline Tabs --- */
+html.split-home .split-site-shell > section#gallery {
+    background-color: var(--split-background) !important;
+    background-image: none !important;
+}
+
+html.split-home #gallery > .container {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-rows: auto auto;
+    column-gap: 32px;
+    row-gap: 28px;
+    align-items: end;
+}
+
+html.split-home #gallery > .container > .text-center.mb-4 {
+    grid-column: 1;
+    grid-row: 1;
+    text-align: left !important;
+    margin-bottom: 0 !important;
+}
+
+html.split-home #gallery > .container > .text-center.mb-4 .text-primary {
+    display: inline-block;
+    color: var(--split-primary) !important;
+    border-bottom: 2px solid var(--split-accent);
+    padding-bottom: 3px;
+    letter-spacing: 0.2em;
+    font-size: 0.74rem;
+}
+
+html.split-home #gallery > .container > .text-center.mb-4 h2 {
+    font-family: var(--split-serif);
+    font-size: clamp(2rem, 3.2vw, 2.7rem);
+    color: var(--split-primary) !important;
+}
+
+html.split-home #gallery > .container > .text-center.mb-5 {
+    grid-column: 2;
+    grid-row: 1;
+    justify-content: flex-end;
+    gap: 18px !important;
+    padding-bottom: 6px;
+}
+
+html.split-home #gallery .gallery-filter {
+    background: transparent !important;
+    border: none !important;
+    border-bottom: 2px solid transparent !important;
+    border-radius: 0 !important;
+    padding: 6px 2px !important;
+    color: var(--split-text) !important;
+    font-size: 0.76rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    box-shadow: none !important;
+}
+
+html.split-home #gallery .gallery-filter.btn-primary,
+html.split-home #gallery .gallery-filter.active,
+html.split-home #gallery .gallery-filter:hover {
+    color: var(--split-primary) !important;
+    border-bottom-color: var(--split-accent) !important;
+}
+
+html.split-home #gallery > .container > .row.g-3 {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    display: grid !important;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-auto-rows: 220px;
+    gap: 14px !important;
+    margin: 0 !important;
+}
+
+html.split-home #gallery > .container > .row.g-3 > .col-6.col-md-4.col-lg-3 {
+    width: 100% !important;
+    max-width: 100% !important;
+    padding: 0 !important;
+    margin: 0 !important;
+}
+
+html.split-home #gallery > .container > .row.g-3 > .col-6.col-md-4.col-lg-3:nth-child(1) {
+    grid-column: span 2;
+    grid-row: span 2;
+}
+
+html.split-home #gallery > .container > .row.g-3 > .col-6.col-md-4.col-lg-3:nth-child(6),
+html.split-home #gallery > .container > .row.g-3 > .col-6.col-md-4.col-lg-3:nth-child(7) {
+    grid-column: span 2;
+}
+
+html.split-home .split-site-shell > section#gallery .gallery-item,
+html.split-home .split-site-shell > section#gallery .gallery-placeholder {
+    height: 100% !important;
+    width: 100% !important;
+    border: none !important;
+    border-radius: 0 !important;
+    overflow: hidden;
+    background-color: var(--split-linen);
+}
+
+html.split-home .split-site-shell > section#gallery .gallery-item img,
+html.split-home .split-site-shell > section#gallery .gallery-placeholder img {
+    border-radius: 0 !important;
+    transition: transform 0.4s ease;
+}
+
+html.split-home #gallery .gallery-item:hover {
+    transform: none !important;
+}
+
+html.split-home #gallery .gallery-item:hover img {
+    transform: scale(1.04);
+}
+
+html.split-home #gallery > .container > .row.g-3 > .text-center.mt-5 {
+    grid-column: 1 / -1;
+    width: 100%;
+    text-align: center !important;
+    margin-top: 24px !important;
+    padding: 0 !important;
+}
+
+html.split-home #gallery > .container > .row.g-3 > .text-center.mt-5 .btn {
+    border: 1px solid var(--split-primary) !important;
+    background: transparent !important;
+    color: var(--split-primary) !important;
+}
+
+html.split-home #gallery > .container > .row.g-3 > .text-center.mt-5 .btn:hover {
+    background: var(--split-primary) !important;
+    color: var(--split-background) !important;
+}
+
+/* --- 8H. Contact: Minimalist Correspondence Sheet --- */
+html.split-home .split-site-shell > section#contact {
+    background-color: var(--split-linen) !important;
+    background-image: none !important;
+    border-top: 1px solid var(--split-accent-line) !important;
+}
+
+html.split-home #contact .container > .row:first-child {
+    --bs-gutter-x: 0;
+    --bs-gutter-y: 0;
+    border: 1px solid var(--split-accent-line);
+    box-shadow: 0 20px 44px rgba(31, 36, 48, 0.08);
+}
+
+html.split-home #contact .container > .row:first-child > [class*="col-"] {
+    padding: 0 !important;
+}
+
+html.split-home #contact .contact-info-card {
+    background-color: var(--split-primary) !important;
+    border: none !important;
+    border-radius: 0 !important;
+    padding: clamp(32px, 4vw, 48px) !important;
+}
+
+html.split-home #contact .contact-info-card h3 {
+    font-family: var(--split-serif);
+    font-size: 1.75rem;
+}
+
+html.split-home #contact .contact-info-card .contact-icon {
+    border-radius: 0 !important;
+    background-color: transparent !important;
+    border: 1px solid var(--split-accent) !important;
+}
+
+html.split-home #contact .contact-form-card {
+    background-color: var(--split-background) !important;
+    border: none !important;
+    border-radius: 0 !important;
+    padding: clamp(32px, 4vw, 48px) !important;
+}
+
+html.split-home #contact .contact-form-card h3 {
+    font-family: var(--split-serif);
+    font-size: 1.75rem;
+    color: var(--split-primary) !important;
+}
+
+html.split-home #contact .contact-form-card .form-label {
+    font-size: 0.72rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--split-primary) !important;
+    margin-bottom: 4px;
+}
+
+html.split-home #contact .contact-form-card .form-control,
+html.split-home #contact .contact-form-card .form-select {
+    background-color: transparent !important;
+    border: none !important;
+    border-bottom: 1px solid rgba(31, 36, 48, 0.28) !important;
+    border-radius: 0 !important;
+    padding: 10px 0 !important;
+    color: var(--split-text) !important;
+    box-shadow: none !important;
+}
+
+html.split-home #contact .contact-form-card .form-control:focus,
+html.split-home #contact .contact-form-card .form-select:focus {
+    border-bottom-color: var(--split-primary) !important;
+    box-shadow: 0 1px 0 var(--split-accent) !important;
+}
+
+html.split-home #contact .contact-form-card button[type="submit"] {
+    background-color: var(--split-primary) !important;
+    border-color: var(--split-primary) !important;
+    color: var(--split-background) !important;
+    margin-top: 8px;
+}
+
+html.split-home #contact .contact-form-card button[type="submit"]:hover {
+    background-color: var(--split-accent) !important;
+    border-color: var(--split-accent) !important;
+    color: var(--split-primary) !important;
+}
+
+html.split-home #contact .contact-location-card {
+    background-color: transparent !important;
+    border: none !important;
+    border-top: 2px solid var(--split-primary) !important;
+    border-radius: 0 !important;
+    padding: 28px 0 0 0 !important;
+}
+
+html.split-home #contact .contact-location-card .contact-icon {
+    border-radius: 0 !important;
+    background-color: transparent !important;
+    border: 1px solid var(--split-accent) !important;
+}
+
+html.split-home #contact .contact-location-card .contact-item {
+    border-bottom: 1px solid var(--split-accent-line);
+    padding: 14px 0;
+}
+
+html.split-home #contact .map-placeholder {
+    border: 1px solid var(--split-accent-line) !important;
+    border-radius: 0 !important;
+    background-color: var(--split-background);
+    padding: 10px !important;
+}
+
+/* --- 8I. Footer: Architectural Colophon --- */
+html.split-home .simple-footer {
+    border-top: 1px solid var(--split-accent) !important;
+    padding: 30px 0 !important;
+}
+
+html.split-home .footer-social a {
+    border-radius: 0 !important;
+    background-color: transparent !important;
+    border: 1px solid var(--split-accent) !important;
+    color: var(--split-accent) !important;
+}
+
+html.split-home .footer-social a:hover,
+html.split-home .footer-social a:focus {
+    background-color: var(--split-accent) !important;
+    color: var(--split-primary) !important;
+}
+
+/* --- 8J. Responsive Overrides for Museum Editorial Bands --- */
+@media (max-width: 991.98px) {
+    html.split-home .split-site-shell > section:not(#home) {
+        overflow-x: clip;
+    }
+
+    html.split-home #about > .container,
+    html.split-home #vicar-message > .container,
+    html.split-home #worship > .container,
+    html.split-home #management > .container,
+    html.split-home #gallery > .container,
+    html.split-home #contact > .container {
+        padding-left: 20px !important;
+        padding-right: 20px !important;
+    }
+
+    html.split-home #about .row.g-5,
+    html.split-home #vicar-message .row.g-5 {
+        --bs-gutter-x: 0;
+    }
+
+    html.split-home .quick-access-section .row > [class*="col-"]:nth-child(2n) {
+        border-right: none;
+    }
+
+    html.split-home .quick-access-section .row > [class*="col-"]:nth-child(-n+2) {
+        border-bottom: 1px solid var(--split-accent-line);
+    }
+
+    html.split-home #vicar-message .row > .col-lg-6:last-child {
+        padding-left: calc(var(--bs-gutter-x) * 0.5);
+        padding-right: calc(var(--bs-gutter-x) * 0.5);
+        margin-top: 28px;
+    }
+
+    html.split-home #worship .holy-qurbana {
+        padding: 32px 0 !important;
+        gap: 24px;
+    }
+
+    html.split-home #worship .qurbana-time {
+        border-left: none !important;
+        border-top: 1px solid var(--split-accent-line) !important;
+        padding: 18px 0 0 0 !important;
+        justify-content: flex-start;
+    }
+
+    html.split-home .split-site-shell > section#donate.donate-section {
+        background: var(--split-primary) !important;
+    }
+
+    html.split-home #donate > .container {
+        max-width: none;
+        padding: 0 !important;
+    }
+
+    html.split-home #donate .col-lg-7 {
+        flex: 0 0 100%;
+        width: 100%;
+        max-width: 100%;
+        padding: 48px 24px !important;
+        background-color: var(--split-primary) !important;
+    }
+
+    html.split-home #donate .col-lg-5 {
+        flex: 0 0 100%;
+        width: 100%;
+        max-width: 100%;
+        padding: 44px 24px !important;
+        background-color: var(--split-linen) !important;
+    }
+
+    html.split-home #gallery > .container {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-rows: auto auto auto;
+    }
+
+    html.split-home #gallery > .container > .text-center.mb-5 {
+        grid-column: 1;
+        grid-row: 2;
+        justify-content: flex-start;
+    }
+
+    html.split-home #gallery > .container > .row.g-3 {
+        grid-column: 1;
+        grid-row: 3;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-auto-rows: 190px;
+    }
+
+    html.split-home #gallery > .container > .row.g-3 > .col-6.col-md-4.col-lg-3:nth-child(1) {
+        grid-column: span 2;
+        grid-row: span 1;
+    }
+
+    html.split-home #gallery > .container > .row.g-3 > .col-6.col-md-4.col-lg-3:nth-child(6),
+    html.split-home #gallery > .container > .row.g-3 > .col-6.col-md-4.col-lg-3:nth-child(7) {
+        grid-column: span 1;
+    }
+
+    html.split-home #gallery > .container > .row.g-3 > .col-6.col-md-4.col-lg-3:nth-child(7) {
+        grid-column: span 2;
+    }
+}
+
+@media (max-width: 575.98px) {
+    html.split-home .quick-access-card {
+        padding: 24px 18px 22px !important;
+    }
+
+    html.split-home .quick-access-card::before {
+        top: 16px;
+        right: 16px;
+    }
+
+    html.split-home .split-site-shell > section#about .highlight-item {
+        grid-template-columns: 42px 32px minmax(0, 1fr) !important;
+        gap: 10px !important;
+        padding: 20px 0 !important;
+    }
+
+    html.split-home .split-site-shell > section#about .highlight-item::before {
+        font-size: 1.6rem;
+    }
+
+    html.split-home #management .committee-image {
+        height: 290px !important;
+    }
+
+    html.split-home #gallery > .container > .row.g-3 {
+        grid-auto-rows: 160px;
+        gap: 10px !important;
+    }
+
+    html.split-home #worship .qurbana-time {
+        justify-content: center;
     }
 }
