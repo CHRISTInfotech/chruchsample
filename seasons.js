@@ -163,6 +163,72 @@
         if (heroRibbon && heroRibbon.parentNode) {
             heroRibbon.parentNode.removeChild(heroRibbon);
         }
+        var nlCard = document.getElementById("liturgicalNewsletterCard");
+        if (nlCard && nlCard.parentNode) {
+            nlCard.parentNode.removeChild(nlCard);
+        }
+    }
+
+    function renderNewsletterCard() {
+        var formCard = document.querySelector("#contact .contact-form-card");
+        if (!formCard || !formCard.parentNode) {
+            return;
+        }
+        if (document.getElementById("liturgicalNewsletterCard")) {
+            return;
+        }
+
+        var card = document.createElement("div");
+        card.id = "liturgicalNewsletterCard";
+        card.className = "liturgical-newsletter-card";
+        card.innerHTML =
+            '<span class="lnl-label">STAY CONNECTED</span>' +
+            '<h3 class="lnl-title">Newsletter Sign Up</h3>' +
+            '<p class="lnl-subtitle">' +
+                'Sign up for our weekly email to receive parish news, service updates, ' +
+                'upcoming events and church notices straight to your inbox.' +
+            '</p>' +
+            '<form class="lnl-form" id="liturgicalNewsletterForm">' +
+                '<div class="row g-3">' +
+                    '<div class="col-md-6">' +
+                        '<label class="form-label" for="lnlFirstName">First Name</label>' +
+                        '<input type="text" id="lnlFirstName" class="form-control" placeholder="Enter your first name" required>' +
+                    '</div>' +
+                    '<div class="col-md-6">' +
+                        '<label class="form-label" for="lnlLastName">Last Name</label>' +
+                        '<input type="text" id="lnlLastName" class="form-control" placeholder="Enter your last name" required>' +
+                    '</div>' +
+                    '<div class="col-md-6">' +
+                        '<label class="form-label" for="lnlEmail">Email Address</label>' +
+                        '<input type="email" id="lnlEmail" class="form-control" placeholder="Enter your email address" required>' +
+                    '</div>' +
+                    '<div class="col-md-6">' +
+                        '<label class="form-label" for="lnlPhone">Phone Number</label>' +
+                        '<input type="tel" id="lnlPhone" class="form-control" placeholder="Optional phone number">' +
+                    '</div>' +
+                '</div>' +
+                '<div class="lnl-actions">' +
+                    '<button type="submit" class="btn btn-primary lnl-submit">Sign Me Up!</button>' +
+                    '<span class="lnl-privacy">We share only parish news &amp; worship updates.</span>' +
+                '</div>' +
+                '<p class="lnl-status" id="lnlStatus" role="status" aria-live="polite" hidden></p>' +
+            '</form>';
+
+        formCard.parentNode.appendChild(card);
+
+        var form = document.getElementById("liturgicalNewsletterForm");
+        var status = document.getElementById("lnlStatus");
+        if (form && status) {
+            form.addEventListener("submit", function (e) {
+                e.preventDefault();
+                var firstName = (document.getElementById("lnlFirstName").value || "").trim();
+                status.textContent = firstName
+                    ? "Thank you, " + firstName + "! You are registered for parish newsletter updates (preview form)."
+                    : "Thank you for signing up for parish newsletter updates (preview form).";
+                status.hidden = false;
+                form.reset();
+            });
+        }
     }
 
     function renderHeroRibbon(season) {
@@ -254,6 +320,7 @@
 
         renderBanner(season);
         renderHeroRibbon(season);
+        renderNewsletterCard();
     }
 
     // Apply immediately in <head> before first paint to prevent flash.
