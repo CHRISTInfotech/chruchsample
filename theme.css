@@ -4258,3 +4258,37 @@ html[data-mobile-view="true"]:not(.split-home) .simple-footer {
     border-radius: 24px 24px 0 0 !important;
     margin-top: 24px !important;
 }
+
+/* ============================================================
+   CLASSIC DESIGN — Remove hero section overlay colour shade
+   ============================================================ */
+html:not([data-design]):not(.split-home):not(.mobile-app-home):not([data-mobile-view="true"]) #churchCarousel .slide-1,
+html[data-design="classic"]:not(.split-home):not(.mobile-app-home):not([data-mobile-view="true"]) #churchCarousel .slide-1 {
+    background-image: url("images/church.jpg") !important;
+}
+
+html:not([data-design]):not(.split-home):not(.mobile-app-home):not([data-mobile-view="true"]) #churchCarousel .slide-2,
+html[data-design="classic"]:not(.split-home):not(.mobile-app-home):not([data-mobile-view="true"]) #churchCarousel .slide-2 {
+    background-image: url("images/church1.jpg") !important;
+}
+
+html:not([data-design]):not(.split-home):not(.mobile-app-home):not([data-mobile-view="true"]) #churchCarousel .slide-3,
+html[data-design="classic"]:not(.split-home):not(.mobile-app-home):not([data-mobile-view="true"]) #churchCarousel .slide-3 {
+    background-image: url("images/church2.jpg") !important;
+}
+
+html:not([data-design]):not(.split-home):not(.mobile-app-home):not([data-mobile-view="true"]) #churchCarousel .carousel-item::before,
+html[data-design="classic"]:not(.split-home):not(.mobile-app-home):not([data-mobile-view="true"]) #churchCarousel .carousel-item::before,
+html:not([data-design]):not(.split-home):not(.mobile-app-home):not([data-mobile-view="true"]) #churchCarousel .carousel-item::after,
+html[data-design="classic"]:not(.split-home):not(.mobile-app-home):not([data-mobile-view="true"]) #churchCarousel .carousel-item::after {
+    background: none !important;
+}
+
+html:not([data-design]):not(.split-home):not(.mobile-app-home):not([data-mobile-view="true"]) #churchCarousel .carousel-item h1,
+html[data-design="classic"]:not(.split-home):not(.mobile-app-home):not([data-mobile-view="true"]) #churchCarousel .carousel-item h1,
+html:not([data-design]):not(.split-home):not(.mobile-app-home):not([data-mobile-view="true"]) #churchCarousel .carousel-item .lead,
+html[data-design="classic"]:not(.split-home):not(.mobile-app-home):not([data-mobile-view="true"]) #churchCarousel .carousel-item .lead,
+html:not([data-design]):not(.split-home):not(.mobile-app-home):not([data-mobile-view="true"]) #churchCarousel .carousel-item .text-uppercase,
+html[data-design="classic"]:not(.split-home):not(.mobile-app-home):not([data-mobile-view="true"]) #churchCarousel .carousel-item .text-uppercase {
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.92), 0 0 18px rgba(0, 0, 0, 0.68);
+}
