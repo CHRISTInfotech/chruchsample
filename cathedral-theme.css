@@ -221,8 +221,8 @@ html.cathedral-home #home {
 html.cathedral-home #churchCarousel,
 html.cathedral-home #churchCarousel .carousel-inner,
 html.cathedral-home #churchCarousel .carousel-item {
-    height: min(84vh, 690px) !important;
-    min-height: 560px !important;
+    height: min(88vh, 740px) !important;
+    min-height: 640px !important;
     background-color: var(--cath-navy);
 }
 
@@ -260,7 +260,7 @@ html.cathedral-home #churchCarousel .slide-3 {
 html.cathedral-home #churchCarousel .carousel-wide-container {
     max-width: 1280px !important;
     margin: 0 auto !important;
-    padding: 96px clamp(24px, 5vw, 64px) 136px !important;
+    padding: 86px clamp(24px, 5vw, 64px) 186px !important;
 }
 
 html.cathedral-home #churchCarousel .carousel-item .col-lg-8 {
@@ -347,19 +347,69 @@ html.cathedral-home #churchCarousel .btn-warning:hover::after {
     color: var(--cath-navy);
 }
 
-/* Marquee neatly tucked inside navy wave zone */
-html.cathedral-home #churchCarousel .announcement-marquee {
-    background-color: rgba(33, 43, 21, 0.82) !important;
-    border-top: 1px solid rgba(222, 192, 123, 0.45);
-    border-bottom: 1px solid rgba(222, 192, 123, 0.45);
-    color: var(--cath-gold-bright) !important;
-    bottom: 92px !important;
-    max-width: 560px;
-    left: clamp(24px, 5vw, 64px) !important;
-    right: auto !important;
-    width: min(560px, calc(100% - 48px));
+/* Festive New Year 2027 Tag Strip replacing classic marquee */
+html.cathedral-home #churchCarousel .cath-newyear-strip {
+    position: absolute;
+    left: clamp(24px, 5vw, 64px);
+    bottom: 84px;
+    z-index: 6;
+    display: inline-flex;
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: 10px 14px;
+    width: max-content;
+    max-width: min(880px, calc(100% - 48px));
+    padding: 8px 12px 8px 9px;
+    background: rgba(33, 43, 21, 0.88);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1.5px solid rgba(222, 192, 123, 0.65);
     border-radius: 999px;
-    padding: 6px 18px;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.28);
+}
+
+html.cathedral-home .cath-ny-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 14px;
+    background: linear-gradient(180deg, var(--cath-gold-bright), var(--cath-gold));
+    color: var(--cath-navy);
+    border-radius: 999px;
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+html.cathedral-home .cath-ny-text {
+    color: var(--cath-ivory);
+    font-family: var(--cath-serif);
+    font-size: 0.96rem;
+    font-style: italic;
+    letter-spacing: 0.01em;
+}
+
+html.cathedral-home .cath-ny-link {
+    display: inline-flex;
+    align-items: center;
+    padding: 5px 14px;
+    border: 1px solid rgba(222, 192, 123, 0.75);
+    border-radius: 999px;
+    color: var(--cath-gold-bright);
+    font-size: 0.76rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: background-color 0.22s ease, color 0.22s ease;
+}
+
+html.cathedral-home .cath-ny-link:hover {
+    background-color: var(--cath-gold);
+    color: var(--cath-navy);
 }
 
 html.cathedral-home #churchCarousel .carousel-indicators {
@@ -460,6 +510,193 @@ html.cathedral-home .quick-access-card p {
     color: var(--cath-muted) !important;
     font-size: 0.88rem;
     margin: 0;
+}
+
+/* ============================================================
+   3B. CHRISTMAS & NEW YEAR 2027 SCHEDULE (stlouiswaco.com style)
+   ============================================================ */
+
+html.cathedral-home .cath-holiday-section {
+    background-color: var(--cath-parchment) !important;
+    padding: 18px 0 68px !important;
+    position: relative;
+}
+
+html.cathedral-home .cath-holiday-section > .container {
+    max-width: 1180px;
+}
+
+html.cathedral-home .cath-holiday-head {
+    max-width: 680px;
+    margin: 0 auto 34px;
+}
+
+html.cathedral-home .cath-holiday-eyebrow {
+    display: inline-block;
+    color: #7A5E22;
+    font-size: 0.74rem;
+    font-weight: 800;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+}
+
+html.cathedral-home .cath-holiday-title {
+    font-family: var(--cath-serif);
+    font-size: clamp(1.95rem, 3.2vw, 2.65rem);
+    font-weight: 700;
+    color: var(--cath-navy);
+    margin-bottom: 10px;
+}
+
+html.cathedral-home .cath-holiday-subtitle {
+    color: var(--cath-muted);
+    font-size: 1rem;
+    line-height: 1.65;
+    margin-bottom: 10px;
+}
+
+html.cathedral-home .cath-holiday-note {
+    display: inline-block;
+    font-size: 0.78rem;
+    font-style: italic;
+    color: var(--cath-muted);
+    padding: 4px 12px;
+    background-color: rgba(47, 59, 31, 0.06);
+    border-radius: 999px;
+}
+
+html.cathedral-home .cath-holiday-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 28px;
+    align-items: stretch;
+}
+
+html.cathedral-home .cath-schedule-card {
+    border-radius: 16px;
+    padding: clamp(26px, 3.4vw, 38px);
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+}
+
+html.cathedral-home .cath-schedule-card--olive {
+    background: radial-gradient(circle at top right, #46572D 0%, #2F3B1F 68%, #212B15 100%);
+    border: 1.5px solid var(--cath-gold-line);
+    box-shadow: 0 16px 36px rgba(33, 43, 21, 0.22), inset 0 0 0 6px #2F3B1F, inset 0 0 0 7px rgba(222, 192, 123, 0.42);
+    color: var(--cath-ivory);
+}
+
+html.cathedral-home .cath-schedule-card--ivory {
+    background-color: var(--cath-ivory);
+    border: 1.5px solid var(--cath-border);
+    border-top: 4px solid var(--cath-gold-line);
+    box-shadow: 0 12px 30px rgba(47, 59, 31, 0.08);
+    color: var(--cath-ink);
+}
+
+html.cathedral-home .cath-schedule-card-head h3 {
+    font-family: var(--cath-serif);
+    font-size: clamp(1.5rem, 2.3vw, 1.9rem);
+    font-weight: 700;
+    margin: 10px 0 0;
+}
+
+html.cathedral-home .cath-schedule-card--olive .cath-schedule-card-head h3 {
+    color: var(--cath-gold-bright);
+}
+
+html.cathedral-home .cath-schedule-card--ivory .cath-schedule-card-head h3 {
+    color: var(--cath-navy);
+}
+
+html.cathedral-home .cath-date-pill {
+    display: inline-block;
+    padding: 4px 14px;
+    border-radius: 999px;
+    background: linear-gradient(180deg, var(--cath-gold-bright), var(--cath-gold));
+    color: var(--cath-navy);
+    font-size: 0.7rem;
+    font-weight: 800;
+    letter-spacing: 0.14em;
+}
+
+html.cathedral-home .cath-date-pill--dark {
+    background: var(--cath-navy);
+    color: var(--cath-gold-bright);
+}
+
+html.cathedral-home .cath-day-group h4 {
+    font-family: var(--cath-serif);
+    font-size: 1.06rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    padding-bottom: 8px;
+    margin-bottom: 10px;
+}
+
+html.cathedral-home .cath-schedule-card--olive .cath-day-group h4 {
+    color: var(--cath-gold);
+    border-bottom: 1px solid rgba(222, 192, 123, 0.30);
+}
+
+html.cathedral-home .cath-schedule-card--ivory .cath-day-group h4 {
+    color: var(--cath-navy);
+    border-bottom: 1px solid var(--cath-border);
+}
+
+html.cathedral-home .cath-time-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 10px;
+}
+
+html.cathedral-home .cath-time-list li {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    font-size: 0.96rem;
+}
+
+html.cathedral-home .cath-time-badge {
+    min-width: 86px;
+    text-align: center;
+    padding: 5px 10px;
+    border-radius: 999px;
+    border: 1px solid var(--cath-gold);
+    background-color: rgba(222, 192, 123, 0.14);
+    color: var(--cath-gold-bright);
+    font-size: 0.8rem;
+    font-weight: 700;
+    flex-shrink: 0;
+}
+
+html.cathedral-home .cath-time-badge--dark {
+    background-color: var(--cath-parchment);
+    border-color: var(--cath-gold-line);
+    color: var(--cath-navy);
+}
+
+html.cathedral-home .cath-schedule-card--olive .cath-time-desc {
+    color: rgba(252, 251, 246, 0.94);
+}
+
+html.cathedral-home .cath-schedule-card--ivory .cath-time-desc {
+    color: var(--cath-ink);
+}
+
+html.cathedral-home .cath-resume-note {
+    margin: auto 0 0;
+    padding: 12px 16px;
+    background-color: var(--cath-parchment);
+    border-left: 3px solid var(--cath-gold-line);
+    border-radius: 6px;
+    color: var(--cath-navy);
+    font-size: 0.86rem;
+    font-weight: 600;
 }
 
 /* ============================================================
@@ -1112,8 +1349,8 @@ html.cathedral-home .footer-social a:hover {
     html.cathedral-home #churchCarousel,
     html.cathedral-home #churchCarousel .carousel-inner,
     html.cathedral-home #churchCarousel .carousel-item {
-        height: 620px !important;
-        min-height: 540px !important;
+        height: 700px !important;
+        min-height: 680px !important;
     }
 
     html.cathedral-home #churchCarousel .slide-1 {
@@ -1140,11 +1377,25 @@ html.cathedral-home .footer-social a:hover {
         background-position: center, center 30% !important;
     }
 
-    html.cathedral-home #churchCarousel .announcement-marquee {
-        left: 16px !important;
-        right: 16px !important;
+    html.cathedral-home #churchCarousel .cath-newyear-strip {
+        left: 16px;
+        right: 16px;
         width: auto;
-        bottom: 96px !important;
+        flex-wrap: wrap;
+        bottom: 84px;
+        max-width: none;
+        border-radius: 16px;
+        padding: 10px 14px;
+        gap: 6px 12px;
+    }
+
+    html.cathedral-home .cath-ny-text {
+        font-size: 0.86rem;
+    }
+
+    html.cathedral-home .cath-holiday-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 20px;
     }
 
     html.cathedral-home #about .row {
@@ -1194,7 +1445,7 @@ html.cathedral-home .footer-social a:hover {
 
 @media (max-width: 575.98px) {
     html.cathedral-home #churchCarousel .carousel-wide-container {
-        padding: 86px 22px 132px !important;
+        padding: 80px 22px 224px !important;
     }
 
     html.cathedral-home .cathedral-wave {
