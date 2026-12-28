@@ -13,7 +13,7 @@
 
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="theme.css?v=19">
-    <link rel="stylesheet" href="split-theme.css?v=13">
+    <link rel="stylesheet" href="split-theme.css?v=14">
     <script src="theme.js?v=9"></script>
 
 </head>
@@ -981,6 +981,118 @@
     </div>
 
 </section>
+
+        <!-- EDIT HERE: Update Christmas & New Year service times below to match St. Thomas Orthodox Syrian Church, Khadki -->
+        <section id="winter-programme" class="split-programme-section">
+            <div class="container">
+                <div class="split-programme-layout">
+                    <!-- Left Sticky Spine -->
+                    <div class="split-prog-spine">
+                        <span class="split-prog-kicker">Winter Liturgical Programme</span>
+                        <div class="split-prog-year" aria-hidden="true">2026&thinsp;&mdash;&thinsp;27</div>
+                        <h2 class="split-prog-title">Christmas &amp; New Year Services</h2>
+                        <p class="split-prog-intro">
+                            Walk with our parish from the quiet joy of Christmas Eve through
+                            the opening prayers of 2027.
+                        </p>
+
+                        <div class="split-prog-tabs" role="tablist" aria-label="Filter holiday services">
+                            <button type="button" class="split-prog-tab is-active" role="tab" aria-selected="true" data-prog-filter="all">All Services</button>
+                            <button type="button" class="split-prog-tab" role="tab" aria-selected="false" data-prog-filter="christmas">Christmas</button>
+                            <button type="button" class="split-prog-tab" role="tab" aria-selected="false" data-prog-filter="newyear">New Year</button>
+                        </div>
+
+                        <p class="split-prog-note">
+                            Sample holiday timetable &mdash; update to match final parish notices.
+                        </p>
+                    </div>
+
+                    <!-- Right Ruled Editorial Ledger -->
+                    <div class="split-prog-ledger">
+                        <div class="split-prog-group-label" data-prog-group="christmas">Christmas &bull; Dec 24 &ndash; 25</div>
+
+                        <div class="split-prog-row" data-prog-cat="christmas">
+                            <div class="split-prog-date"><strong>24</strong><span>DEC</span></div>
+                            <div class="split-prog-time">4:00 PM</div>
+                            <div class="split-prog-detail">
+                                <h4>Christmas Eve Service</h4>
+                                <p>Christmas Eve Gathering</p>
+                            </div>
+                        </div>
+
+                        <div class="split-prog-row" data-prog-cat="christmas">
+                            <div class="split-prog-date"><strong>24</strong><span>DEC</span></div>
+                            <div class="split-prog-time">6:00 PM</div>
+                            <div class="split-prog-detail">
+                                <h4>Evening Carols &amp; Prayer</h4>
+                                <p>Festival Praise &amp; Worship</p>
+                            </div>
+                        </div>
+
+                        <div class="split-prog-row" data-prog-cat="christmas">
+                            <div class="split-prog-date"><strong>24</strong><span>DEC</span></div>
+                            <div class="split-prog-time">8:00 PM</div>
+                            <div class="split-prog-detail">
+                                <h4>Christmas Vigil Service</h4>
+                                <p>Night Watch Prayer</p>
+                            </div>
+                        </div>
+
+                        <div class="split-prog-row" data-prog-cat="christmas">
+                            <div class="split-prog-date"><strong>25</strong><span>DEC</span></div>
+                            <div class="split-prog-time">12:00 AM</div>
+                            <div class="split-prog-detail">
+                                <h4>Midnight Holy Qurbana</h4>
+                                <p>Nativity Liturgy</p>
+                            </div>
+                        </div>
+
+                        <div class="split-prog-row" data-prog-cat="christmas">
+                            <div class="split-prog-date"><strong>25</strong><span>DEC</span></div>
+                            <div class="split-prog-time">9:00 AM</div>
+                            <div class="split-prog-detail">
+                                <h4>Christmas Morning Service</h4>
+                                <p>Christmas Day Celebration</p>
+                            </div>
+                        </div>
+
+                        <div class="split-prog-group-label" data-prog-group="newyear">New Year &bull; Dec 31 &ndash; Jan 01</div>
+
+                        <div class="split-prog-row" data-prog-cat="newyear">
+                            <div class="split-prog-date"><strong>31</strong><span>DEC</span></div>
+                            <div class="split-prog-time">6:00 PM</div>
+                            <div class="split-prog-detail">
+                                <h4>Year-End Thanksgiving &amp; Vigil</h4>
+                                <p>New Year&rsquo;s Eve Prayer</p>
+                            </div>
+                        </div>
+
+                        <div class="split-prog-row" data-prog-cat="newyear">
+                            <div class="split-prog-date"><strong>01</strong><span>JAN</span></div>
+                            <div class="split-prog-time">9:00 AM</div>
+                            <div class="split-prog-detail">
+                                <h4>New Year&rsquo;s Day Holy Qurbana</h4>
+                                <p>Opening Liturgy of 2027</p>
+                            </div>
+                        </div>
+
+                        <div class="split-prog-row" data-prog-cat="newyear">
+                            <div class="split-prog-date"><strong>01</strong><span>JAN</span></div>
+                            <div class="split-prog-time">6:00 PM</div>
+                            <div class="split-prog-detail">
+                                <h4>Evening Prayer &amp; Blessing</h4>
+                                <p>New Year Benediction</p>
+                            </div>
+                        </div>
+
+                        <div class="split-prog-foot">
+                            <span class="split-prog-cross" aria-hidden="true">✝</span>
+                            Regular Sunday Worship (8:00 AM) resumes after the holidays.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
 
 
 
@@ -2270,6 +2382,33 @@
     </div>
 
 </div>
+
+<script>
+(function () {
+    var tabs = document.querySelectorAll('.split-prog-tab');
+    var rows = document.querySelectorAll('#winter-programme [data-prog-cat]');
+    var groups = document.querySelectorAll('#winter-programme [data-prog-group]');
+    if (!tabs.length) return;
+    tabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+            var filter = tab.getAttribute('data-prog-filter');
+            tabs.forEach(function (t) {
+                var active = t === tab;
+                t.classList.toggle('is-active', active);
+                t.setAttribute('aria-selected', active ? 'true' : 'false');
+            });
+            rows.forEach(function (row) {
+                var match = filter === 'all' || row.getAttribute('data-prog-cat') === filter;
+                row.hidden = !match;
+            });
+            groups.forEach(function (grp) {
+                var match = filter === 'all' || grp.getAttribute('data-prog-group') === filter;
+                grp.hidden = !match;
+            });
+        });
+    });
+})();
+</script>
 
 </body>
 

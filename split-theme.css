@@ -2025,6 +2025,235 @@ html.split-home .quick-access-card p {
     margin: 0;
 }
 
+/* --- 8A2. Winter Liturgical Programme (Ruled Editorial Timetable) --- */
+html.split-home .split-site-shell > section#winter-programme.split-programme-section {
+    background-color: var(--split-linen) !important;
+    background-image: none !important;
+    border-bottom: 1px solid var(--split-accent-line) !important;
+    padding-top: clamp(56px, 7vw, 88px) !important;
+    padding-bottom: clamp(56px, 7vw, 88px) !important;
+}
+
+html.split-home .split-programme-layout {
+    display: grid;
+    grid-template-columns: minmax(270px, 0.78fr) minmax(0, 1.45fr);
+    gap: clamp(32px, 5vw, 68px);
+    align-items: start;
+}
+
+html.split-home .split-prog-spine {
+    position: sticky;
+    top: 108px;
+}
+
+html.split-home .split-prog-kicker {
+    display: inline-block;
+    color: var(--split-primary);
+    border-bottom: 2px solid var(--split-accent);
+    padding-bottom: 4px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+}
+
+html.split-home .split-prog-year {
+    font-family: var(--split-serif);
+    font-size: clamp(2.4rem, 4.2vw, 3.6rem);
+    font-weight: 700;
+    line-height: 1;
+    color: var(--split-primary);
+    opacity: 0.22;
+    letter-spacing: 0.02em;
+    margin-bottom: 8px;
+}
+
+html.split-home .split-prog-title {
+    font-family: var(--split-serif);
+    font-size: clamp(1.95rem, 3vw, 2.55rem);
+    font-weight: 700;
+    line-height: 1.16;
+    color: var(--split-primary);
+    margin-bottom: 14px;
+}
+
+html.split-home .split-prog-intro {
+    color: var(--split-text);
+    font-size: 0.98rem;
+    line-height: 1.72;
+    margin-bottom: 24px;
+}
+
+html.split-home .split-prog-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 18px;
+    border-bottom: 1px solid var(--split-accent-line);
+    padding-bottom: 0;
+    margin-bottom: 18px;
+}
+
+html.split-home .split-prog-tab {
+    background: transparent;
+    border: none;
+    border-bottom: 2px solid transparent;
+    padding: 8px 0 10px;
+    margin-bottom: -1px;
+    font-size: 0.74rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--split-text);
+    opacity: 0.65;
+    cursor: pointer;
+    transition: color 0.2s ease, opacity 0.2s ease, border-color 0.2s ease;
+}
+
+html.split-home .split-prog-tab:hover,
+html.split-home .split-prog-tab.is-active {
+    color: var(--split-primary);
+    opacity: 1;
+    border-bottom-color: var(--split-primary);
+}
+
+html.split-home .split-prog-note {
+    color: var(--split-text);
+    opacity: 0.74;
+    font-size: 0.82rem;
+    font-style: italic;
+    line-height: 1.5;
+    margin: 0;
+}
+
+html.split-home .split-prog-ledger {
+    border-top: 2px solid var(--split-primary);
+}
+
+html.split-home .split-prog-group-label {
+    padding: 16px 4px 8px;
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--split-primary);
+    border-bottom: 1px solid var(--split-accent-line);
+    background-color: rgba(31, 36, 48, 0.035);
+}
+
+html.split-home .split-prog-group-label[hidden],
+html.split-home .split-prog-row[hidden] {
+    display: none !important;
+}
+
+html.split-home .split-prog-row {
+    display: grid;
+    grid-template-columns: 76px 108px minmax(0, 1fr);
+    gap: 16px 24px;
+    align-items: center;
+    padding: 18px 8px;
+    border-bottom: 1px solid var(--split-accent-line);
+    border-left: 3px solid transparent;
+    transition: background-color 0.2s ease, border-left-color 0.2s ease;
+}
+
+html.split-home .split-prog-row:hover {
+    background-color: rgba(31, 36, 48, 0.03);
+    border-left-color: var(--split-accent);
+}
+
+html.split-home .split-prog-date {
+    display: flex;
+    flex-direction: column;
+    line-height: 1;
+}
+
+html.split-home .split-prog-date strong {
+    font-family: var(--split-serif);
+    font-size: 1.55rem;
+    font-weight: 700;
+    color: var(--split-primary);
+}
+
+html.split-home .split-prog-date span {
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    color: var(--split-text);
+    opacity: 0.72;
+    margin-top: 3px;
+}
+
+html.split-home .split-prog-time {
+    font-family: var(--split-serif);
+    font-size: 1.06rem;
+    font-weight: 700;
+    color: var(--split-primary);
+    white-space: nowrap;
+}
+
+html.split-home .split-prog-detail h4 {
+    font-family: var(--split-serif);
+    font-size: 1.18rem;
+    font-weight: 700;
+    color: var(--split-primary);
+    margin: 0 0 2px;
+}
+
+html.split-home .split-prog-detail p {
+    color: var(--split-text);
+    font-size: 0.88rem;
+    margin: 0;
+    opacity: 0.84;
+}
+
+html.split-home .split-prog-foot {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 18px 4px 0;
+    color: var(--split-primary);
+    font-size: 0.88rem;
+    font-weight: 600;
+}
+
+html.split-home .split-prog-cross {
+    color: var(--split-accent);
+    font-size: 1rem;
+}
+
+@media (max-width: 991.98px) {
+    html.split-home .split-programme-layout {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 28px;
+    }
+
+    html.split-home .split-prog-spine {
+        position: static;
+    }
+}
+
+@media (max-width: 575.98px) {
+    html.split-home .split-prog-row {
+        grid-template-columns: 58px minmax(0, 1fr);
+        gap: 6px 14px;
+        padding: 14px 4px;
+    }
+
+    html.split-home .split-prog-date {
+        grid-row: 1 / span 2;
+    }
+
+    html.split-home .split-prog-time {
+        grid-column: 2;
+        font-size: 0.88rem;
+    }
+
+    html.split-home .split-prog-detail {
+        grid-column: 2;
+    }
+}
+
 /* --- 8B. About Us: Broadsheet Essay + Unboxed Numbered Pillars --- */
 html.split-home .split-site-shell > section#about.about-section {
     background-color: var(--split-background) !important;
