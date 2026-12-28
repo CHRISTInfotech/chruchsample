@@ -1,0 +1,1207 @@
+/* ============================================================
+   St. Thomas Orthodox Syrian Church — Cathedral Theme
+   File: cathedral-theme.css (used exclusively by index-cathedral.html)
+   Note: Original style.css is untouched.
+
+   Colour palette (Midnight Sanctuary Navy, Champagne Gold & Parchment):
+     - Navy Primary : #0A1D3D
+     - Navy Soft    : #0F2752
+     - Navy Deep    : #07142B
+     - Gold Accent  : #DEC07B
+     - Gold Bright  : #EBD49C
+     - Gold Line    : #C9A45C
+     - Parchment    : #F8F1E4
+     - Card Ivory   : #FFFBF4
+     - Body Espresso: #2B2318
+     - Muted Bronze : #5C4E3C
+   ============================================================ */
+
+:root.cathedral-home,
+html.cathedral-home[data-theme] {
+    --cath-navy: #0A1D3D;
+    --cath-navy-2: #0F2752;
+    --cath-navy-deep: #07142B;
+    --cath-gold: #DEC07B;
+    --cath-gold-bright: #EBD49C;
+    --cath-gold-line: #C9A45C;
+    --cath-parchment: #F8F1E4;
+    --cath-ivory: #FFFBF4;
+    --cath-border: #E5D5B5;
+    --cath-ink: #2B2318;
+    --cath-muted: #5C4E3C;
+
+    --cath-serif: "Palatino Linotype", "Book Antiqua", Georgia, Cambria, "Times New Roman", serif;
+    --cath-sans: "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+
+    /* Override theme.css variables so no other palette leaks in */
+    --t-primary: var(--cath-navy);
+    --t-primary-hover: var(--cath-navy-2);
+    --t-primary-deep: var(--cath-navy-deep);
+    --t-primary-bright: var(--cath-gold);
+    --t-primary-soft: var(--cath-parchment);
+    --t-primary-border: var(--cath-border);
+    --t-header-bg: var(--cath-navy);
+    --t-header-text: var(--cath-ivory);
+    --t-header-accent: var(--cath-gold);
+    --t-page-bg: var(--cath-parchment);
+    --t-surface: var(--cath-ivory);
+    --t-surface-alt: var(--cath-parchment);
+    --t-card-border: var(--cath-border);
+    --t-text-body: var(--cath-ink);
+    --t-text-muted: var(--cath-muted);
+    --t-gold: var(--cath-gold);
+    --t-gold-bright: var(--cath-gold-bright);
+    --t-gold-deep: #8A6B29;
+    --t-gold-ink: var(--cath-navy);
+}
+
+html.cathedral-home,
+html.cathedral-home body {
+    background-color: var(--cath-parchment) !important;
+    color: var(--cath-ink) !important;
+    font-family: var(--cath-sans);
+    overflow-x: clip;
+}
+
+html.cathedral-home > body > .container-fluid {
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+}
+
+/* ============================================================
+   1. NAVBAR — Midnight Sanctuary with Gold Cross & Pill CTA
+   ============================================================ */
+
+html.cathedral-home .church-navbar.transparent-navbar {
+    background: linear-gradient(180deg, rgba(7, 20, 43, 0.88) 0%, rgba(10, 29, 61, 0.42) 100%) !important;
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border-bottom: 1px solid rgba(222, 192, 123, 0.24) !important;
+    padding-top: 12px;
+    padding-bottom: 12px;
+    transition: background-color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+html.cathedral-home .church-navbar.transparent-navbar.scrolled {
+    background: rgba(10, 29, 61, 0.97) !important;
+    border-bottom: 1.5px solid var(--cath-gold-line) !important;
+    box-shadow: 0 8px 26px rgba(7, 20, 43, 0.30);
+}
+
+html.cathedral-home .church-navbar .navbar-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+html.cathedral-home .church-navbar .church-cross {
+    color: var(--cath-gold) !important;
+    font-size: 32px;
+    line-height: 1;
+    filter: drop-shadow(0 0 8px rgba(222, 192, 123, 0.45));
+}
+
+html.cathedral-home .church-navbar .navbar-brand strong {
+    color: var(--cath-gold-bright) !important;
+    font-family: var(--cath-serif);
+    font-size: 19px;
+    letter-spacing: 0.05em;
+    display: block;
+    line-height: 1.1;
+}
+
+html.cathedral-home .church-navbar .navbar-brand small {
+    color: rgba(248, 241, 228, 0.84) !important;
+    font-size: 9.5px;
+    letter-spacing: 0.16em;
+    display: block;
+}
+
+html.cathedral-home .church-navbar .nav-link {
+    color: var(--cath-ivory) !important;
+    font-family: var(--cath-serif);
+    font-size: 0.98rem;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    padding: 6px 2px;
+    margin-left: 18px;
+    position: relative;
+}
+
+html.cathedral-home .church-navbar .nav-link::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 1.5px;
+    background-color: var(--cath-gold);
+    transform: scaleX(0);
+    transition: transform 0.22s ease;
+}
+
+html.cathedral-home .church-navbar .nav-link:hover,
+html.cathedral-home .church-navbar .nav-link.active {
+    color: var(--cath-gold-bright) !important;
+}
+
+html.cathedral-home .church-navbar .nav-link:hover::after,
+html.cathedral-home .church-navbar .nav-link.active::after {
+    transform: scaleX(1);
+}
+
+html.cathedral-home .church-navbar .church-donate-btn {
+    background: linear-gradient(180deg, var(--cath-gold-bright) 0%, var(--cath-gold) 100%) !important;
+    border: 1px solid var(--cath-gold-bright) !important;
+    color: var(--cath-navy) !important;
+    border-radius: 999px !important;
+    font-weight: 700;
+    font-size: 0.9rem;
+    padding: 8px 20px !important;
+    box-shadow: 0 4px 14px rgba(222, 192, 123, 0.28);
+}
+
+html.cathedral-home .church-navbar .church-donate-btn:hover {
+    background: var(--cath-ivory) !important;
+    border-color: var(--cath-ivory) !important;
+    color: var(--cath-navy) !important;
+}
+
+html.cathedral-home .church-navbar .theme-toggle {
+    border-color: rgba(222, 192, 123, 0.55) !important;
+    background-color: rgba(10, 29, 61, 0.55) !important;
+    color: var(--cath-gold-bright) !important;
+}
+
+html.cathedral-home .church-navbar .theme-toggle:hover,
+html.cathedral-home .church-navbar .theme-toggle[aria-expanded="true"] {
+    background-color: var(--cath-gold) !important;
+    border-color: var(--cath-gold) !important;
+    color: var(--cath-navy) !important;
+}
+
+html.cathedral-home .church-navbar .navbar-toggler {
+    border-color: rgba(222, 192, 123, 0.55);
+}
+
+html.cathedral-home .church-navbar .navbar-toggler-icon {
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='%23DEC07B' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2.2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e") !important;
+}
+
+html.cathedral-home .church-navbar .dropdown-menu,
+html.cathedral-home .church-navbar .theme-menu {
+    background-color: var(--cath-ivory) !important;
+    border: 1.5px solid var(--cath-gold-line) !important;
+    color: var(--cath-ink) !important;
+}
+
+html.cathedral-home .church-navbar .dropdown-item {
+    color: var(--cath-ink) !important;
+}
+
+html.cathedral-home .church-navbar .dropdown-item:hover {
+    background-color: var(--cath-parchment) !important;
+    color: var(--cath-navy) !important;
+}
+
+/* ============================================================
+   2. HERO — Midnight Navy Left Fade + Glowing Altar Right
+   ============================================================ */
+
+html.cathedral-home #home {
+    position: relative;
+    padding: 0 !important;
+    margin: 0 !important;
+    height: auto !important;
+    min-height: 0 !important;
+    background-color: var(--cath-navy);
+    overflow: hidden;
+}
+
+html.cathedral-home #churchCarousel,
+html.cathedral-home #churchCarousel .carousel-inner,
+html.cathedral-home #churchCarousel .carousel-item {
+    height: min(84vh, 690px) !important;
+    min-height: 560px !important;
+    background-color: var(--cath-navy);
+}
+
+/* Position portrait sanctuary photos seamlessly on the right half with zero hard edge */
+html.cathedral-home #churchCarousel .slide-1 {
+    background-image:
+        linear-gradient(90deg, #0A1D3D 0%, #0A1D3D 44%, rgba(10, 29, 61, 0.90) 53%, rgba(10, 29, 61, 0.20) 68%, rgba(10, 29, 61, 0.04) 88%, rgba(10, 29, 61, 0.22) 100%),
+        linear-gradient(180deg, rgba(7, 20, 43, 0.40) 0%, rgba(10, 29, 61, 0.0) 24%, rgba(10, 29, 61, 0.0) 76%, rgba(7, 20, 43, 0.48) 100%),
+        url("images/church1.jpg") !important;
+    background-size: 100% 100%, 100% 100%, clamp(620px, 56vw, 880px) auto !important;
+    background-position: center, center, right 42% !important;
+    background-repeat: no-repeat !important;
+}
+
+html.cathedral-home #churchCarousel .slide-2 {
+    background-image:
+        linear-gradient(90deg, #0A1D3D 0%, #0A1D3D 44%, rgba(10, 29, 61, 0.90) 53%, rgba(10, 29, 61, 0.20) 68%, rgba(10, 29, 61, 0.04) 88%, rgba(10, 29, 61, 0.22) 100%),
+        linear-gradient(180deg, rgba(7, 20, 43, 0.40) 0%, rgba(10, 29, 61, 0.0) 24%, rgba(10, 29, 61, 0.0) 76%, rgba(7, 20, 43, 0.48) 100%),
+        url("images/church2.jpg") !important;
+    background-size: 100% 100%, 100% 100%, clamp(620px, 56vw, 880px) auto !important;
+    background-position: center, center, right 42% !important;
+    background-repeat: no-repeat !important;
+}
+
+html.cathedral-home #churchCarousel .slide-3 {
+    background-image:
+        linear-gradient(90deg, #0A1D3D 0%, #0A1D3D 44%, rgba(10, 29, 61, 0.90) 53%, rgba(10, 29, 61, 0.20) 68%, rgba(10, 29, 61, 0.04) 88%, rgba(10, 29, 61, 0.22) 100%),
+        linear-gradient(180deg, rgba(7, 20, 43, 0.40) 0%, rgba(10, 29, 61, 0.0) 24%, rgba(10, 29, 61, 0.0) 76%, rgba(7, 20, 43, 0.48) 100%),
+        url("images/church.jpg") !important;
+    background-size: 100% 100%, 100% 100%, clamp(620px, 56vw, 880px) auto !important;
+    background-position: center, center, right 42% !important;
+    background-repeat: no-repeat !important;
+}
+
+html.cathedral-home #churchCarousel .carousel-wide-container {
+    max-width: 1280px !important;
+    margin: 0 auto !important;
+    padding: 96px clamp(24px, 5vw, 64px) 136px !important;
+}
+
+html.cathedral-home #churchCarousel .carousel-item .col-lg-8 {
+    max-width: 580px;
+}
+
+html.cathedral-home #churchCarousel .carousel-item .text-uppercase {
+    color: var(--cath-ivory) !important;
+    font-family: var(--cath-serif);
+    font-style: italic;
+    font-size: clamp(1.15rem, 1.8vw, 1.45rem);
+    letter-spacing: 0.08em;
+    text-transform: none !important;
+    margin-bottom: 8px;
+}
+
+html.cathedral-home #churchCarousel .carousel-item h1 {
+    color: var(--cath-gold) !important;
+    font-family: var(--cath-serif);
+    font-size: clamp(2.3rem, 4.4vw, 3.65rem);
+    font-weight: 600;
+    line-height: 1.12;
+    text-shadow: 0 2px 18px rgba(7, 20, 43, 0.72);
+    margin-bottom: 0;
+}
+
+/* Ornamental gold hairline + cross divider directly beneath headline */
+html.cathedral-home #churchCarousel .carousel-item h1::after {
+    content: "\271D";
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    width: min(300px, 82%);
+    margin-top: 18px;
+    margin-bottom: 16px;
+    font-size: 1.2rem;
+    line-height: 1;
+    color: var(--cath-gold);
+    background:
+        linear-gradient(90deg, rgba(222, 192, 123, 0.05) 0%, var(--cath-gold) 100%) left center / calc(50% - 16px) 1px no-repeat,
+        linear-gradient(90deg, var(--cath-gold) 0%, rgba(222, 192, 123, 0.05) 100%) right center / calc(50% - 16px) 1px no-repeat;
+    justify-content: center;
+}
+
+html.cathedral-home #churchCarousel .carousel-item .lead {
+    color: rgba(255, 251, 244, 0.94) !important;
+    font-family: var(--cath-serif);
+    font-style: italic;
+    font-size: clamp(1.02rem, 1.4vw, 1.22rem);
+    line-height: 1.65;
+    max-width: 460px;
+    margin-top: 4px !important;
+    margin-bottom: 8px;
+}
+
+html.cathedral-home #churchCarousel .hero-btn,
+html.cathedral-home #churchCarousel .btn-warning {
+    background-color: rgba(10, 29, 61, 0.55) !important;
+    border: 1.5px solid var(--cath-gold) !important;
+    color: var(--cath-ivory) !important;
+    border-radius: 999px !important;
+    font-family: var(--cath-serif);
+    font-size: 0.98rem;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    padding: 10px 28px !important;
+    transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+html.cathedral-home #churchCarousel .hero-btn::after,
+html.cathedral-home #churchCarousel .btn-warning::after {
+    content: "  \2192";
+    color: var(--cath-gold);
+}
+
+html.cathedral-home #churchCarousel .hero-btn:hover,
+html.cathedral-home #churchCarousel .btn-warning:hover {
+    background-color: var(--cath-gold) !important;
+    color: var(--cath-navy) !important;
+}
+
+html.cathedral-home #churchCarousel .hero-btn:hover::after,
+html.cathedral-home #churchCarousel .btn-warning:hover::after {
+    color: var(--cath-navy);
+}
+
+/* Marquee neatly tucked inside navy wave zone */
+html.cathedral-home #churchCarousel .announcement-marquee {
+    background-color: rgba(7, 20, 43, 0.82) !important;
+    border-top: 1px solid rgba(222, 192, 123, 0.45);
+    border-bottom: 1px solid rgba(222, 192, 123, 0.45);
+    color: var(--cath-gold-bright) !important;
+    bottom: 92px !important;
+    max-width: 560px;
+    left: clamp(24px, 5vw, 64px) !important;
+    right: auto !important;
+    width: min(560px, calc(100% - 48px));
+    border-radius: 999px;
+    padding: 6px 18px;
+}
+
+html.cathedral-home #churchCarousel .carousel-indicators {
+    bottom: 58px !important;
+    margin-bottom: 0 !important;
+}
+
+html.cathedral-home #churchCarousel .carousel-indicators button.active {
+    background-color: var(--cath-gold) !important;
+}
+
+/* Double Gold & Parchment S-Curve Wave Divider */
+html.cathedral-home .cathedral-wave {
+    position: relative;
+    z-index: 4;
+    margin-top: -76px;
+    line-height: 0;
+    pointer-events: none;
+}
+
+html.cathedral-home .cathedral-wave svg {
+    display: block;
+    width: 100%;
+    height: clamp(54px, 6.2vw, 96px);
+}
+
+/* Hide theme.css generic hero wave if any */
+html.cathedral-home #churchCarousel::after {
+    display: none !important;
+}
+
+/* ============================================================
+   3. QUICK ACCESS — Floating Warm Ivory Cards
+   ============================================================ */
+
+html.cathedral-home .quick-access-section {
+    position: relative;
+    z-index: 5;
+    background-color: var(--cath-parchment) !important;
+    background-image: none !important;
+    padding: 28px 0 38px !important;
+}
+
+html.cathedral-home .quick-access-section > .container {
+    max-width: 1220px;
+}
+
+html.cathedral-home .quick-access-card {
+    display: flex !important;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    height: 100%;
+    padding: 26px 18px 22px;
+    background-color: var(--cath-ivory) !important;
+    border: 1px solid var(--cath-border) !important;
+    border-radius: 14px !important;
+    box-shadow: 0 10px 26px rgba(10, 29, 61, 0.06) !important;
+    text-decoration: none;
+    transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+html.cathedral-home .quick-access-card::after {
+    content: "\2192";
+    display: inline-block;
+    margin-top: 8px;
+    font-size: 0.95rem;
+    color: var(--cath-gold-line);
+    transition: transform 0.22s ease, color 0.22s ease;
+}
+
+html.cathedral-home .quick-access-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--cath-gold-line) !important;
+    box-shadow: 0 14px 32px rgba(10, 29, 61, 0.11) !important;
+}
+
+html.cathedral-home .quick-access-card:hover::after {
+    transform: translateX(4px);
+    color: var(--cath-navy);
+}
+
+html.cathedral-home .quick-access-icon {
+    font-size: 1.75rem;
+    margin-bottom: 10px;
+}
+
+html.cathedral-home .quick-access-card h5 {
+    font-family: var(--cath-serif);
+    font-size: 1.18rem;
+    font-weight: 700;
+    color: var(--cath-navy) !important;
+    margin-bottom: 4px;
+}
+
+html.cathedral-home .quick-access-card p {
+    color: var(--cath-muted) !important;
+    font-size: 0.88rem;
+    margin: 0;
+}
+
+/* ============================================================
+   4. ABOUT US — 3-Column Showcase (Photo | Essay | Navy Ornament Card)
+   ============================================================ */
+
+html.cathedral-home #about.about-section {
+    background-color: var(--cath-parchment) !important;
+    background-image: none !important;
+    padding: 36px 0 60px !important;
+    position: relative;
+}
+
+html.cathedral-home #about.about-section::after {
+    content: "\271D";
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: min(560px, 82%);
+    margin: 52px auto 0;
+    color: var(--cath-gold-line);
+    font-size: 1.25rem;
+    line-height: 1;
+    background:
+        linear-gradient(90deg, transparent 0%, var(--cath-gold-line) 100%) left center / calc(50% - 20px) 1px no-repeat,
+        linear-gradient(90deg, var(--cath-gold-line) 0%, transparent 100%) right center / calc(50% - 20px) 1px no-repeat;
+}
+
+html.cathedral-home #about > .container {
+    max-width: 1220px;
+}
+
+html.cathedral-home #about .row {
+    display: grid !important;
+    grid-template-columns: minmax(220px, 0.92fr) minmax(0, 1.18fr) minmax(260px, 1fr);
+    gap: 28px;
+    align-items: stretch !important;
+    margin: 0 !important;
+    position: relative;
+}
+
+/* Left sunlit sanctuary photo panel via ::before on row */
+html.cathedral-home #about .row::before {
+    content: "";
+    display: block;
+    grid-column: 1;
+    grid-row: 1;
+    min-height: 280px;
+    border-radius: 14px;
+    border: 1.5px solid var(--cath-border);
+    box-shadow: 0 12px 28px rgba(10, 29, 61, 0.12);
+    background: url("images/church3.jpg") center 42% / cover no-repeat;
+}
+
+html.cathedral-home #about .row > .col-lg-6:first-child {
+    grid-column: 2;
+    grid-row: 1;
+    width: 100% !important;
+    max-width: 100% !important;
+    padding: 8px 6px !important;
+    background: transparent !important;
+    border: none !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    transform: none !important;
+}
+
+html.cathedral-home #about .section-label {
+    color: #8A6B29 !important;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    margin-bottom: 10px;
+    display: block;
+}
+
+html.cathedral-home #about .about-title {
+    font-family: var(--cath-serif);
+    font-size: clamp(1.75rem, 2.5vw, 2.2rem);
+    font-weight: 700;
+    line-height: 1.2;
+    color: var(--cath-navy) !important;
+    margin-bottom: 14px;
+}
+
+html.cathedral-home #about .about-text {
+    color: var(--cath-ink) !important;
+    font-size: 0.94rem;
+    line-height: 1.7;
+    margin-bottom: 10px;
+}
+
+html.cathedral-home #about .btn-primary {
+    background-color: var(--cath-navy) !important;
+    border-color: var(--cath-navy) !important;
+    color: var(--cath-ivory) !important;
+    border-radius: 999px !important;
+    padding: 10px 26px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    margin-top: 8px !important;
+}
+
+html.cathedral-home #about .btn-primary::after {
+    content: "  \2192";
+    color: var(--cath-gold);
+}
+
+html.cathedral-home #about .btn-primary:hover {
+    background-color: var(--cath-navy-2) !important;
+}
+
+/* Right ornamental Midnight Navy panel housing Faith / Fellowship / Service */
+html.cathedral-home #about .row > .col-lg-6:last-child {
+    grid-column: 3;
+    grid-row: 1;
+    width: 100% !important;
+    max-width: 100% !important;
+    padding: 0 !important;
+    display: flex;
+}
+
+html.cathedral-home #about .about-highlight {
+    position: relative;
+    width: 100%;
+    margin-top: 0 !important;
+    padding: 28px 24px 24px !important;
+    background: radial-gradient(circle at top center, #143366 0%, #0A1D3D 70%, #07142B 100%) !important;
+    border: 1.5px solid var(--cath-gold-line) !important;
+    border-radius: 14px !important;
+    box-shadow: 0 14px 32px rgba(7, 20, 43, 0.22), inset 0 0 0 6px rgba(10, 29, 61, 1), inset 0 0 0 7px rgba(222, 192, 123, 0.48) !important;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 0;
+}
+
+html.cathedral-home #about .about-highlight::before {
+    display: block !important;
+    content: "\271D" !important;
+    text-align: center;
+    color: var(--cath-gold);
+    font-size: 1.55rem;
+    line-height: 1;
+    margin-bottom: 14px;
+    border: none !important;
+    box-shadow: none !important;
+    filter: drop-shadow(0 0 6px rgba(222, 192, 123, 0.45));
+}
+
+html.cathedral-home #about .highlight-item {
+    display: flex !important;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 12px 0 !important;
+    background: transparent !important;
+    border-top: none !important;
+    border-left: none !important;
+    border-right: none !important;
+    border-bottom: 1px solid rgba(222, 192, 123, 0.22) !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+}
+
+html.cathedral-home #about .highlight-item:last-child {
+    border-bottom: none !important;
+}
+
+html.cathedral-home #about .highlight-icon {
+    background: transparent !important;
+    border: none !important;
+    color: var(--cath-gold) !important;
+    min-width: 28px;
+    height: auto;
+    font-size: 1.15rem;
+    padding-top: 2px;
+}
+
+html.cathedral-home #about .highlight-item h5 {
+    font-family: var(--cath-serif);
+    font-size: 1.06rem;
+    color: var(--cath-gold-bright) !important;
+    margin-bottom: 2px;
+}
+
+html.cathedral-home #about .highlight-item p {
+    color: rgba(255, 251, 244, 0.88) !important;
+    font-size: 0.86rem;
+    line-height: 1.48;
+}
+
+/* ============================================================
+   5. SECTIONS BELOW — Alternating Sanctuary Navy & Warm Parchment
+   ============================================================ */
+
+/* Global Cathedral headings & labels */
+html.cathedral-home .section-label,
+html.cathedral-home .donate-label,
+html.cathedral-home .qurbana-label {
+    color: #8A6B29 !important;
+    letter-spacing: 0.18em;
+    font-size: 0.74rem;
+    font-weight: 700;
+}
+
+html.cathedral-home .section-title,
+html.cathedral-home #gallery h2 {
+    font-family: var(--cath-serif);
+    color: var(--cath-navy) !important;
+    font-weight: 700;
+}
+
+html.cathedral-home .section-subtitle {
+    color: var(--cath-muted) !important;
+}
+
+html.cathedral-home .btn-primary {
+    background-color: var(--cath-navy) !important;
+    border-color: var(--cath-navy) !important;
+    color: var(--cath-ivory) !important;
+    border-radius: 999px !important;
+}
+
+html.cathedral-home .btn-primary:hover {
+    background-color: var(--cath-navy-2) !important;
+}
+
+html.cathedral-home .btn-outline-primary {
+    border-color: var(--cath-navy) !important;
+    color: var(--cath-navy) !important;
+    border-radius: 999px !important;
+}
+
+html.cathedral-home .btn-outline-primary:hover {
+    background-color: var(--cath-navy) !important;
+    color: var(--cath-ivory) !important;
+}
+
+/* Vicar's Message — Midnight Navy Sanctuary Band */
+html.cathedral-home #vicar-message.vicar-section {
+    background: radial-gradient(circle at 20% 50%, #143366 0%, #0A1D3D 58%, #07142B 100%) !important;
+    border-top: 2px solid var(--cath-gold-line);
+    border-bottom: 2px solid var(--cath-gold-line);
+    padding: 72px 0 !important;
+}
+
+html.cathedral-home #vicar-message .vicar-image {
+    margin-top: 0 !important;
+    padding: 12px;
+    background-color: var(--cath-ivory);
+    border: 2px solid var(--cath-gold);
+    border-radius: 14px;
+    display: inline-block;
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+}
+
+html.cathedral-home #vicar-message .vicar-image img {
+    border-radius: 8px;
+    max-height: 440px;
+}
+
+html.cathedral-home #vicar-message .section-label {
+    color: var(--cath-gold) !important;
+}
+
+html.cathedral-home #vicar-message h2 {
+    font-family: var(--cath-serif);
+    color: var(--cath-gold-bright) !important;
+    font-size: clamp(1.9rem, 3vw, 2.5rem);
+    margin-bottom: 18px;
+}
+
+html.cathedral-home #vicar-message .vicar-message-text {
+    font-family: var(--cath-serif);
+    font-style: italic;
+    color: rgba(255, 251, 244, 0.92) !important;
+    font-size: 1.08rem;
+    line-height: 1.85;
+}
+
+html.cathedral-home #vicar-message .vicar-name {
+    color: var(--cath-gold) !important;
+    border-top: 1px solid rgba(222, 192, 123, 0.32);
+    padding-top: 12px;
+    margin-top: 18px;
+}
+
+html.cathedral-home #vicar-message .read-more-btn {
+    display: inline-block;
+    background: linear-gradient(180deg, var(--cath-gold-bright), var(--cath-gold)) !important;
+    color: var(--cath-navy) !important;
+    border: none !important;
+    border-radius: 999px !important;
+    padding: 10px 26px;
+    font-weight: 700;
+    margin-top: 12px;
+}
+
+/* Worship & Holy Qurbana — Warm Parchment + Ornamental Navy Arch Centerpiece */
+html.cathedral-home #worship.worship-section {
+    background-color: var(--cath-parchment) !important;
+    background-image: none !important;
+    padding: 68px 0 !important;
+}
+
+html.cathedral-home #worship .worship-card {
+    background-color: var(--cath-ivory) !important;
+    border: 1px solid var(--cath-border) !important;
+    border-top: 3px solid var(--cath-gold-line) !important;
+    border-radius: 14px !important;
+    box-shadow: 0 8px 22px rgba(10, 29, 61, 0.05) !important;
+    padding: 26px 18px;
+}
+
+html.cathedral-home #worship .worship-card h4 {
+    font-family: var(--cath-serif);
+    color: var(--cath-navy) !important;
+}
+
+html.cathedral-home #worship .worship-card strong {
+    color: #8A6B29 !important;
+}
+
+html.cathedral-home #worship .holy-qurbana {
+    background: radial-gradient(circle at 20% 40%, #143366 0%, #0A1D3D 68%, #07142B 100%) !important;
+    border: 2px solid var(--cath-gold-line) !important;
+    border-radius: 16px !important;
+    box-shadow: 0 14px 36px rgba(7, 20, 43, 0.22), inset 0 0 0 6px #0A1D3D, inset 0 0 0 7px rgba(222, 192, 123, 0.42) !important;
+    padding: 36px 40px !important;
+}
+
+html.cathedral-home #worship .qurbana-icon {
+    background-color: rgba(222, 192, 123, 0.14) !important;
+    border: 1.5px solid var(--cath-gold) !important;
+    color: var(--cath-gold) !important;
+}
+
+html.cathedral-home #worship .qurbana-label {
+    color: var(--cath-gold) !important;
+}
+
+html.cathedral-home #worship .holy-qurbana h3 {
+    font-family: var(--cath-serif);
+    color: var(--cath-gold-bright) !important;
+}
+
+html.cathedral-home #worship .holy-qurbana p {
+    color: rgba(255, 251, 244, 0.90) !important;
+}
+
+html.cathedral-home #worship .qurbana-time {
+    background: rgba(222, 192, 123, 0.14) !important;
+    border: 1.5px solid var(--cath-gold) !important;
+    border-radius: 999px !important;
+    color: var(--cath-ivory) !important;
+    padding: 12px 26px;
+}
+
+html.cathedral-home #worship .qurbana-time strong {
+    color: var(--cath-gold-bright) !important;
+}
+
+/* News, Important Dates, Announcements & Management — Clean Ivory Cards on Parchment */
+html.cathedral-home #news.news-section,
+html.cathedral-home #announcements.announcements-section {
+    background-color: var(--cath-ivory) !important;
+    background-image: none !important;
+    border-top: 1px solid var(--cath-border);
+    padding: 68px 0 !important;
+}
+
+html.cathedral-home #important-dates.important-dates-section,
+html.cathedral-home #management.management-section,
+html.cathedral-home #gallery {
+    background-color: var(--cath-parchment) !important;
+    background-image: none !important;
+    border-top: 1px solid var(--cath-border);
+    padding: 68px 0 !important;
+}
+
+html.cathedral-home .news-card,
+html.cathedral-home .date-item,
+html.cathedral-home .announcement-card,
+html.cathedral-home .committee-card {
+    background-color: var(--cath-ivory) !important;
+    border: 1px solid var(--cath-border) !important;
+    border-top: 3px solid var(--cath-navy) !important;
+    border-radius: 14px !important;
+    box-shadow: 0 8px 22px rgba(10, 29, 61, 0.05) !important;
+}
+
+html.cathedral-home .news-content h4,
+html.cathedral-home .date-details h4,
+html.cathedral-home .announcement-content h4,
+html.cathedral-home .committee-card h4 {
+    font-family: var(--cath-serif);
+    color: var(--cath-navy) !important;
+}
+
+html.cathedral-home .news-content small,
+html.cathedral-home .read-more,
+html.cathedral-home .date-time,
+html.cathedral-home .announcement-time {
+    color: #8A6B29 !important;
+}
+
+html.cathedral-home .date-box,
+html.cathedral-home .announcement-date {
+    background-color: var(--cath-navy) !important;
+    border: 1.5px solid var(--cath-gold-line) !important;
+    border-radius: 12px !important;
+}
+
+html.cathedral-home .date-day,
+html.cathedral-home .announcement-date .day {
+    color: var(--cath-ivory) !important;
+}
+
+html.cathedral-home .date-month,
+html.cathedral-home .announcement-date .month {
+    color: var(--cath-gold) !important;
+}
+
+html.cathedral-home .dates-list .date-item:nth-child(1) .date-time,
+html.cathedral-home .dates-list .date-item:nth-child(2) .date-time,
+html.cathedral-home .parish-meeting-text,
+html.cathedral-home .sunday-worship-announcement .announcement-time {
+    position: static !important;
+    top: 0 !important;
+    transform: none !important;
+}
+
+html.cathedral-home .announcement-tag {
+    background-color: var(--cath-parchment) !important;
+    color: var(--cath-navy) !important;
+    border: 1px solid var(--cath-gold-line) !important;
+    border-radius: 999px !important;
+}
+
+html.cathedral-home #committee-members .committee-image img {
+    object-fit: contain !important;
+    background-color: var(--cath-ivory);
+}
+
+/* Donate — Midnight Navy Ornamental Band */
+html.cathedral-home #donate.donate-section {
+    background: radial-gradient(circle at 80% 35%, #143366 0%, #0A1D3D 65%, #07142B 100%) !important;
+    border-top: 2px solid var(--cath-gold-line) !important;
+    border-bottom: 2px solid var(--cath-gold-line) !important;
+    padding: 76px 0 !important;
+}
+
+html.cathedral-home #donate .donate-label {
+    color: var(--cath-gold) !important;
+}
+
+html.cathedral-home #donate .donate-title {
+    font-family: var(--cath-serif);
+    color: var(--cath-gold-bright) !important;
+}
+
+html.cathedral-home #donate .donate-text {
+    color: rgba(255, 251, 244, 0.92) !important;
+}
+
+html.cathedral-home #donate .col-lg-7 {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+}
+
+html.cathedral-home #donate .donate-btn {
+    display: inline-block !important;
+    width: fit-content !important;
+    max-width: max-content !important;
+    align-self: flex-start;
+    background: linear-gradient(180deg, var(--cath-gold-bright), var(--cath-gold)) !important;
+    border: 1px solid var(--cath-gold-bright) !important;
+    color: var(--cath-navy) !important;
+    border-radius: 999px !important;
+    font-weight: 700;
+    padding: 12px 32px !important;
+}
+
+html.cathedral-home #donate .donate-card {
+    position: static !important;
+    top: 0 !important;
+    background-color: var(--cath-ivory) !important;
+    border: 2px solid var(--cath-gold) !important;
+    border-radius: 14px !important;
+    color: var(--cath-ink) !important;
+}
+
+html.cathedral-home #donate .donate-card h4 {
+    font-family: var(--cath-serif);
+    color: var(--cath-navy) !important;
+}
+
+html.cathedral-home #donate .donate-card p,
+html.cathedral-home #donate .donation-points div {
+    color: var(--cath-ink) !important;
+}
+
+html.cathedral-home #donate .donation-points {
+    display: grid;
+    gap: 10px;
+}
+
+html.cathedral-home #donate .donation-points div {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-weight: 600;
+}
+
+html.cathedral-home #donate .donation-points span {
+    background-color: var(--cath-navy) !important;
+    color: var(--cath-gold) !important;
+    width: 24px !important;
+    height: 24px !important;
+    min-width: 24px !important;
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50% !important;
+    font-size: 0.8rem;
+    font-weight: 700;
+    flex-shrink: 0;
+}
+
+/* Gallery */
+html.cathedral-home #gallery .text-primary {
+    color: #8A6B29 !important;
+}
+
+html.cathedral-home #gallery .gallery-item {
+    border: 1.5px solid var(--cath-border);
+    border-radius: 12px !important;
+    overflow: hidden;
+}
+
+html.cathedral-home #gallery .gallery-filter {
+    border-radius: 999px !important;
+}
+
+/* Contact */
+html.cathedral-home #contact {
+    background-color: var(--cath-ivory) !important;
+    border-top: 1px solid var(--cath-border);
+    padding: 68px 0 40px !important;
+    margin-top: 0 !important;
+}
+
+html.cathedral-home #contact .contact-info-card {
+    background: radial-gradient(circle at top center, #143366 0%, #0A1D3D 72%, #07142B 100%) !important;
+    border: 1.5px solid var(--cath-gold-line) !important;
+    border-radius: 14px !important;
+    color: var(--cath-ivory) !important;
+}
+
+html.cathedral-home #contact .contact-info-card h3,
+html.cathedral-home #contact .contact-info-card h6 {
+    font-family: var(--cath-serif);
+    color: var(--cath-gold-bright) !important;
+}
+
+html.cathedral-home #contact .contact-info-card p,
+html.cathedral-home #contact .contact-info-card .text-secondary {
+    color: rgba(255, 251, 244, 0.88) !important;
+}
+
+html.cathedral-home #contact .contact-form-card,
+html.cathedral-home #contact .contact-location-card {
+    background-color: var(--cath-parchment) !important;
+    border: 1px solid var(--cath-border) !important;
+    border-top: 3px solid var(--cath-gold-line) !important;
+    border-radius: 14px !important;
+}
+
+html.cathedral-home #contact .contact-form-card h3,
+html.cathedral-home #contact .contact-location-card h4,
+html.cathedral-home #contact .contact-location-card h6 {
+    font-family: var(--cath-serif);
+    color: var(--cath-navy) !important;
+}
+
+html.cathedral-home #contact .form-control,
+html.cathedral-home #contact .form-select {
+    background-color: var(--cath-ivory) !important;
+    border-color: var(--cath-border) !important;
+    border-radius: 10px !important;
+}
+
+html.cathedral-home #contact .map-placeholder {
+    border: 2px solid var(--cath-gold-line) !important;
+    border-radius: 14px !important;
+    overflow: hidden;
+}
+
+/* ============================================================
+   6. WAVE-TOPPED MIDNIGHT NAVY FOOTER
+   ============================================================ */
+
+html.cathedral-home .cathedral-footer-wave {
+    background-color: var(--cath-ivory);
+    line-height: 0;
+    pointer-events: none;
+}
+
+html.cathedral-home .cathedral-footer-wave svg {
+    display: block;
+    width: 100%;
+    height: clamp(44px, 5vw, 76px);
+}
+
+html.cathedral-home .simple-footer {
+    margin-top: 0 !important;
+    background-color: var(--cath-navy) !important;
+    border-top: none !important;
+    color: var(--cath-ivory) !important;
+    padding: 24px 0 32px !important;
+}
+
+html.cathedral-home .simple-footer p {
+    color: rgba(248, 241, 228, 0.88) !important;
+    margin: 0;
+}
+
+html.cathedral-home .footer-social a {
+    background-color: transparent !important;
+    border: 1.5px solid var(--cath-gold) !important;
+    color: var(--cath-gold) !important;
+}
+
+html.cathedral-home .footer-social a:hover {
+    background-color: var(--cath-gold) !important;
+    color: var(--cath-navy) !important;
+}
+
+/* ============================================================
+   7. RESPONSIVE — TABLET & PHONE
+   ============================================================ */
+
+@media (max-width: 991.98px) {
+    html.cathedral-home #churchCarousel,
+    html.cathedral-home #churchCarousel .carousel-inner,
+    html.cathedral-home #churchCarousel .carousel-item {
+        height: 620px !important;
+        min-height: 540px !important;
+    }
+
+    html.cathedral-home #churchCarousel .slide-1 {
+        background-image:
+            linear-gradient(180deg, rgba(10, 29, 61, 0.72) 0%, rgba(10, 29, 61, 0.56) 52%, rgba(7, 20, 43, 0.90) 100%),
+            url("images/church1.jpg") !important;
+        background-size: 100% 100%, cover !important;
+        background-position: center, center 30% !important;
+    }
+
+    html.cathedral-home #churchCarousel .slide-2 {
+        background-image:
+            linear-gradient(180deg, rgba(10, 29, 61, 0.72) 0%, rgba(10, 29, 61, 0.56) 52%, rgba(7, 20, 43, 0.90) 100%),
+            url("images/church2.jpg") !important;
+        background-size: 100% 100%, cover !important;
+        background-position: center, center 30% !important;
+    }
+
+    html.cathedral-home #churchCarousel .slide-3 {
+        background-image:
+            linear-gradient(180deg, rgba(10, 29, 61, 0.72) 0%, rgba(10, 29, 61, 0.56) 52%, rgba(7, 20, 43, 0.90) 100%),
+            url("images/church.jpg") !important;
+        background-size: 100% 100%, cover !important;
+        background-position: center, center 30% !important;
+    }
+
+    html.cathedral-home #churchCarousel .announcement-marquee {
+        left: 16px !important;
+        right: 16px !important;
+        width: auto;
+        bottom: 96px !important;
+    }
+
+    html.cathedral-home #about .row {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 24px;
+    }
+
+    html.cathedral-home #about .row::before {
+        grid-column: 1;
+        grid-row: 1;
+        min-height: 240px;
+    }
+
+    html.cathedral-home #about .row > .col-lg-6:first-child {
+        grid-column: 1;
+        grid-row: 2;
+    }
+
+    html.cathedral-home #about .row > .col-lg-6:last-child {
+        grid-column: 1;
+        grid-row: 3;
+    }
+
+    html.cathedral-home #contact .container > .row:first-child {
+        flex-direction: column !important;
+    }
+
+    html.cathedral-home #contact .container > .row:first-child > [class*="col-"] {
+        width: 100% !important;
+    }
+
+    html.cathedral-home .church-navbar .navbar-collapse.show,
+    html.cathedral-home .church-navbar .navbar-collapse.collapsing {
+        background-color: var(--cath-navy);
+        padding: 12px 16px 16px;
+        border-radius: 12px;
+        border: 1px solid rgba(222, 192, 123, 0.35);
+        margin-top: 8px;
+        max-height: 75vh;
+        overflow-y: auto;
+    }
+
+    html.cathedral-home .church-navbar .nav-link {
+        margin-left: 0;
+    }
+}
+
+@media (max-width: 575.98px) {
+    html.cathedral-home #churchCarousel .carousel-wide-container {
+        padding: 86px 22px 132px !important;
+    }
+
+    html.cathedral-home .cathedral-wave {
+        margin-top: -48px;
+    }
+
+    html.cathedral-home .quick-access-card {
+        padding: 20px 12px 16px;
+    }
+}

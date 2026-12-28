@@ -4,14 +4,22 @@
     var THEME_KEY = "churchTheme";
     var DESIGN_KEY = "churchDesign";
     var VALID_THEMES = ["original", "blue", "olive", "purple"];
-    var VALID_DESIGNS = ["classic", "liturgical", "split", "mobile"];
+    var VALID_DESIGNS = ["classic", "liturgical", "split", "cathedral", "mobile"];
 
     function isSplitPage() {
         return document.documentElement.classList.contains("split-home");
     }
 
+    function isCathedralPage() {
+        return document.documentElement.classList.contains("cathedral-home");
+    }
+
     function isMobileAppPage() {
         return document.documentElement.classList.contains("mobile-app-home");
+    }
+
+    function isAnyDesignPage() {
+        return isMainIndexPage() || isSplitPage() || isMobileAppPage() || isCathedralPage();
     }
 
     function isMainIndexPage() {
@@ -55,6 +63,13 @@
             document.documentElement.removeAttribute("data-mobile-view");
             document.documentElement.setAttribute("data-design", "split");
             syncGroupState(".theme-option[data-design-value]", "data-design-value", "split");
+            return;
+        }
+
+        if (isCathedralPage()) {
+            document.documentElement.removeAttribute("data-mobile-view");
+            document.documentElement.setAttribute("data-design", "cathedral");
+            syncGroupState(".theme-option[data-design-value]", "data-design-value", "cathedral");
             return;
         }
 
@@ -183,15 +198,19 @@
                     } catch (e) {
                         // Storage unavailable; the current design still applies.
                     }
-                    if (selectedDesign === "split" && !isSplitPage() && (isMainIndexPage() || isMobileAppPage())) {
+                    if (selectedDesign === "split" && !isSplitPage() && isAnyDesignPage()) {
                         window.location.href = "index-split.html";
                         return;
                     }
-                    if (selectedDesign === "mobile" && !isMobileAppPage() && (isMainIndexPage() || isSplitPage())) {
+                    if (selectedDesign === "cathedral" && !isCathedralPage() && isAnyDesignPage()) {
+                        window.location.href = "index-cathedral.html";
+                        return;
+                    }
+                    if (selectedDesign === "mobile" && !isMobileAppPage() && isAnyDesignPage()) {
                         window.location.href = "index-mobile.html";
                         return;
                     }
-                    if (selectedDesign !== "split" && selectedDesign !== "mobile" && (isSplitPage() || isMobileAppPage())) {
+                    if (selectedDesign !== "split" && selectedDesign !== "cathedral" && selectedDesign !== "mobile" && (isSplitPage() || isCathedralPage() || isMobileAppPage())) {
                         window.location.href = "index.html";
                         return;
                     }

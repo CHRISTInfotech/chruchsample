@@ -467,6 +467,12 @@ html[data-theme] .church-navbar.transparent-navbar.scrolled .theme-toggle-btn:ho
     border-color: #1F2430;
 }
 
+.theme-design-cathedral {
+    border-radius: 4px;
+    background: linear-gradient(155deg, #0A1D3D 0 54%, #DEC07B 54% 66%, #F8F1E4 66% 100%);
+    border-color: #0A1D3D;
+}
+
 .theme-design-mobile {
     width: 13px;
     border: 2px solid #14305A;
