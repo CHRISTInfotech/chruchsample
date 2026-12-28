@@ -13,7 +13,7 @@
 
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="theme.css?v=19">
-    <link rel="stylesheet" href="split-theme.css?v=14">
+    <link rel="stylesheet" href="split-theme.css?v=15">
     <script src="theme.js?v=9"></script>
 
 </head>
@@ -1775,6 +1775,53 @@
         </div>
 
 
+<section id="weekly-newsletter" class="split-newsletter-section">
+    <div class="split-nl-grid">
+        <!-- Left Half: Museum Ink Appeal -->
+        <div class="split-nl-intro">
+            <span class="split-nl-kicker">Parish Dispatch</span>
+            <h2 class="split-nl-heading">Want a weekly update?</h2>
+            <p class="split-nl-text">
+                We send out a weekly newsletter containing all the latest news,
+                updates, notices, and important information for active parishioners.
+                Fill out this form to subscribe.
+            </p>
+            <div class="split-nl-mark" aria-hidden="true">✝</div>
+        </div>
+
+        <!-- Right Half: Gallery Cream Architectural Form -->
+        <div class="split-nl-form-wrap">
+            <h3 class="split-nl-form-title">Newsletter Sign Up</h3>
+            <form id="splitNewsletterForm" class="split-nl-form">
+                <div class="split-nl-fields">
+                    <div class="split-nl-field">
+                        <label for="splitNlFirst">First Name</label>
+                        <input type="text" id="splitNlFirst" placeholder="Enter your first name" required>
+                    </div>
+                    <div class="split-nl-field">
+                        <label for="splitNlLast">Last Name</label>
+                        <input type="text" id="splitNlLast" placeholder="Enter your last name" required>
+                    </div>
+                    <div class="split-nl-field">
+                        <label for="splitNlEmail">Email Address</label>
+                        <input type="email" id="splitNlEmail" placeholder="Enter your email address" required>
+                    </div>
+                    <div class="split-nl-field">
+                        <label for="splitNlPhone">Mobile Phone</label>
+                        <input type="tel" id="splitNlPhone" placeholder="Enter your mobile phone">
+                    </div>
+                </div>
+
+                <div class="split-nl-actions">
+                    <button type="submit" class="btn split-nl-btn">Sign up now</button>
+                </div>
+                <p id="splitNlStatus" class="split-nl-status" role="status" aria-live="polite" hidden></p>
+            </form>
+        </div>
+    </div>
+</section>
+
+
 <section id="contact" class="py-3 bg-light">
 
     <div class="container">
@@ -2406,6 +2453,21 @@
                 grp.hidden = !match;
             });
         });
+    });
+})();
+
+(function () {
+    var form = document.getElementById('splitNewsletterForm');
+    var status = document.getElementById('splitNlStatus');
+    if (!form || !status) return;
+    form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var name = (document.getElementById('splitNlFirst').value || '').trim();
+        status.textContent = name
+            ? 'Thank you, ' + name + '! You are subscribed to our weekly update preview.'
+            : 'Thank you! You are subscribed to our weekly update preview.';
+        status.hidden = false;
+        form.reset();
     });
 })();
 </script>

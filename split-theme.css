@@ -3265,3 +3265,187 @@ html.split-home .footer-social a:focus {
         justify-content: center;
     }
 }
+
+/* --- 8K. Weekly Newsletter Split Dispatch (Museum Editorial 50/50) --- */
+html.split-home .split-site-shell > section#weekly-newsletter.split-newsletter-section {
+    padding: 0 !important;
+    margin: 0 !important;
+    border-top: 1px solid var(--split-accent-line) !important;
+    border-bottom: 1px solid var(--split-accent-line) !important;
+    background: linear-gradient(90deg, var(--split-primary) 50%, var(--split-background) 50%) !important;
+}
+
+html.split-home .split-nl-grid {
+    max-width: 1240px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: stretch;
+}
+
+html.split-home .split-nl-intro {
+    padding: clamp(52px, 6vw, 84px) clamp(28px, 5vw, 64px) clamp(52px, 6vw, 84px) 24px;
+    background-color: var(--split-primary);
+    color: var(--split-background);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+html.split-home .split-nl-kicker {
+    display: inline-block;
+    width: fit-content;
+    color: var(--split-accent);
+    border-bottom: 1px solid var(--split-ivory-border);
+    padding-bottom: 4px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    margin-bottom: 18px;
+}
+
+html.split-home .split-nl-heading {
+    font-family: var(--split-serif);
+    font-size: clamp(2rem, 3.2vw, 2.75rem);
+    font-weight: 700;
+    line-height: 1.15;
+    color: var(--split-background);
+    margin-bottom: 18px;
+}
+
+html.split-home .split-nl-text {
+    color: rgba(248, 244, 236, 0.90);
+    font-size: 1.02rem;
+    line-height: 1.78;
+    max-width: 480px;
+    margin: 0;
+}
+
+html.split-home .split-nl-mark {
+    margin-top: 28px;
+    color: var(--split-accent);
+    font-size: 1.25rem;
+    letter-spacing: 0.2em;
+}
+
+html.split-home .split-nl-form-wrap {
+    padding: clamp(52px, 6vw, 84px) 24px clamp(52px, 6vw, 84px) clamp(28px, 5vw, 64px);
+    background-color: var(--split-background);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+html.split-home .split-nl-form-title {
+    font-family: var(--split-serif);
+    font-size: clamp(1.55rem, 2.4vw, 2rem);
+    font-weight: 700;
+    color: var(--split-primary);
+    margin-bottom: 24px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--split-accent-line);
+}
+
+html.split-home .split-nl-fields {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px 28px;
+}
+
+html.split-home .split-nl-field {
+    display: flex;
+    flex-direction: column;
+}
+
+html.split-home .split-nl-field label {
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--split-primary);
+    margin-bottom: 6px;
+}
+
+html.split-home .split-nl-field input {
+    width: 100%;
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid rgba(31, 36, 48, 0.30);
+    border-radius: 0;
+    padding: 10px 0;
+    font-size: 0.96rem;
+    color: var(--split-text);
+    outline: none;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+html.split-home .split-nl-field input::placeholder {
+    color: rgba(35, 38, 46, 0.48);
+}
+
+html.split-home .split-nl-field input:focus {
+    border-bottom-color: var(--split-primary);
+    box-shadow: 0 1px 0 var(--split-accent);
+}
+
+html.split-home .split-nl-actions {
+    margin-top: 28px;
+}
+
+html.split-home .split-nl-btn {
+    background-color: var(--split-primary) !important;
+    border: 1px solid var(--split-primary) !important;
+    color: var(--split-background) !important;
+    border-radius: 0 !important;
+    padding: 13px 34px !important;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+html.split-home .split-nl-btn:hover,
+html.split-home .split-nl-btn:focus-visible {
+    background-color: var(--split-accent) !important;
+    border-color: var(--split-accent) !important;
+    color: var(--split-primary) !important;
+}
+
+html.split-home .split-nl-status {
+    margin-top: 16px;
+    margin-bottom: 0;
+    padding: 12px 14px;
+    background-color: var(--split-linen);
+    border-left: 3px solid var(--split-accent);
+    color: var(--split-primary);
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+@media (max-width: 991.98px) {
+    html.split-home .split-site-shell > section#weekly-newsletter.split-newsletter-section {
+        background: var(--split-background) !important;
+    }
+
+    html.split-home .split-nl-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    html.split-home .split-nl-intro,
+    html.split-home .split-nl-form-wrap {
+        padding: 44px 20px;
+    }
+}
+
+@media (max-width: 575.98px) {
+    html.split-home .split-nl-fields {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 18px;
+    }
+
+    html.split-home .split-nl-btn {
+        width: 100%;
+    }
+}
