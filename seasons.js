@@ -101,6 +101,19 @@
 
     var SEASON_VARS = ["--main", "--dark", "--tint", "--soft", "--accent"];
     var bannerDismissed = false;
+    var nyCountdownTimer = null;
+    var nyVerseIndex = 0;
+
+    /* EDIT HERE: Target New Year date & verse blessings for the Liturgical design */
+    var NEW_YEAR_TARGET = new Date("2027-01-01T00:00:00");
+    var NEW_YEAR_VERSES = [
+        { text: "The Lord bless you and keep you; the Lord make his face shine upon you and be gracious to you.", ref: "Numbers 6:24\u201325" },
+        { text: "For I know the plans I have for you, declares the Lord, plans for peace and not for evil, to give you a future and a hope.", ref: "Jeremiah 29:11" },
+        { text: "The Lord is my shepherd; I shall not want.", ref: "Psalm 23:1" },
+        { text: "Those who hope in the Lord will renew their strength; they will soar on wings like eagles.", ref: "Isaiah 40:31" },
+        { text: "Trust in the Lord with all your heart and lean not on your own understanding.", ref: "Proverbs 3:5\u20136" },
+        { text: "I can do all things through Christ who strengthens me.", ref: "Philippians 4:13" }
+    ];
 
     function formatMMDD(date) {
         var m = String(date.getMonth() + 1).padStart(2, "0");
@@ -167,6 +180,153 @@
         if (nlCard && nlCard.parentNode) {
             nlCard.parentNode.removeChild(nlCard);
         }
+        var nyHub = document.getElementById("liturgicalNewYearHub");
+        if (nyHub && nyHub.parentNode) {
+            nyHub.parentNode.removeChild(nyHub);
+        }
+        var starLayer = document.getElementById("litStarlightLayer");
+        if (starLayer && starLayer.parentNode) {
+            starLayer.parentNode.removeChild(starLayer);
+        }
+        if (nyCountdownTimer) {
+            clearInterval(nyCountdownTimer);
+            nyCountdownTimer = null;
+        }
+    }
+
+    function renderStarlightLayer() {
+        var carousel = document.getElementById("churchCarousel");
+        if (!carousel || document.getElementById("litStarlightLayer")) {
+            return;
+        }
+        var layer = document.createElement("div");
+        layer.id = "litStarlightLayer";
+        layer.className = "lit-starlight-layer";
+        layer.setAttribute("aria-hidden", "true");
+        carousel.appendChild(layer);
+    }
+
+    function updateCountdownDisplay() {
+        var box = document.getElementById("litNyCountdown");
+        var doneMsg = document.getElementById("litNyDoneMsg");
+        if (!box) {
+            return;
+        }
+        var now = new Date();
+        var diff = NEW_YEAR_TARGET.getTime() - now.getTime();
+        if (diff <= 0) {
+            box.hidden = true;
+            if (doneMsg) {
+                doneMsg.hidden = false;
+            }
+            if (nyCountdownTimer) {
+                clearInterval(nyCountdownTimer);
+                nyCountdownTimer = null;
+            }
+            return;
+        }
+        var days = Math.floor(diff / 86400000);
+        var hrs = Math.floor((diff % 86400000) / 3600000);
+        var mins = Math.floor((diff % 3600000) / 60000);
+        var secs = Math.floor((diff % 60000) / 1000);
+        var setText = function (id, val) {
+            var el = document.getElementById(id);
+            if (el) {
+                el.textContent = String(val).padStart(2, "0");
+            }
+        };
+        setText("litCdDays", days);
+        setText("litCdHours", hrs);
+        setText("litCdMins", mins);
+        setText("litCdSecs", secs);
+    }
+
+    function renderNewYearHub() {
+        var qa = document.querySelector(".quick-access-section");
+        if (!qa || !qa.parentNode || document.getElementById("liturgicalNewYearHub")) {
+            return;
+        }
+
+        var sec = document.createElement("section");
+        sec.id = "liturgicalNewYearHub";
+        sec.className = "lit-ny-section";
+        sec.innerHTML =
+            '<div class="container">' +
+                '<div class="lit-ny-grid">' +
+                    '<!-- Left: Live New Year 2027 Countdown Feature -->' +
+                    '<div class="lit-ny-hero-card">' +
+                        '<span class="lit-ny-badge">\u2726 New Year 2027</span>' +
+                        '<h2 class="lit-ny-title">Stepping into 2027 in Faith &amp; Hope</h2>' +
+                        '<p class="lit-ny-desc">' +
+                            'May the peace of Christ\u2019s birth guide every prayer, gathering and ' +
+                            'family blessing throughout the coming year.' +
+                        '</p>' +
+                        '<div class="lit-ny-countdown" id="litNyCountdown" aria-label="Countdown to New Year 2027">' +
+                            '<div class="lit-cd-unit"><span id="litCdDays">00</span><small>Days</small></div>' +
+                            '<div class="lit-cd-unit"><span id="litCdHours">00</span><small>Hours</small></div>' +
+                            '<div class="lit-cd-unit"><span id="litCdMins">00</span><small>Min</small></div>' +
+                            '<div class="lit-cd-unit"><span id="litCdSecs">00</span><small>Sec</small></div>' +
+                        '</div>' +
+                        '<p class="lit-ny-done" id="litNyDoneMsg" hidden>\u2726 Happy New Year 2027! Wishing Every Parish Family Grace &amp; Peace.</p>' +
+                    '</div>' +
+
+                    '<!-- Right: 3 Creative Seasonal Highlights -->' +
+                    '<div class="lit-ny-side">' +
+                        '<div class="lit-ny-mini-card">' +
+                            '<span class="lit-ny-mini-kicker">2026 Gratitude</span>' +
+                            '<h4>A Year of Grace Together</h4>' +
+                            '<p>Giving thanks for every prayer answered, feast celebrated, and moment of fellowship shared as one parish family.</p>' +
+                        '</div>' +
+
+                        '<!-- EDIT HERE: Sample Christmas & New Year service highlights -->' +
+                        '<div class="lit-ny-mini-card">' +
+                            '<span class="lit-ny-mini-kicker">Christmas &amp; New Year Worship</span>' +
+                            '<div class="lit-ny-times">' +
+                                '<span><strong>Dec 24:</strong> 4 PM &bull; 6 PM &bull; 8 PM</span>' +
+                                '<span><strong>Dec 25:</strong> 12 AM &bull; 9 AM</span>' +
+                                '<span><strong>Dec 31:</strong> 6 PM Vigil</span>' +
+                                '<span><strong>Jan 01:</strong> 9 AM &bull; 6 PM</span>' +
+                            '</div>' +
+                        '</div>' +
+
+                        '<div class="lit-ny-mini-card lit-ny-verse-card">' +
+                            '<span class="lit-ny-mini-kicker">2027 New Year Blessing</span>' +
+                            '<blockquote class="lit-ny-verse" id="litNyVerseText"></blockquote>' +
+                            '<div class="lit-ny-verse-foot">' +
+                                '<cite id="litNyVerseRef"></cite>' +
+                                '<button type="button" class="lit-ny-verse-btn" id="litNyVerseBtn">New Year Verse \u2726</button>' +
+                            '</div>' +
+                        '</div>' +
+                    '</div>' +
+                '</div>' +
+            '</div>';
+
+        qa.parentNode.insertBefore(sec, qa.nextSibling);
+
+        var showVerse = function (idx) {
+            var v = NEW_YEAR_VERSES[idx % NEW_YEAR_VERSES.length];
+            var txtEl = document.getElementById("litNyVerseText");
+            var refEl = document.getElementById("litNyVerseRef");
+            if (txtEl && refEl) {
+                txtEl.textContent = "\u201C" + v.text + "\u201D";
+                refEl.textContent = "\u2014 " + v.ref;
+            }
+        };
+        showVerse(nyVerseIndex);
+
+        var btn = document.getElementById("litNyVerseBtn");
+        if (btn) {
+            btn.addEventListener("click", function () {
+                nyVerseIndex = (nyVerseIndex + 1) % NEW_YEAR_VERSES.length;
+                showVerse(nyVerseIndex);
+            });
+        }
+
+        updateCountdownDisplay();
+        if (nyCountdownTimer) {
+            clearInterval(nyCountdownTimer);
+        }
+        nyCountdownTimer = setInterval(updateCountdownDisplay, 1000);
     }
 
     function renderNewsletterCard() {
@@ -320,6 +480,8 @@
 
         renderBanner(season);
         renderHeroRibbon(season);
+        renderStarlightLayer();
+        renderNewYearHub();
         renderNewsletterCard();
     }
 

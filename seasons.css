@@ -368,6 +368,262 @@ html[data-design="liturgical"][data-liturgical-season] .footer-social a:hover {
 }
 
 /* ============================================================
+   LITURGICAL CHRISTMAS & NEW YEAR 2027 HUB + STARLIGHT LAYER
+   (Exclusive to data-design="liturgical"; adapts to active season)
+   ============================================================ */
+
+html[data-design="liturgical"][data-liturgical-season="christmas-epiphany"] #churchCarousel .lit-starlight-layer {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    pointer-events: none;
+    background-image:
+        radial-gradient(2px 2px at 14% 22%, rgba(255, 255, 255, 0.85) 50%, transparent 100%),
+        radial-gradient(1.5px 1.5px at 28% 12%, rgba(209, 180, 240, 0.85) 50%, transparent 100%),
+        radial-gradient(2.5px 2.5px at 42% 30%, rgba(255, 255, 255, 0.7) 50%, transparent 100%),
+        radial-gradient(1.5px 1.5px at 66% 18%, rgba(255, 255, 255, 0.85) 50%, transparent 100%),
+        radial-gradient(2px 2px at 78% 36%, rgba(209, 180, 240, 0.8) 50%, transparent 100%),
+        radial-gradient(1.5px 1.5px at 88% 14%, rgba(255, 255, 255, 0.9) 50%, transparent 100%),
+        radial-gradient(2px 2px at 22% 52%, rgba(255, 255, 255, 0.55) 50%, transparent 100%),
+        radial-gradient(2px 2px at 84% 58%, rgba(209, 180, 240, 0.6) 50%, transparent 100%);
+    animation: litTwinkle 4.5s ease-in-out infinite alternate;
+}
+
+@keyframes litTwinkle {
+    0% { opacity: 0.45; }
+    100% { opacity: 0.95; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html[data-design="liturgical"] #churchCarousel .lit-starlight-layer {
+        animation: none !important;
+    }
+}
+
+html[data-design="liturgical"] .lit-ny-section {
+    background-color: var(--tint) !important;
+    background-image:
+        repeating-linear-gradient(45deg, color-mix(in srgb, var(--main) 4%, transparent) 0 1px, transparent 1px 16px),
+        repeating-linear-gradient(-45deg, color-mix(in srgb, var(--accent) 6%, transparent) 0 1px, transparent 1px 16px) !important;
+    padding: clamp(44px, 6vw, 72px) 0 !important;
+    border-top: 1px solid color-mix(in srgb, var(--accent) 55%, transparent);
+    border-bottom: 1px solid color-mix(in srgb, var(--accent) 55%, transparent);
+}
+
+html[data-design="liturgical"] .lit-ny-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    gap: 24px;
+    align-items: stretch;
+}
+
+html[data-design="liturgical"] .lit-ny-hero-card {
+    background: radial-gradient(circle at top right, color-mix(in srgb, var(--main) 92%, #FFFFFF 8%) 0%, var(--dark) 82%);
+    border: 1.5px solid var(--accent);
+    border-radius: 20px;
+    padding: clamp(28px, 4vw, 44px);
+    color: #FFFFFF;
+    box-shadow: 0 18px 40px color-mix(in srgb, var(--dark) 26%, transparent);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+html[data-design="liturgical"] .lit-ny-badge {
+    display: inline-block;
+    width: fit-content;
+    padding: 5px 14px;
+    border-radius: 999px;
+    background-color: var(--accent);
+    color: var(--dark);
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+}
+
+html[data-design="liturgical"] .lit-ny-title {
+    font-family: "Palatino Linotype", "Book Antiqua", Georgia, Cambria, serif;
+    font-size: clamp(1.9rem, 3.1vw, 2.65rem);
+    font-weight: 700;
+    line-height: 1.16;
+    color: #FFFFFF;
+    margin-bottom: 14px;
+}
+
+html[data-design="liturgical"] .lit-ny-desc {
+    color: rgba(255, 255, 255, 0.90);
+    font-size: 1rem;
+    line-height: 1.65;
+    margin-bottom: 26px;
+    max-width: 480px;
+}
+
+html[data-design="liturgical"] .lit-ny-countdown {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+}
+
+html[data-design="liturgical"] .lit-cd-unit {
+    background: rgba(255, 255, 255, 0.09);
+    border: 1px solid color-mix(in srgb, var(--accent) 65%, transparent);
+    border-radius: 14px;
+    padding: 14px 8px;
+    text-align: center;
+    backdrop-filter: blur(6px);
+}
+
+html[data-design="liturgical"] .lit-cd-unit span {
+    display: block;
+    font-family: "Palatino Linotype", "Book Antiqua", Georgia, Cambria, serif;
+    font-size: clamp(1.5rem, 2.8vw, 2.25rem);
+    font-weight: 700;
+    line-height: 1;
+    color: var(--accent);
+}
+
+html[data-design="liturgical"] .lit-cd-unit small {
+    display: block;
+    margin-top: 6px;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.85);
+}
+
+html[data-design="liturgical"] .lit-ny-done {
+    margin: 0;
+    padding: 14px 18px;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid var(--accent);
+    color: var(--accent);
+    font-weight: 700;
+}
+
+html[data-design="liturgical"] .lit-ny-side {
+    display: grid;
+    gap: 14px;
+}
+
+html[data-design="liturgical"] .lit-ny-mini-card {
+    background-color: var(--soft);
+    border: 1px solid color-mix(in srgb, var(--main) 18%, var(--tint));
+    border-left: 4px solid var(--main);
+    border-radius: 14px;
+    padding: 18px 22px;
+    box-shadow: 0 8px 22px color-mix(in srgb, var(--dark) 8%, transparent);
+}
+
+html[data-design="liturgical"] .lit-ny-mini-kicker {
+    display: block;
+    font-size: 0.7rem;
+    font-weight: 800;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--main);
+    margin-bottom: 6px;
+}
+
+html[data-design="liturgical"] .lit-ny-mini-card h4 {
+    font-family: "Palatino Linotype", "Book Antiqua", Georgia, Cambria, serif;
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--dark);
+    margin-bottom: 4px;
+}
+
+html[data-design="liturgical"] .lit-ny-mini-card p {
+    color: #3E3647;
+    font-size: 0.9rem;
+    line-height: 1.55;
+    margin: 0;
+}
+
+html[data-design="liturgical"] .lit-ny-times {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px 14px;
+    font-size: 0.86rem;
+    color: #342B3E;
+}
+
+html[data-design="liturgical"] .lit-ny-times strong {
+    color: var(--main);
+}
+
+html[data-design="liturgical"] .lit-ny-verse-card {
+    border-left-color: var(--accent);
+    background: linear-gradient(135deg, var(--soft) 0%, #FFFFFF 100%);
+}
+
+html[data-design="liturgical"] .lit-ny-verse {
+    font-family: "Palatino Linotype", "Book Antiqua", Georgia, Cambria, serif;
+    font-style: italic;
+    font-size: 0.98rem;
+    line-height: 1.55;
+    color: var(--dark);
+    margin: 0 0 10px;
+}
+
+html[data-design="liturgical"] .lit-ny-verse-foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+html[data-design="liturgical"] .lit-ny-verse-foot cite {
+    font-style: normal;
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: var(--main);
+}
+
+html[data-design="liturgical"] .lit-ny-verse-btn {
+    border: 1px solid var(--main);
+    background-color: var(--main);
+    color: #FFFFFF;
+    border-radius: 999px;
+    padding: 6px 16px;
+    font-size: 0.76rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    cursor: pointer;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+html[data-design="liturgical"] .lit-ny-verse-btn:hover,
+html[data-design="liturgical"] .lit-ny-verse-btn:focus-visible {
+    background-color: var(--dark);
+    border-color: var(--dark);
+}
+
+@media (max-width: 991.98px) {
+    html[data-design="liturgical"] .lit-ny-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+@media (max-width: 575.98px) {
+    html[data-design="liturgical"] .lit-ny-countdown {
+        gap: 8px;
+    }
+
+    html[data-design="liturgical"] .lit-cd-unit {
+        padding: 10px 4px;
+    }
+
+    html[data-design="liturgical"] .lit-ny-times {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+/* ============================================================
    LITURGICAL NEWSLETTER SIGN UP (replaces "We'd Love to Hear From You")
    Inspired by parish weekly e-newsletter signup (stlouiswaco.com)
    ============================================================ */
