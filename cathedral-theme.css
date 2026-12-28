@@ -226,34 +226,34 @@ html.cathedral-home #churchCarousel .carousel-item {
     background-color: var(--cath-navy);
 }
 
-/* Position portrait sanctuary photos seamlessly on the right half with zero hard edge */
+/* Bespoke 16:9 sacred olive-and-gold oil paintings — Jesus, Mathavu & Malakha */
 html.cathedral-home #churchCarousel .slide-1 {
     background-image:
-        linear-gradient(90deg, #2F3B1F 0%, #2F3B1F 44%, rgba(47, 59, 31, 0.90) 53%, rgba(47, 59, 31, 0.20) 68%, rgba(47, 59, 31, 0.04) 88%, rgba(47, 59, 31, 0.22) 100%),
-        linear-gradient(180deg, rgba(33, 43, 21, 0.40) 0%, rgba(47, 59, 31, 0.0) 24%, rgba(47, 59, 31, 0.0) 76%, rgba(33, 43, 21, 0.48) 100%),
-        url("images/church1.jpg") !important;
-    background-size: 100% 100%, 100% 100%, clamp(620px, 56vw, 880px) auto !important;
-    background-position: center, center, right 42% !important;
+        linear-gradient(90deg, rgba(33, 43, 21, 0.44) 0%, rgba(33, 43, 21, 0.14) 46%, rgba(33, 43, 21, 0.0) 74%),
+        linear-gradient(180deg, rgba(33, 43, 21, 0.34) 0%, rgba(33, 43, 21, 0.0) 24%, rgba(33, 43, 21, 0.0) 78%, rgba(33, 43, 21, 0.42) 100%),
+        url("images/cathedral-hero-jesus.jpg") !important;
+    background-size: cover !important;
+    background-position: right center !important;
     background-repeat: no-repeat !important;
 }
 
 html.cathedral-home #churchCarousel .slide-2 {
     background-image:
-        linear-gradient(90deg, #2F3B1F 0%, #2F3B1F 44%, rgba(47, 59, 31, 0.90) 53%, rgba(47, 59, 31, 0.20) 68%, rgba(47, 59, 31, 0.04) 88%, rgba(47, 59, 31, 0.22) 100%),
-        linear-gradient(180deg, rgba(33, 43, 21, 0.40) 0%, rgba(47, 59, 31, 0.0) 24%, rgba(47, 59, 31, 0.0) 76%, rgba(33, 43, 21, 0.48) 100%),
-        url("images/church2.jpg") !important;
-    background-size: 100% 100%, 100% 100%, clamp(620px, 56vw, 880px) auto !important;
-    background-position: center, center, right 42% !important;
+        linear-gradient(90deg, rgba(33, 43, 21, 0.44) 0%, rgba(33, 43, 21, 0.14) 46%, rgba(33, 43, 21, 0.0) 74%),
+        linear-gradient(180deg, rgba(33, 43, 21, 0.34) 0%, rgba(33, 43, 21, 0.0) 24%, rgba(33, 43, 21, 0.0) 78%, rgba(33, 43, 21, 0.42) 100%),
+        url("images/cathedral-hero-mary.jpg") !important;
+    background-size: cover !important;
+    background-position: right center !important;
     background-repeat: no-repeat !important;
 }
 
 html.cathedral-home #churchCarousel .slide-3 {
     background-image:
-        linear-gradient(90deg, #2F3B1F 0%, #2F3B1F 44%, rgba(47, 59, 31, 0.90) 53%, rgba(47, 59, 31, 0.20) 68%, rgba(47, 59, 31, 0.04) 88%, rgba(47, 59, 31, 0.22) 100%),
-        linear-gradient(180deg, rgba(33, 43, 21, 0.40) 0%, rgba(47, 59, 31, 0.0) 24%, rgba(47, 59, 31, 0.0) 76%, rgba(33, 43, 21, 0.48) 100%),
-        url("images/church.jpg") !important;
-    background-size: 100% 100%, 100% 100%, clamp(620px, 56vw, 880px) auto !important;
-    background-position: center, center, right 42% !important;
+        linear-gradient(90deg, rgba(33, 43, 21, 0.44) 0%, rgba(33, 43, 21, 0.14) 46%, rgba(33, 43, 21, 0.0) 74%),
+        linear-gradient(180deg, rgba(33, 43, 21, 0.34) 0%, rgba(33, 43, 21, 0.0) 24%, rgba(33, 43, 21, 0.0) 78%, rgba(33, 43, 21, 0.42) 100%),
+        url("images/cathedral-hero-angel.jpg") !important;
+    background-size: cover !important;
+    background-position: right center !important;
     background-repeat: no-repeat !important;
 }
 
@@ -1355,26 +1355,26 @@ html.cathedral-home .footer-social a:hover {
 
     html.cathedral-home #churchCarousel .slide-1 {
         background-image:
-            linear-gradient(180deg, rgba(47, 59, 31, 0.72) 0%, rgba(47, 59, 31, 0.56) 52%, rgba(33, 43, 21, 0.90) 100%),
-            url("images/church1.jpg") !important;
-        background-size: 100% 100%, cover !important;
-        background-position: center, center 30% !important;
+            linear-gradient(180deg, rgba(33, 43, 21, 0.48) 0%, rgba(33, 43, 21, 0.62) 55%, rgba(33, 43, 21, 0.88) 100%),
+            url("images/cathedral-hero-jesus.jpg") !important;
+        background-size: cover !important;
+        background-position: 78% 18% !important;
     }
 
     html.cathedral-home #churchCarousel .slide-2 {
         background-image:
-            linear-gradient(180deg, rgba(47, 59, 31, 0.72) 0%, rgba(47, 59, 31, 0.56) 52%, rgba(33, 43, 21, 0.90) 100%),
-            url("images/church2.jpg") !important;
-        background-size: 100% 100%, cover !important;
-        background-position: center, center 30% !important;
+            linear-gradient(180deg, rgba(33, 43, 21, 0.48) 0%, rgba(33, 43, 21, 0.62) 55%, rgba(33, 43, 21, 0.88) 100%),
+            url("images/cathedral-hero-mary.jpg") !important;
+        background-size: cover !important;
+        background-position: 78% 18% !important;
     }
 
     html.cathedral-home #churchCarousel .slide-3 {
         background-image:
-            linear-gradient(180deg, rgba(47, 59, 31, 0.72) 0%, rgba(47, 59, 31, 0.56) 52%, rgba(33, 43, 21, 0.90) 100%),
-            url("images/church.jpg") !important;
-        background-size: 100% 100%, cover !important;
-        background-position: center, center 30% !important;
+            linear-gradient(180deg, rgba(33, 43, 21, 0.48) 0%, rgba(33, 43, 21, 0.62) 55%, rgba(33, 43, 21, 0.88) 100%),
+            url("images/cathedral-hero-angel.jpg") !important;
+        background-size: cover !important;
+        background-position: 76% 18% !important;
     }
 
     html.cathedral-home #churchCarousel .cath-newyear-strip {
