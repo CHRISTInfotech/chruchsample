@@ -1,0 +1,448 @@
+/* ============================================================
+   St. Thomas Orthodox Syrian Church — New Year 2027 Blessing
+   File: newyear-2027.css
+   Automatically adapts its colours to the active site design:
+     Classic / Liturgical / Split Screen / Cathedral / Mobile View
+   ============================================================ */
+
+:root {
+    --ny-primary: #6B1F2A;
+    --ny-dark: #431219;
+    --ny-accent: #DFBE7B;
+    --ny-accent-deep: #B5924C;
+    --ny-paper: #FCF8F0;
+    --ny-ink: #2B211C;
+    --ny-muted: #62534B;
+    --ny-serif: "Palatino Linotype", "Book Antiqua", Georgia, Cambria, "Times New Roman", serif;
+    --ny-sans: "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+}
+
+/* Automatic colour harmony per active design */
+html[data-design="liturgical"] {
+    --ny-primary: var(--main, #522B78);
+    --ny-dark: var(--dark, #2C1545);
+    --ny-accent: var(--accent, #D1B4F0);
+    --ny-accent-deep: var(--main, #522B78);
+    --ny-paper: var(--soft, #F8F5FC);
+    --ny-ink: #261C30;
+    --ny-muted: #564766;
+}
+
+html.split-home {
+    --ny-primary: #1F2430;
+    --ny-dark: #151923;
+    --ny-accent: #C6A15B;
+    --ny-accent-deep: #9A793B;
+    --ny-paper: #F8F4EC;
+    --ny-ink: #23262E;
+    --ny-muted: #555966;
+}
+
+html.cathedral-home {
+    --ny-primary: #2F3B1F;
+    --ny-dark: #212B15;
+    --ny-accent: #DEC07B;
+    --ny-accent-deep: #A9863D;
+    --ny-paper: #F7F3EA;
+    --ny-ink: #26291D;
+    --ny-muted: #555946;
+}
+
+html.mobile-app-home {
+    --ny-primary: #14305A;
+    --ny-dark: #0D203E;
+    --ny-accent: #B8A56A;
+    --ny-accent-deep: #8C7A42;
+    --ny-paper: #FBF8F1;
+    --ny-ink: #2B2B2B;
+    --ny-muted: #5A5A5A;
+}
+
+/* Subtle bottom-right floating re-open pill (never collides with bottom-left season banner) */
+.ny27-fab {
+    position: fixed;
+    right: 18px;
+    bottom: 18px;
+    z-index: 1095;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 18px;
+    border: 1.5px solid var(--ny-accent);
+    border-radius: 999px;
+    background: var(--ny-primary);
+    color: var(--ny-paper);
+    font-family: var(--ny-sans);
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.28);
+    cursor: pointer;
+    transition: transform 0.22s ease, background-color 0.22s ease, color 0.22s ease;
+}
+
+.ny27-fab:hover,
+.ny27-fab:focus-visible {
+    transform: translateY(-2px);
+    background: var(--ny-accent);
+    color: var(--ny-dark);
+    outline: 2px solid var(--ny-paper);
+    outline-offset: 2px;
+}
+
+.ny27-fab-star {
+    color: var(--ny-accent);
+    font-size: 14px;
+    line-height: 1;
+}
+
+.ny27-fab:hover .ny27-fab-star {
+    color: var(--ny-dark);
+}
+
+/* Keep floating button cleanly above Mobile View's bottom tab bar */
+html.mobile-app-home .ny27-fab {
+    bottom: 78px;
+    right: max(14px, calc(50vw - 181px));
+}
+
+/* Modal Backdrop */
+.ny27-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 1120;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 18px;
+    background: rgba(12, 12, 18, 0.68);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.28s ease;
+}
+
+.ny27-backdrop.is-open {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.ny27-backdrop[hidden] {
+    display: none !important;
+}
+
+/* Dialog Card */
+.ny27-dialog {
+    position: relative;
+    width: min(460px, 100%);
+    max-height: calc(100vh - 36px);
+    overflow-y: auto;
+    padding: 34px 28px 28px;
+    border-radius: 20px;
+    background: var(--ny-paper);
+    border: 1.5px solid var(--ny-accent);
+    box-shadow:
+        0 28px 70px rgba(0, 0, 0, 0.42),
+        inset 0 0 0 6px var(--ny-paper),
+        inset 0 0 0 7px color-mix(in srgb, var(--ny-accent) 55%, transparent);
+    color: var(--ny-ink);
+    text-align: center;
+    transform: translateY(14px) scale(0.97);
+    transition: transform 0.3s ease;
+}
+
+.ny27-backdrop.is-open .ny27-dialog {
+    transform: translateY(0) scale(1);
+}
+
+.ny27-close {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    border: 1px solid color-mix(in srgb, var(--ny-primary) 24%, transparent);
+    background: transparent;
+    color: var(--ny-primary);
+    font-size: 20px;
+    line-height: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.ny27-close:hover,
+.ny27-close:focus-visible {
+    background: var(--ny-primary);
+    color: var(--ny-paper);
+    outline: none;
+}
+
+.ny27-kicker {
+    display: inline-block;
+    font-family: var(--ny-sans);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--ny-primary);
+    border-bottom: 1.5px solid var(--ny-accent);
+    padding-bottom: 4px;
+    margin-bottom: 12px;
+}
+
+.ny27-heading {
+    font-family: var(--ny-serif);
+    font-size: clamp(1.65rem, 4.4vw, 2.15rem);
+    font-weight: 700;
+    line-height: 1.15;
+    color: var(--ny-primary);
+    margin: 0 0 8px;
+}
+
+.ny27-sub {
+    font-family: var(--ny-sans);
+    font-size: 0.92rem;
+    line-height: 1.58;
+    color: var(--ny-muted);
+    margin: 0 auto 22px;
+    max-width: 360px;
+}
+
+/* Interactive Wax-Sealed Envelope */
+.ny27-envelope-btn {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-height: 176px;
+    padding: 26px 20px;
+    border-radius: 14px;
+    border: 1.5px solid var(--ny-accent);
+    background:
+        linear-gradient(155deg, color-mix(in srgb, var(--ny-primary) 94%, #FFFFFF 6%) 0%, var(--ny-dark) 100%);
+    color: var(--ny-paper);
+    cursor: pointer;
+    overflow: hidden;
+    box-shadow: 0 14px 30px rgba(0, 0, 0, 0.22);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.ny27-envelope-btn::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+        linear-gradient(to bottom right, transparent 49.4%, rgba(255, 255, 255, 0.14) 50%, transparent 50.6%) top left / 50% 60% no-repeat,
+        linear-gradient(to bottom left, transparent 49.4%, rgba(255, 255, 255, 0.14) 50%, transparent 50.6%) top right / 50% 60% no-repeat;
+    pointer-events: none;
+}
+
+.ny27-envelope-btn:hover,
+.ny27-envelope-btn:focus-visible {
+    transform: translateY(-3px);
+    box-shadow: 0 18px 36px rgba(0, 0, 0, 0.28);
+    outline: 2px solid var(--ny-accent);
+    outline-offset: 2px;
+}
+
+.ny27-seal {
+    position: relative;
+    z-index: 1;
+    width: 72px;
+    height: 72px;
+    border-radius: 50%;
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: radial-gradient(circle at 32% 30%, #FFFFFF 0%, var(--ny-accent) 44%, var(--ny-accent-deep) 100%);
+    color: var(--ny-dark);
+    border: 2px solid rgba(255, 255, 255, 0.55);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.34);
+    font-family: var(--ny-serif);
+    font-weight: 700;
+    line-height: 1;
+    margin-bottom: 14px;
+    transition: transform 0.25s ease;
+}
+
+.ny27-envelope-btn:hover .ny27-seal {
+    transform: scale(1.06) rotate(-3deg);
+}
+
+.ny27-seal-cross {
+    font-size: 18px;
+}
+
+.ny27-seal-year {
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    margin-top: 2px;
+}
+
+.ny27-env-cta {
+    position: relative;
+    z-index: 1;
+    font-family: var(--ny-serif);
+    font-size: 1.05rem;
+    font-style: italic;
+    color: var(--ny-paper);
+}
+
+.ny27-env-hint {
+    position: relative;
+    z-index: 1;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--ny-accent);
+    margin-top: 4px;
+}
+
+/* Revealed Verse Card */
+.ny27-reveal {
+    animation: ny27Rise 0.42s ease;
+}
+
+@keyframes ny27Rise {
+    from { opacity: 0; transform: translateY(14px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.ny27-verse-card {
+    padding: 24px 22px;
+    border-radius: 14px;
+    background: #FFFFFF;
+    border: 1.5px solid var(--ny-accent);
+    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.08);
+    margin-bottom: 18px;
+}
+
+.ny27-verse-cross {
+    color: var(--ny-accent-deep);
+    font-size: 1.35rem;
+    line-height: 1;
+    margin-bottom: 10px;
+}
+
+.ny27-verse-text {
+    font-family: var(--ny-serif);
+    font-style: italic;
+    font-size: 1.08rem;
+    line-height: 1.65;
+    color: var(--ny-ink);
+    margin: 0 0 10px;
+}
+
+.ny27-verse-ref {
+    display: block;
+    font-style: normal;
+    font-family: var(--ny-sans);
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ny-primary);
+}
+
+/* Action Buttons */
+.ny27-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+}
+
+.ny27-btn {
+    padding: 10px 18px;
+    border-radius: 999px;
+    font-family: var(--ny-sans);
+    font-size: 0.82rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-decoration: none;
+    cursor: pointer;
+    border: 1.5px solid var(--ny-primary);
+    transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+.ny27-btn--primary {
+    background: var(--ny-primary);
+    color: var(--ny-paper);
+}
+
+.ny27-btn--primary:hover,
+.ny27-btn--primary:focus-visible {
+    background: var(--ny-dark);
+    color: var(--ny-accent);
+}
+
+.ny27-btn--outline {
+    background: transparent;
+    color: var(--ny-primary);
+}
+
+.ny27-btn--outline:hover,
+.ny27-btn--outline:focus-visible {
+    background: var(--ny-primary);
+    color: var(--ny-paper);
+}
+
+.ny27-btn--whatsapp {
+    background: #1B6E4A;
+    border-color: #1B6E4A;
+    color: #FFFFFF;
+}
+
+.ny27-btn--whatsapp:hover,
+.ny27-btn--whatsapp:focus-visible {
+    background: #145438;
+    border-color: #145438;
+    color: #FFFFFF;
+}
+
+.ny27-copy-note {
+    margin: 12px 0 0;
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--ny-primary);
+}
+
+.ny27-footer-note {
+    margin: 16px 0 0;
+    font-family: var(--ny-serif);
+    font-size: 0.82rem;
+    color: var(--ny-muted);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .ny27-backdrop,
+    .ny27-dialog,
+    .ny27-reveal,
+    .ny27-envelope-btn,
+    .ny27-seal {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .ny27-dialog {
+        padding: 30px 20px 22px;
+    }
+
+    .ny27-fab {
+        padding: 9px 14px;
+        font-size: 12px;
+        right: 12px;
+        bottom: 12px;
+    }
+}
