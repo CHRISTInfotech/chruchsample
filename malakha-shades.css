@@ -1,0 +1,191 @@
+/* ============================================================
+   St. Thomas Orthodox Syrian Church — Malakha (Angel) Back Shades
+   File: malakha-shades.css (linked on Classic/Liturgical, Split Screen & Cathedral)
+   Note: Pure white engraving grounds dissolve cleanly via mix-blend-mode: multiply.
+         Easy to remove anytime by removing this stylesheet link.
+   ============================================================ */
+
+/* --- Praying Guardian Angel (Malakha) behind About Us --- */
+html:not(.mobile-app-home):not([data-mobile-view="true"]):not(.cathedral-home) #about {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+}
+
+html:not(.mobile-app-home):not([data-mobile-view="true"]):not(.cathedral-home) #about::before {
+    content: "" !important;
+    display: block !important;
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background-image: url("images/malakha-praying-etching.jpg");
+    background-repeat: no-repeat;
+    background-size: auto 92%;
+    background-position: right 2% bottom -12px;
+    opacity: 0.22;
+    mix-blend-mode: multiply;
+    -webkit-mask-image: linear-gradient(to left, rgba(0, 0, 0, 0.95) 0%, rgba(0, 0, 0, 0.45) 42%, transparent 72%);
+    mask-image: linear-gradient(to left, rgba(0, 0, 0, 0.95) 0%, rgba(0, 0, 0, 0.45) 42%, transparent 72%);
+}
+
+html:not(.mobile-app-home):not([data-mobile-view="true"]):not(.cathedral-home) #about > .container {
+    position: relative;
+    z-index: 1;
+}
+
+/* --- Symmetrical Angel Wings + Cross behind Management Committee --- */
+html:not(.mobile-app-home):not([data-mobile-view="true"]) #management {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+}
+
+html:not(.mobile-app-home):not([data-mobile-view="true"]) #management::before {
+    content: "" !important;
+    display: block !important;
+    position: absolute;
+    top: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: min(820px, 92%);
+    height: 290px;
+    z-index: 0;
+    pointer-events: none;
+    background-image: url("images/malakha-wings-cross.jpg");
+    background-repeat: no-repeat;
+    background-size: contain;
+    background-position: center top;
+    opacity: 0.28;
+    mix-blend-mode: multiply;
+    -webkit-mask-image: radial-gradient(ellipse at center, rgba(0, 0, 0, 1) 42%, transparent 82%);
+    mask-image: radial-gradient(ellipse at center, rgba(0, 0, 0, 1) 42%, transparent 82%);
+}
+
+html:not(.mobile-app-home):not([data-mobile-view="true"]) #management > .container {
+    position: relative;
+    z-index: 1;
+}
+
+/* --- Split Screen: Praying Angel tucked behind Vicar's Message (Stone Linen) --- */
+html.split-home #vicar-message {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+}
+
+html.split-home #vicar-message::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background-image: url("images/malakha-praying-etching.jpg");
+    background-repeat: no-repeat;
+    background-size: auto 96%;
+    background-position: right 1% bottom -16px;
+    opacity: 0.20;
+    mix-blend-mode: multiply;
+    -webkit-mask-image: linear-gradient(to left, rgba(0, 0, 0, 0.95) 0%, rgba(0, 0, 0, 0.4) 38%, transparent 65%);
+    mask-image: linear-gradient(to left, rgba(0, 0, 0, 0.95) 0%, rgba(0, 0, 0, 0.4) 38%, transparent 65%);
+}
+
+html.split-home #vicar-message > .container {
+    position: relative;
+    z-index: 1;
+}
+
+/* --- Cathedral: Praying Angel softly behind Worship cards + Wings behind Announcements --- */
+html.cathedral-home #worship {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+}
+
+html.cathedral-home #worship::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background-image: url("images/malakha-praying-etching.jpg");
+    background-repeat: no-repeat;
+    background-size: auto 76%;
+    background-position: right 0% top 10px;
+    opacity: 0.20;
+    mix-blend-mode: multiply;
+    -webkit-mask-image: linear-gradient(to left, rgba(0, 0, 0, 0.92) 0%, rgba(0, 0, 0, 0.35) 36%, transparent 64%);
+    mask-image: linear-gradient(to left, rgba(0, 0, 0, 0.92) 0%, rgba(0, 0, 0, 0.35) 36%, transparent 64%);
+}
+
+html.cathedral-home #worship > .container {
+    position: relative;
+    z-index: 1;
+}
+
+html.cathedral-home #announcements,
+html:not(.mobile-app-home):not([data-mobile-view="true"]):not(.split-home) #announcements {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+}
+
+html.cathedral-home #announcements::before,
+html:not(.mobile-app-home):not([data-mobile-view="true"]):not(.split-home) #announcements::before {
+    content: "";
+    position: absolute;
+    top: 4px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: min(740px, 90%);
+    height: 240px;
+    z-index: 0;
+    pointer-events: none;
+    background-image: url("images/malakha-wings-cross.jpg");
+    background-repeat: no-repeat;
+    background-size: contain;
+    background-position: center top;
+    opacity: 0.22;
+    mix-blend-mode: multiply;
+    -webkit-mask-image: radial-gradient(ellipse at center, rgba(0, 0, 0, 1) 40%, transparent 80%);
+    mask-image: radial-gradient(ellipse at center, rgba(0, 0, 0, 1) 40%, transparent 80%);
+}
+
+html.cathedral-home #announcements > .container,
+html:not(.mobile-app-home):not([data-mobile-view="true"]):not(.split-home) #announcements > .container {
+    position: relative;
+    z-index: 1;
+}
+
+/* --- Subtle design-matched opacity/tone tuning --- */
+html[data-design="liturgical"] #about::before,
+html[data-design="liturgical"] #management::before,
+html[data-design="liturgical"] #announcements::before {
+    opacity: 0.20;
+    filter: saturate(0.45) contrast(1.05);
+}
+
+html.split-home #management::before {
+    left: 62%;
+    width: min(640px, 60%);
+    opacity: 0.22;
+}
+
+/* --- Keep mobile screens extra calm & readable --- */
+@media (max-width: 767.98px) {
+    html:not(.mobile-app-home):not([data-mobile-view="true"]):not(.cathedral-home) #about::before,
+    html.split-home #vicar-message::before,
+    html.cathedral-home #worship::before {
+        background-size: 240px auto;
+        background-position: right -36px top 8px;
+        opacity: 0.14;
+    }
+
+    html:not(.mobile-app-home):not([data-mobile-view="true"]) #management::before,
+    html.split-home #management::before {
+        left: 50%;
+        width: 92%;
+        height: 180px;
+        opacity: 0.18;
+    }
+}
